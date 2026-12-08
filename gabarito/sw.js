@@ -1,6 +1,6 @@
 /* Service worker do Gabarito: guarda o app para abrir sem internet.
    Ao mudar algum arquivo do app, aumente a VERSAO para os aparelhos pegarem a nova. */
-var VERSAO = 'gabarito-v9';
+var VERSAO = 'gabarito-v10';
 var ARQUIVOS = ['./', './index.html', './natal.js', './licencas.js', './venda.js', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-maskable-512.png'];
 // Lista de códigos e dados de venda mudam com frequência: sempre tenta a rede primeiro
 var SEMPRE_REDE = /\/(licencas|venda)\.js$/;
@@ -20,9 +20,11 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   // Página do app: tenta a rede primeiro (pega atualizações), cai no cache sem internet
+  // Outras páginas (obrigado.html, o PDF) vão direto para a rede, sem cache
+  if (req.mode === 'navigate' && !/\/gabarito\/(index\.html)?$/.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (r) {
-      var copia = r.clone(); caches.open(VERSAO).then(function (c) { c.put('./index.html', copia); });
+      if (r.ok) { var copia = r.clone(); caches.open(VERSAO).then(function (c) { c.put('./index.html', copia); }); }
       return r;
     }).catch(function () { return caches.match('./index.html'); }));
     return;
