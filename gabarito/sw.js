@@ -1,6 +1,6 @@
 /* Service worker do Gabarito: guarda o app para abrir sem internet.
    Ao mudar algum arquivo do app, aumente a VERSAO para os aparelhos pegarem a nova. */
-var VERSAO = 'gabarito-v10';
+var VERSAO = 'gabarito-v11';
 var ARQUIVOS = ['./', './index.html', './natal.js', './licencas.js', './venda.js', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-maskable-512.png'];
 // Lista de códigos e dados de venda mudam com frequência: sempre tenta a rede primeiro
 var SEMPRE_REDE = /\/(licencas|venda)\.js$/;
