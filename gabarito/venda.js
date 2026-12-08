@@ -2,7 +2,7 @@
    checkout: link de pagamento da Hotmart/Kiwify. Enquanto estiver vazio,
    o botão "Comprar" abre o WhatsApp com a mensagem pronta. */
 var GABARITO_VENDA = {
-  preco: "R$ 47,00",
+  preco: "R$ 29,99",
   precoAntigo: "",          // opcional, ex.: "R$ 97,00" (aparece riscado)
   checkout: "",             // ex.: "https://pay.kiwify.com.br/xxxx"
   whatsapp: "5531982598701",
