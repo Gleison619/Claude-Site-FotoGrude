@@ -74,7 +74,26 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 /* Atalhos dos temas */
 .chips{position:sticky;top:65px;z-index:10;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.chips ul{list-style:none;margin:0 auto;padding:12px 24px;max-width:1180px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips-wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px}
+.chips-trilho{position:relative;flex:1;min-width:0}
+.chips ul{list-style:none;margin:0;padding:12px 2px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.chips-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:999px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:24px;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(251,250,247,.92),0 4px 12px rgba(31,26,28,.15)}
+.chips-seta.esq{left:2px}
+.chips-seta.dir{right:2px}
+.chips-seta:hover{background:var(--accent);color:#fff}
+.chips-seta[hidden]{display:none}
+.chips-todos{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chips-todos:hover{background:var(--accent-dark)}
+.chips-todos .t-fechar{display:none}
+.chips-todos .seta-v{transition:transform .2s}
+.chips.aberto ul{flex-wrap:wrap;overflow:visible}
+.chips.aberto .chips-seta{display:none}
+.chips.aberto .chips-todos .t-abrir{display:none}
+.chips.aberto .chips-todos .t-fechar{display:inline}
+.chips.aberto .chips-todos .seta-v{transform:rotate(180deg)}
+.chips.aberto .chips-wrap{align-items:flex-start}
+.chips.aberto .chips-todos{margin-top:12px}
+@media (max-width:560px){.chips-todos .t-abrir{font-size:0}.chips-todos .t-abrir::after{content:"Todos";font-size:14px}}
 .chips ul::-webkit-scrollbar{display:none}
 .chips a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .chips a:hover,.chips a.on{border-color:var(--accent);color:var(--accent)}
@@ -202,8 +221,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
   </section>
 
-  <nav class="chips" aria-label="Temas">
-    <ul>
+  <nav class="chips" id="chips" aria-label="Temas">
+   <div class="chips-wrap">
+    <div class="chips-trilho">
+    <button type="button" class="chips-seta esq" id="seta-esq" aria-label="Ver temas anteriores" hidden>‹</button>
+    <ul id="chips-lista">
       <li><a href="#familia">👨‍👩‍👧 Família</a></li>
       <li><a href="#amor">💞 Amor e casal</a></li>
       <li><a href="#bebe">👶 Bebê e gestação</a></li>
@@ -218,6 +240,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <li><a href="#frases">✨ Frases</a></li>
       <li><a href="#sua-ideia">💡 Sua ideia</a></li>
     </ul>
+    <button type="button" class="chips-seta dir" id="seta-dir" aria-label="Ver mais temas" hidden>›</button>
+    </div>
+    <button type="button" class="chips-todos" id="chips-todos" aria-expanded="false" aria-controls="chips-lista"><span class="t-abrir">Todos os temas</span><span class="t-fechar">Recolher</span><span class="seta-v" aria-hidden="true">▾</span></button>
+   </div>
   </nav>
 
   <!-- FAMÍLIA -->
@@ -612,6 +638,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       if (!t) { campo.focus(); campo.setAttribute('placeholder', 'Escreva sua ideia aqui (ex.: fotos da formatura da minha filha).'); return; }
       window.open(linkWhatsApp('Olá! Vi os temas no site e tenho uma ideia para o meu ímã: ' + t), '_blank', 'noopener');
     });
+  })();
+
+  // Barra de temas: setas para os temas escondidos e "Todos os temas" para ver a lista inteira
+  (function () {
+    var nav = document.getElementById('chips'), lista = document.getElementById('chips-lista');
+    var esq = document.getElementById('seta-esq'), dir = document.getElementById('seta-dir');
+    var todos = document.getElementById('chips-todos');
+    if (!nav || !lista) return;
+    function setas() {
+      if (nav.classList.contains('aberto')) { esq.hidden = dir.hidden = true; return; }
+      var max = lista.scrollWidth - lista.clientWidth;
+      esq.hidden = lista.scrollLeft <= 4;
+      dir.hidden = max <= 4 || lista.scrollLeft >= max - 4;
+    }
+    function andar(lado) { lista.scrollBy({ left: lado * lista.clientWidth * 0.7, behavior: 'smooth' }); }
+    esq.addEventListener('click', function () { andar(-1); });
+    dir.addEventListener('click', function () { andar(1); });
+    lista.addEventListener('scroll', setas, { passive: true });
+    window.addEventListener('resize', setas);
+    function abrir(sim) {
+      nav.classList.toggle('aberto', sim);
+      todos.setAttribute('aria-expanded', String(sim));
+      if (!sim) lista.scrollLeft = 0;
+      setas();
+    }
+    todos.addEventListener('click', function () { abrir(!nav.classList.contains('aberto')); });
+    // ao escolher um tema com a lista aberta, recolhe
+    lista.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('aberto')) abrir(false); }); });
+    setas();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setas);
   })();
 
   // Destaca o tema atual nos atalhos
