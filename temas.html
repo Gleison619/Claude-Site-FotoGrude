@@ -113,6 +113,24 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo-ima .lg{width:44%;aspect-ratio:1/1;border-radius:22%;border:2px dashed currentColor;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:800;opacity:.9}
 .mural-legenda{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
 
+/* Pedido livre */
+.livre{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--accent);border-radius:18px;padding:16px 18px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.55;box-shadow:0 8px 20px rgba(162,31,82,.10)}
+.livre:hover{color:var(--ink);background:var(--pink)}
+.livre-ico{font-size:24px;line-height:1}
+.livre u{color:var(--accent);font-weight:700;white-space:nowrap}
+.ideia{padding:72px 0 8px;scroll-margin-top:130px}
+.ideia-box{background:linear-gradient(150deg,var(--pink),#fff);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start}
+.ideia-txt{display:flex;flex-direction:column;gap:14px}
+.ideia-txt h2{font-size:clamp(28px,3.4vw,40px)}
+.ideia-txt>p{font-size:17px;line-height:1.6;color:var(--muted)}
+.ideia-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.ideia-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ideia-form label{font-weight:700;font-size:16px}
+.ideia-form textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.5}
+.ideia-form textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.ideia-form .btn{width:100%}
+.ideia-obs{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.ideia-box{grid-template-columns:1fr;padding:24px}}
 .aviso{padding:56px 0}
 .aviso .box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;gap:16px;align-items:flex-start}
 .aviso h2{font-size:22px;margin-bottom:8px}
@@ -177,6 +195,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <span class="kicker">Ideias para o seu ímã</span>
       <h1>Qualquer momento vira ímã.</h1>
       <p>Foto de família, do pet, da festa, a logo da sua empresa, uma frase que te move ou um símbolo da sua fé. Veja exemplos de temas e peça o seu: todos no tamanho 5x5 cm, prontos em 3 dias úteis.</p>
+      <a class="livre" href="#sua-ideia">
+        <span class="livre-ico" aria-hidden="true">💡</span>
+        <span><strong>Você escolhe a foto que quiser.</strong> Os temas abaixo são só ideias: pode pedir o ímã com qualquer foto, frase ou ideia, e se estiver sem inspiração a gente sugere. <u>Contar minha ideia</u></span>
+      </a>
     </div>
   </section>
 
@@ -193,6 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <li><a href="#empresas">🏢 Empresas e negócios</a></li>
       <li><a href="#fe">🙏 Fé e religião</a></li>
       <li><a href="#frases">✨ Frases</a></li>
+      <li><a href="#sua-ideia">💡 Sua ideia</a></li>
     </ul>
   </nav>
 
@@ -460,6 +483,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
   </section>
 
+  <!-- SUA IDEIA -->
+  <section class="ideia" id="sua-ideia">
+    <div class="wrap">
+      <div class="ideia-box reveal">
+        <div class="ideia-txt">
+          <span class="kicker">Sua ideia, seu ímã</span>
+          <h2>Não achou o seu tema? A gente faz!</h2>
+          <p>Você pode pedir o ímã com <strong>qualquer foto que quiser</strong>: aquela foto antiga da família, um bilhete ou carta especial, o desenho do seu filho, uma receita da avó, a frase que vocês sempre falam. Cada ímã do kit pode ter uma foto diferente, e todos grudam na geladeira e em superfícies e painéis metálicos.</p>
+          <ul class="ideia-lista">
+            <li>📷 Qualquer foto do celular ou foto antiga digitalizada</li>
+            <li>✍️ Frases, nomes, datas e mensagens</li>
+            <li>🎨 Desenhos e artes feitos por você</li>
+            <li>🤔 Sem ideia? Conte para quem é o presente e a gente sugere</li>
+          </ul>
+        </div>
+        <form class="ideia-form" id="ideia-form">
+          <label for="ideia-texto">Conte sua ideia</label>
+          <textarea id="ideia-texto" rows="5" maxlength="600" placeholder="Ex.: quero 9 ímãs com fotos da minha avó em várias épocas, para dar no Natal."></textarea>
+          <button type="submit" class="btn btn-accent">Enviar minha ideia pelo WhatsApp</button>
+          <a class="btn" id="pedir-sugestao">Quero sugestões de ideias</a>
+          <p class="ideia-obs">Abre o WhatsApp com a sua mensagem pronta. Respondemos com sugestões, sem compromisso.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="aviso">
     <div class="wrap">
       <div class="box reveal">
@@ -517,6 +566,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     fechar.addEventListener('click', function () { abrir(false); });
     fundo.addEventListener('click', function () { abrir(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) abrir(false); });
+  })();
+
+  // "Sua ideia": envia a ideia do cliente ou pede sugestões pelo WhatsApp
+  (function () {
+    var form = document.getElementById('ideia-form'), campo = document.getElementById('ideia-texto');
+    var sug = document.getElementById('pedir-sugestao');
+    if (!form) return;
+    sug.href = linkWhatsApp('Olá! Quero um ímã personalizado mas estou sem ideia. Podem me sugerir? É para presentear: ');
+    sug.target = '_blank'; sug.rel = 'noopener';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = campo.value.trim();
+      if (!t) { campo.focus(); campo.setAttribute('placeholder', 'Escreva sua ideia aqui (ex.: fotos da formatura da minha filha).'); return; }
+      window.open(linkWhatsApp('Olá! Vi os temas no site e tenho uma ideia para o meu ímã: ' + t), '_blank', 'noopener');
+    });
   })();
 
   // Destaca o tema atual nos atalhos
