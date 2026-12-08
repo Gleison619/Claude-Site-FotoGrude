@@ -252,6 +252,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
     <div class="acoes">
       <label class="btn btn-accent btn-file so-imas">Adicionar fotos<input type="file" id="arquivos" accept="image/*" multiple aria-label="Adicionar fotos ao gabarito"></label>
+      <input type="file" id="encher" accept="image/*" multiple hidden aria-label="Escolher fotos para os espaços vazios">
       <button type="button" class="btn" id="imprimir">Imprimir</button>
       <button type="button" class="btn" id="baixar">Baixar imagem 300 dpi</button>
       <button type="button" class="btn so-imas" id="limpar">Limpar fotos</button>
@@ -541,7 +542,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   }
 
   function clique(idx) {
-    if (!fotos[idx]) { alvo = idx; $('trocar').value = ''; $('trocar').click(); return; }
+    if (!fotos[idx]) { alvo = idx; $('encher').value = ''; $('encher').click(); return; }
     sel = idx; marcar(); editor();
   }
   function marcar() {
@@ -581,6 +582,20 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         while (fotos[i]) i++;
         fotos[i] = f; i++;
       });
+      render();
+    });
+  });
+  // Espaço vazio tocado: aceita várias fotos; a 1ª vai no espaço tocado, as outras nos próximos vazios
+  $('encher').addEventListener('change', function () {
+    var arqs = Array.prototype.slice.call(this.files || []), i = alvo >= 0 ? alvo : 0; this.value = ''; alvo = -1;
+    Promise.all(arqs.map(carregar)).then(function (lista) {
+      var primeiro = -1;
+      lista.forEach(function (f) {
+        if (!f) return;
+        while (fotos[i]) i++;
+        fotos[i] = f; if (primeiro < 0) primeiro = i; i++;
+      });
+      if (primeiro >= 0) sel = primeiro;
       render();
     });
   });
