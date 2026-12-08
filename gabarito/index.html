@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gabarito de ímãs · FotoGrude</title>
+<title>Gabarito de Ímãs</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#A21F52">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <script src="natal.js"></script>
+<script src="licencas.js"></script>
+<script src="venda.js"></script>
 <style>
 :root{--accent:#A21F52;--ink:#1F1A1C;--muted:#5A5256;--bg:#EEF1F3;--line:#D9DEE1;--pink:#FCE3EC;--gold:#F5C04A}
 *{box-sizing:border-box}
@@ -111,6 +113,24 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   .preview{width:min(220px,58vw)}
 }
 
+/* Licença: aviso da versão de teste e marca d'água nas folhas */
+.licenca{border:2px solid var(--gold);background:#FFF8E6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.licenca[hidden],.licenca-ok[hidden]{display:none}
+.licenca strong{font-size:16px}
+.licenca p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.licenca .linha-cod{display:grid;grid-template-columns:1fr auto;gap:8px}
+.licenca input{text-transform:uppercase;letter-spacing:.04em}
+.licenca .btn{min-height:42px;font-size:14px;padding:8px 14px}
+.licenca .msg{font-size:13px;font-weight:700;min-height:1em}
+.licenca .msg.erro{color:#B42318}
+.licenca .comprar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.licenca .comprar a{color:var(--accent);font-weight:700}
+.licenca-ok{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#14633A;background:#DDF3E6;border-radius:10px;padding:8px 12px}
+.licenca-ok button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;padding:4px}
+.modo-teste .sheet::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Ctext x='300' y='190' text-anchor='middle' transform='rotate(-28 300 180)' font-family='Arial,sans-serif' font-weight='700' font-size='46' fill='rgba(162,31,82,0.30)'%3EVERS%C3%83O DE TESTE%3C/text%3E%3C/svg%3E");
+  background-size:60mm 36mm;background-repeat:repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
 /* Impressão: só as folhas, em tamanho real */
 @media print{
   @page{size:A4;margin:0}
@@ -137,6 +157,19 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       <h1>Gabarito de ímãs</h1>
       <p class="sub">Monte a folha no tamanho certo da sua máquina e imprima em tamanho real.</p>
     </div>
+
+    <div class="licenca" id="licenca" hidden>
+      <strong>Versão de teste</strong>
+      <p>Pode usar tudo, mas as folhas impressas e as imagens baixadas saem com a marca <b>"VERSÃO DE TESTE"</b>. Ative com o código que você recebeu na compra.</p>
+      <label class="texto" for="cod">Código de ativação</label>
+      <div class="linha-cod">
+        <input type="text" id="cod" placeholder="GAB-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="cod-msg">
+        <button type="button" class="btn btn-accent" id="ativar">Ativar</button>
+      </div>
+      <p class="msg" id="cod-msg" aria-live="polite"></p>
+      <p class="comprar">Ainda não tem? <a id="comprar" target="_blank" rel="noopener">Comprar o Gabarito</a> <a id="saiba-mais" target="_blank" rel="noopener">Ver o que ele faz</a></p>
+    </div>
+    <p class="licenca-ok" id="licenca-ok" hidden><span>✓ Gabarito ativado</span><button type="button" id="trocar-codigo">trocar código</button></p>
 
     <div class="abas" role="tablist" aria-label="O que montar">
       <button type="button" role="tab" id="aba-imas" aria-selected="true" aria-controls="painel-imas">Ímãs</button>
@@ -655,7 +688,21 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     x.fillStyle = t.fill; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     x.fillText(t.s, 0, 0); x.restore();
   }
+  function marcaDagua(cv) {
+    var x = cv.getContext('2d'), passoX = 60 * DPMM, passoY = 36 * DPMM;
+    x.save();
+    x.font = 'bold ' + Math.round(5.2 * DPMM) + 'px Arial, sans-serif';
+    x.fillStyle = 'rgba(162,31,82,0.30)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (var yy = 0; yy < cv.height + passoY; yy += passoY) {
+      for (var xx = 0; xx < cv.width + passoX; xx += passoX) {
+        x.save(); x.translate(xx + passoX / 2, yy + passoY / 2); x.rotate(-28 * Math.PI / 180);
+        x.fillText('VERSÃO DE TESTE', 0, 0); x.restore();
+      }
+    }
+    x.restore();
+  }
   function baixarCanvas(cv, nome) {
+    if (!licencaAtiva) marcaDagua(cv);
     cv.toBlob(function (blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = nome;
@@ -894,6 +941,59 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   // App instalável: funciona sem internet depois da primeira abertura
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
+  // ---------- Licença: código de ativação ----------
+  // O site guarda só a "impressão digital" (SHA-256) de cada código válido (licencas.js).
+  var LIC_CHAVE = 'gabarito-codigo';
+  function normalizar(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function impressao(c) {
+    var dados = new TextEncoder().encode('gabarito-v1:' + normalizar(c));
+    return crypto.subtle.digest('SHA-256', dados).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function lerCodigo() { try { return localStorage.getItem(LIC_CHAVE) || ''; } catch (e) { return ''; } }
+  function guardarCodigo(c) { try { if (c) localStorage.setItem(LIC_CHAVE, c); else localStorage.removeItem(LIC_CHAVE); } catch (e) {} }
+  function listaOk() { return typeof GABARITO_LICENCAS !== 'undefined' && Array.isArray(GABARITO_LICENCAS); }
+  function mostrarLicenca() {
+    document.documentElement.classList.toggle('modo-teste', !licencaAtiva);
+    $('licenca').hidden = licencaAtiva; $('licenca-ok').hidden = !licencaAtiva;
+  }
+  function msgCodigo(t, erro) { var m = $('cod-msg'); m.textContent = t; m.classList.toggle('erro', !!erro); }
+  function ativar() {
+    var c = $('cod').value, n = normalizar(c);
+    if (!/^GAB[A-Z0-9]{12}$/.test(n)) { msgCodigo('O código tem o formato GAB-XXXX-XXXX-XXXX. Confira e tente de novo.', true); return; }
+    if (!window.crypto || !crypto.subtle) { msgCodigo('Este navegador não consegue verificar o código. Abra o app pelo endereço com https.', true); return; }
+    if (!listaOk()) { msgCodigo('Sem conexão para verificar o código. Conecte à internet e tente de novo.', true); return; }
+    $('ativar').disabled = true;
+    impressao(n).then(function (h) {
+      $('ativar').disabled = false;
+      if (GABARITO_LICENCAS.indexOf(h) < 0) { msgCodigo('Código não encontrado. Confira as letras e os números.', true); return; }
+      guardarCodigo(n); licencaAtiva = true; msgCodigo('', false); $('cod').value = '';
+      mostrarLicenca();
+    });
+  }
+  $('ativar').addEventListener('click', ativar);
+  $('cod').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ativar(); } });
+  $('trocar-codigo').addEventListener('click', function () {
+    guardarCodigo(''); licencaAtiva = false; mostrarLicenca(); $('cod').focus();
+  });
+  if (typeof gabaritoLinkCompra === 'function') {
+    $('comprar').href = gabaritoLinkCompra('app');
+    $('saiba-mais').href = GABARITO_VENDA.pagina;
+  } else { $('comprar').parentNode.hidden = true; }
+  // Ao abrir: confia no código já guardado e confere de novo (um código revogado deixa de valer)
+  var salvo = lerCodigo();
+  var licencaAtiva = !!salvo;
+  mostrarLicenca();
+  if (salvo && listaOk() && window.crypto && crypto.subtle) {
+    impressao(salvo).then(function (h) {
+      if (GABARITO_LICENCAS.indexOf(h) < 0) {
+        guardarCodigo(''); licencaAtiva = false; mostrarLicenca();
+        msgCodigo('O código guardado neste aparelho não vale mais. Fale com quem te vendeu o Gabarito.', true);
+      }
+    });
   }
 
   $('moldura-texto-campo').hidden = true;

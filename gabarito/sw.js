@@ -1,7 +1,9 @@
 /* Service worker do Gabarito: guarda o app para abrir sem internet.
    Ao mudar algum arquivo do app, aumente a VERSAO para os aparelhos pegarem a nova. */
-var VERSAO = 'gabarito-v7';
-var ARQUIVOS = ['./', './index.html', './natal.js', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-maskable-512.png'];
+var VERSAO = 'gabarito-v8';
+var ARQUIVOS = ['./', './index.html', './natal.js', './licencas.js', './venda.js', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-maskable-512.png'];
+// Lista de códigos e dados de venda mudam com frequência: sempre tenta a rede primeiro
+var SEMPRE_REDE = /\/(licencas|venda)\.js$/;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
@@ -23,6 +25,13 @@ self.addEventListener('fetch', function (e) {
       var copia = r.clone(); caches.open(VERSAO).then(function (c) { c.put('./index.html', copia); });
       return r;
     }).catch(function () { return caches.match('./index.html'); }));
+    return;
+  }
+  if (url.origin === location.origin && SEMPRE_REDE.test(url.pathname)) {
+    e.respondWith(fetch(req).then(function (r) {
+      if (r.ok) { var copia = r.clone(); caches.open(VERSAO).then(function (c) { c.put(req, copia); }); }
+      return r;
+    }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
     return;
   }
   // Fontes do Google e arquivos do app: cache primeiro

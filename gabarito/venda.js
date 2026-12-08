@@ -1,0 +1,16 @@
+/* Venda do Gabarito de Ímãs: edite só os valores entre aspas.
+   checkout: link de pagamento da Hotmart/Kiwify. Enquanto estiver vazio,
+   o botão "Comprar" abre o WhatsApp com a mensagem pronta. */
+var GABARITO_VENDA = {
+  preco: "R$ 47,00",
+  precoAntigo: "",          // opcional, ex.: "R$ 97,00" (aparece riscado)
+  checkout: "",             // ex.: "https://pay.kiwify.com.br/xxxx"
+  whatsapp: "5531982598701",
+  pagina: "/gabarito-de-imas.html"
+};
+
+function gabaritoLinkCompra(origem) {
+  if (GABARITO_VENDA.checkout) return GABARITO_VENDA.checkout;
+  var msg = 'Olá! Quero comprar o Gabarito de Ímãs' + (origem ? ' (' + origem + ')' : '') + '.';
+  return 'https://wa.me/' + GABARITO_VENDA.whatsapp + '?text=' + encodeURIComponent(msg);
+}
