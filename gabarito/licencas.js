@@ -1,4 +1,4 @@
-/* Licenças do Gabarito de Ímãs: "impressões digitais" (SHA-256) dos códigos válidos.
+/* Licenças do Gabarito FotoGrude: "impressões digitais" (SHA-256) dos códigos válidos.
    Gerado automaticamente pelo gerador de códigos. Não edite à mão.
    O código em si não pode ser descoberto a partir daqui. */
 var GABARITO_LICENCAS = [

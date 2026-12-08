@@ -1,6 +1,6 @@
 {
-  "name": "Gabarito de Ímãs",
-  "short_name": "Gabarito",
+  "name": "Gabarito FotoGrude",
+  "short_name": "Gabarito FG",
   "description": "Monte folhas com as fotos dos clientes no tamanho certo da máquina de ímã e imprima em tamanho real.",
   "id": "/gabarito/",
   "start_url": "/gabarito/",
