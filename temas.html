@@ -133,6 +133,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .c7{background:linear-gradient(150deg,#F2E8DA,#fff);color:#5B3A1E}
 .logo-ima{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .logo-ima .lg{width:44%;aspect-ratio:1/1;border-radius:22%;border:2px dashed currentColor;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:800;opacity:.9}
+.mural.m4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .mural-legenda{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
 
 /* Pedido livre */
@@ -181,6 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 }
 @media (max-width:480px){
   .mural{gap:12px;padding:4px}
+  .mural.m4{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .chips{top:61px}
 }
 </style>
@@ -384,11 +386,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
       <div class="reveal">
         <div class="mural">
-          <div class="ima" style="--r:-2deg"><img src="fotos/ima-praia-amigas.jpg" alt="Ímã real: amigas na praia ao pôr do sol" loading="lazy"></div>
-          <div class="ima" style="--r:3deg"><img src="fotos/ima-mar.jpg" alt="Ímã real: silhueta no mar com o sol brilhando" loading="lazy"></div>
-          <div class="ima txt c5" style="--r:-3deg"><span>PARTIU PRAIA<small>verão 2026</small></span></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-praia-amigas.jpg" alt="Ímã real: amigas na praia ao pôr do sol" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-mar.jpg" alt="Ímã real: silhueta no mar com o sol brilhando" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-motoclube.jpg" alt="Ímã real: brasão de motoclube" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-cristo-redentor.jpg" alt="Ímã real: Cristo Redentor, Rio de Janeiro" loading="lazy"></div>
+          <div class="ima" style="--r:-2deg"><img src="fotos/ima-torre-eiffel.jpg" alt="Ímã real: Torre Eiffel, Paris" loading="lazy"></div>
+          <div class="ima" style="--r:1deg"><img src="fotos/ima-coliseu.jpg" alt="Ímã real: Coliseu, Roma" loading="lazy"></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-piramides.jpg" alt="Ímã real: pirâmides de Gizé, Egito" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-taj-mahal.jpg" alt="Ímã real: Taj Mahal, Índia" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-estatua-liberdade.jpg" alt="Ímã real: Estátua da Liberdade, Nova York" loading="lazy"></div>
         </div>
-        <p class="mural-legenda">Os dois primeiros são ímãs reais feitos pela FotoGrude; o último é exemplo de arte.</p>
+        <p class="mural-legenda">Todos são ímãs reais feitos pela FotoGrude. Lembrança de viagem, turma ou motoclube: você escolhe.</p>
       </div>
     </div>
   </section>
@@ -407,12 +415,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="acoes"><a class="btn btn-accent" data-tema="Torcida e hobbies">Quero esse tema</a><a class="btn" href="index.html#simulador">Testar minha foto</a></div>
       </div>
       <div class="reveal">
-        <div class="mural">
+        <div class="mural m4">
           <div class="ima" style="--r:-3deg"><img src="fotos/ima-torcida.jpg" alt="Ímã real com a foto do mascote de um time de futebol" loading="lazy"></div>
-          <div class="ima" style="--r:2deg"><img src="fotos/ima-brasil.jpg" alt="Ímã real: bola, bandeira e cachecol do Brasil no estádio" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-galo.jpg" alt="Ímã real: arte do Galo com a frase Galo forte e vingador" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-cruzeiro.jpg" alt="Ímã real: bola e cachecol do Cruzeiro no estádio" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-atletico-estadio.jpg" alt="Ímã real: bola e cachecol do Atlético Mineiro no estádio" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-brasil.jpg" alt="Ímã real: bola, bandeira e cachecol do Brasil no estádio" loading="lazy"></div>
+          <div class="ima" style="--r:-2deg"><img src="fotos/ima-selecao.jpg" alt="Ímã real: bola e cachecol verde e amarelo do Brasil" loading="lazy"></div>
           <div class="ima txt c1" style="--r:-1deg"><span>42 KM<small>minha 1ª maratona</small></span></div>
         </div>
-        <p class="mural-legenda">Os dois primeiros são ímãs reais feitos pela FotoGrude a pedido do cliente; o último é exemplo de arte.</p>
+        <p class="mural-legenda">Os seis primeiros são ímãs reais feitos pela FotoGrude a pedido do cliente; o último é exemplo de arte.</p>
       </div>
     </div>
   </section>
@@ -432,14 +444,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
       <div class="reveal">
         <div class="mural">
-          <div class="ima txt c3" style="--r:-3deg"><span>ROCK<small>a noite do show</small></span></div>
-          <div class="ima txt c2" style="--r:2deg"><span>SERTANEJO<small>modão no volume máximo</small></span></div>
-          <div class="ima txt c6" style="--r:-1deg"><span>FUNK<small>baile da família</small></span></div>
-          <div class="ima txt c4" style="--r:2deg"><span>PAGODE<small>roda de samba de domingo</small></span></div>
-          <div class="ima txt c5" style="--r:-2deg"><span>ESSA É<br>A NOSSA MÚSICA</span></div>
-          <div class="ima txt c1" style="--r:3deg"><span class="hand">Onde as palavras falham, a música fala</span></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-bandas-rock.jpg" alt="Ímã real: mosaico de capas de bandas de rock" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-bandas-show.jpg" alt="Ímã real: mosaico de fotos de shows de rock" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-bandas-capas.jpg" alt="Ímã real: mosaico de capas de discos de rock e metal" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-bandas-mosaico.jpg" alt="Ímã real: mosaico de bandas de rock e metal" loading="lazy"></div>
+          <div class="ima txt c2" style="--r:-1deg"><span>SERTANEJO<small>modão no volume máximo</small></span></div>
+          <div class="ima txt c4" style="--r:3deg"><span>PAGODE<small>roda de samba de domingo</small></span></div>
         </div>
-        <p class="mural-legenda">Exemplos de arte. No seu, vai a sua foto no show ou com a sua banda.</p>
+        <p class="mural-legenda">Os quatro primeiros são ímãs reais feitos pela FotoGrude a pedido do cliente; os outros são exemplos de arte.</p>
       </div>
     </div>
   </section>
@@ -459,11 +471,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
       <div class="reveal">
         <div class="mural">
-          <div class="ima txt c3" style="--r:-3deg"><span>COSPLAY<small>sua foto no evento</small></span></div>
-          <div class="ima txt c2" style="--r:2deg"><span>NOITE DE CINEMA<small>sexta com pipoca</small></span></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-anime-goku.jpg" alt="Ímã real: guerreiro de anime carregando energia" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-anime-dragonball.jpg" alt="Ímã real: arte com personagens de Dragon Ball" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-anime-batalha.jpg" alt="Ímã real: batalha de anime com rajadas de energia" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-anime-naruto.jpg" alt="Ímã real: arte com personagens de Naruto" loading="lazy"></div>
+          <div class="ima" style="--r:-2deg"><img src="fotos/ima-anime-ninja.jpg" alt="Ímã real: retrato de ninja estilo anime" loading="lazy"></div>
+          <div class="ima" style="--r:1deg"><img src="fotos/ima-anime-hunter.jpg" alt="Ímã real: arte com personagens de Hunter x Hunter" loading="lazy"></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-anime-berserk.jpg" alt="Ímã real: cavaleiros em arte de anime sombrio" loading="lazy"></div>
+          <div class="ima txt c3" style="--r:2deg"><span>COSPLAY<small>sua foto no evento</small></span></div>
           <div class="ima txt c5" style="--r:-1deg"><span class="hand">Só mais um episódio…</span></div>
         </div>
-        <p class="mural-legenda">Exemplos de arte. No seu, vai a sua foto.</p>
+        <p class="mural-legenda">Os sete primeiros são ímãs reais feitos pela FotoGrude a pedido do cliente; os outros são exemplos de arte.</p>
       </div>
     </div>
   </section>
@@ -507,12 +525,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="acoes"><a class="btn btn-accent" data-tema="Fé e religião">Quero esse tema</a><a class="btn" href="index.html#pacotes">Ver pacotes</a></div>
       </div>
       <div class="reveal">
-        <div class="mural">
+        <div class="mural m4">
           <div class="ima" style="--r:-3deg"><img src="fotos/ima-sagrado.jpg" alt="Ímã real: Sagrado Coração de Jesus e Imaculado Coração de Maria" loading="lazy"></div>
-          <div class="ima" style="--r:2deg"><img src="fotos/ima-sao-jose.jpg" alt="Ímã real: São José carpinteiro na oficina" loading="lazy"></div>
-          <div class="ima txt c5" style="--r:-1deg"><span>DEUS NO<br>COMANDO</span></div>
-                  </div>
-        <p class="mural-legenda">Os dois primeiros são ímãs reais feitos pela FotoGrude; o último é exemplo de arte. A imagem e a frase você escolhe.</p>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-jesus.jpg" alt="Ímã real: Jesus abençoando" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-aparecida.jpg" alt="Ímã real: Nossa Senhora Aparecida" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-maria.jpg" alt="Ímã real: Nossa Senhora das Graças" loading="lazy"></div>
+          <div class="ima" style="--r:-2deg"><img src="fotos/ima-sao-jose.jpg" alt="Ímã real: São José carpinteiro na oficina" loading="lazy"></div>
+          <div class="ima" style="--r:1deg"><img src="fotos/ima-santo-antonio.jpg" alt="Ímã real: Santo Antônio com o Menino Jesus" loading="lazy"></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-sao-francisco.jpg" alt="Ímã real: São Francisco de Assis" loading="lazy"></div>
+          <div class="ima" style="--r:2deg"><img src="fotos/ima-santa-teresinha.jpg" alt="Ímã real: Santa Teresinha do Menino Jesus" loading="lazy"></div>
+          <div class="ima" style="--r:-1deg"><img src="fotos/ima-sao-jorge.jpg" alt="Ímã real: São Jorge a cavalo" loading="lazy"></div>
+          <div class="ima" style="--r:3deg"><img src="fotos/ima-oxaguia.jpg" alt="Ímã real: Oxaguiã, orixá" loading="lazy"></div>
+          <div class="ima" style="--r:-2deg"><img src="fotos/ima-iansa.jpg" alt="Ímã real: Iansã, orixá" loading="lazy"></div>
+          <div class="ima" style="--r:1deg"><img src="fotos/ima-omolu.jpg" alt="Ímã real: Omolu, orixá" loading="lazy"></div>
+          <div class="ima" style="--r:-3deg"><img src="fotos/ima-exu-caveira.jpg" alt="Ímã real: Exu Caveira" loading="lazy"></div>
+          <div class="ima txt c5" style="--r:2deg"><span>DEUS NO<br>COMANDO</span></div>
+        </div>
+        <p class="mural-legenda">Os treze primeiros são ímãs reais feitos pela FotoGrude, de várias crenças; o último é exemplo de arte. A imagem e a frase você escolhe.</p>
       </div>
     </div>
   </section>
