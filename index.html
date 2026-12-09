@@ -339,7 +339,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   linear-gradient(180deg,#DCE3E7 0%,#C9D2D7 48%,#D8DFE3 100%);
   border-top:1px solid #BCC6CB;border-bottom:1px solid #BCC6CB}
 @media (min-width:1200px){.mural{margin-right:-212px}}
-.mural-track{display:flex;width:max-content;animation:desliza 60s linear infinite}
+.mural-track{display:flex;width:max-content;animation:desliza 90s linear infinite}
 .mural:hover .mural-track,.mural:focus-within .mural-track{animation-play-state:paused}
 .mural-list{display:flex;gap:34px;margin:0;padding:0 17px;list-style:none}
 @keyframes desliza{to{transform:translateX(-50%)}}
@@ -1029,25 +1029,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   // Mural de ímãs: monta a faixa a partir das fotos da geladeira (duas cópias para o loop não ter emenda)
   (function () {
     var mural = document.getElementById('mural'), track = document.getElementById('mural-track');
-    var mags = document.querySelectorAll('#fridge .mag');
+    var mags = Array.prototype.map.call(document.querySelectorAll('#fridge .mag'), function (m) {
+      var f = m.querySelector('img');
+      return { src: f.getAttribute('src'), alt: f.alt, legenda: m.getAttribute('data-legenda') };
+    });
     if (!mural || !mags.length) return;
+    // mais ímãs reais, além dos da geladeira
+    [
+      ['ima-cristo-redentor', 'Cristo Redentor', 'Ímã com o Cristo Redentor no Rio de Janeiro'],
+      ['ima-sao-jorge', 'São Jorge', 'Ímã de São Jorge a cavalo'],
+      ['ima-galo', 'Torcida', 'Ímã com arte do Galo'],
+      ['ima-torre-eiffel', 'Lembrança de viagem', 'Ímã com a Torre Eiffel'],
+      ['ima-aparecida', 'Nossa Senhora', 'Ímã de Nossa Senhora Aparecida'],
+      ['ima-anime-goku', 'Anime', 'Ímã com arte de anime'],
+      ['ima-bandas-rock', 'Rock', 'Ímã com mosaico de bandas de rock'],
+      ['ima-piramides', 'Viagem dos sonhos', 'Ímã com as pirâmides do Egito'],
+      ['ima-santo-antonio', 'Santo Antônio', 'Ímã de Santo Antônio'],
+      ['ima-cruzeiro', 'Paixão pelo time', 'Ímã com bola e cachecol de time no estádio']
+    ].forEach(function (e, i) {
+      mags.splice(1 + i * 2 - (i > 3 ? 4 : 0), 0, { src: 'fotos/' + e[0] + '.jpg', alt: e[2], legenda: e[1] });
+    });
     var giros = [-3, 2, -1.5, 3, -2.5, 1.5];
     function lista(copia) {
       var ul = document.createElement('ul');
       ul.className = 'mural-list';
       if (copia) ul.setAttribute('aria-hidden', 'true');
       // repete as fotos até a faixa ficar mais larga que telas grandes
-      for (var rep = 0; rep < 2; rep++) {
+      for (var rep = 0; rep < 1; rep++) {
         mags.forEach(function (m, i) {
-          var foto = m.querySelector('img');
           var li = document.createElement('li');
           var fig = document.createElement('figure');
           fig.style.setProperty('--r', giros[(i + rep * 3) % giros.length] + 'deg');
           var img = document.createElement('img');
-          img.src = foto.getAttribute('src'); img.alt = (copia || rep) ? '' : foto.alt;
+          img.src = m.src; img.alt = (copia || rep) ? '' : m.alt;
           img.loading = 'lazy'; img.decoding = 'async'; img.width = 190; img.height = 190;
           var cap = document.createElement('figcaption');
-          cap.textContent = m.getAttribute('data-legenda');
+          cap.textContent = m.legenda;
           fig.appendChild(img); fig.appendChild(cap); li.appendChild(fig); ul.appendChild(li);
         });
       }
