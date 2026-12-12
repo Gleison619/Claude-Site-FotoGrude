@@ -39,7 +39,7 @@
       "image": [
         "https://fotogrude.buytoday99.com/fotos/ima-gato.jpg",
         "https://fotogrude.buytoday99.com/fotos/ima-cachorro.jpg",
-        "https://fotogrude.buytoday99.com/fotos/ima-feliz-natal.jpg"
+        "https://fotogrude.buytoday99.com/fotos/ima-torcida.jpg"
       ],
       "brand": { "@type": "Brand", "name": "FotoGrude" },
       "offers": {
@@ -470,7 +470,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       <div class="fridge" id="fridge" aria-label="Ímãs reais feitos pela FotoGrude. Toque em um para ampliar.">
         <button type="button" class="mag" style="--l:6%;--t:3%;--w:38%;--r:-6deg;--d:.15s" data-legenda="Amigas na praia"><img src="fotos/ima-praia-amigas.jpg" width="800" height="800" alt="Ímã com a foto de amigas na praia ao pôr do sol" fetchpriority="high"></button>
         <button type="button" class="mag" style="--l:56%;--t:4%;--w:38%;--r:5deg;--d:.25s" data-legenda="O gato da casa"><img src="fotos/ima-gato.jpg" width="800" height="800" alt="Ímã com a foto de um gato preto bocejando"></button>
-        <button type="button" class="mag" style="--l:2%;--t:35%;--w:31%;--r:3deg;--d:.35s" data-legenda="Lembrança de Natal"><img src="fotos/ima-feliz-natal.jpg" width="800" height="800" alt="Ímã de Feliz Natal sobre fundo vermelho"></button>
+        <button type="button" class="mag" style="--l:2%;--t:35%;--w:31%;--r:3deg;--d:.35s" data-legenda="Dia de praia"><img src="fotos/ima-mar.jpg" width="800" height="800" alt="Ímã com a silhueta de uma pessoa no mar com o sol brilhando"></button>
         <button type="button" class="mag" style="--l:34.5%;--t:33%;--w:31%;--r:-2deg;--d:.45s;--z:3" data-legenda="O pet da família"><img src="fotos/ima-cachorro.jpg" width="800" height="800" alt="Ímã com a foto de um cachorro lulu da pomerânia"></button>
         <button type="button" class="mag" style="--l:67%;--t:35%;--w:31%;--r:4deg;--d:.55s" data-legenda="Paixão de torcedor"><img src="fotos/ima-torcida.jpg" width="800" height="800" alt="Ímã com a foto do mascote de um time de futebol" loading="lazy"></button>
         <button type="button" class="mag" style="--l:6%;--t:65%;--w:38%;--r:4deg;--d:.65s" data-legenda="Frase divertida"><img src="fotos/ima-borogodo.jpg" width="800" height="800" alt="Ímã com a frase Aqui tem borogodó em estilo azulejo" loading="lazy"></button>
@@ -481,7 +481,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   </section>
 
   <!-- Mural: os ímãs reais passando numa faixa de metal (montado pelo script a partir dos ímãs da geladeira) -->
-  <section class="mural" id="mural" aria-label="Ímãs reais feitos pela FotoGrude" hidden>
+  <section class="mural" id="mural" aria-label="Ímãs feitos pela FotoGrude e fotos de exemplo de temas" hidden>
     <div class="mural-track" id="mural-track"></div>
   </section>
 
@@ -1048,6 +1048,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       ['ima-cruzeiro', 'Paixão pelo time', 'Ímã com bola e cachecol de time no estádio']
     ].forEach(function (e, i) {
       mags.splice(1 + i * 2 - (i > 3 ? 4 : 0), 0, { src: 'fotos/' + e[0] + '.jpg', alt: e[2], legenda: e[1] });
+    });
+    // fotos de exemplo de temas com pessoas (não são pedidos de clientes), intercaladas com os ímãs reais
+    [
+      ['exemplo-recem-nascido', 'Exemplo · Bebê', 'Foto de exemplo: recém-nascido dormindo num cesto'],
+      ['exemplo-casamento', 'Exemplo · Casamento', 'Foto de exemplo: noivos no dia do casamento'],
+      ['exemplo-criancas-brincando', 'Exemplo · Crianças', 'Foto de exemplo: crianças brincando no quintal'],
+      ['exemplo-natal-familia', 'Exemplo · Natal em família', 'Foto de exemplo: família na ceia de Natal'],
+      ['exemplo-trabalho', 'Exemplo · Equipe', 'Foto de exemplo: colegas de trabalho comemorando'],
+      ['exemplo-sitio-animais', 'Exemplo · No sítio', 'Foto de exemplo: pai e filha com um bezerro no sítio'],
+      ['exemplo-avo-pescaria', 'Exemplo · Com o avô', 'Foto de exemplo: avô e neto pescando'],
+      ['exemplo-mae-e-filhos', 'Exemplo · Mãe e filhos', 'Foto de exemplo: mãe brincando com os filhos']
+    ].forEach(function (e, i) {
+      mags.splice(2 + i * 3, 0, { src: 'fotos/' + e[0] + '.jpg', alt: e[2], legenda: e[1] });
     });
     var giros = [-3, 2, -1.5, 3, -2.5, 1.5];
     function lista(copia) {
