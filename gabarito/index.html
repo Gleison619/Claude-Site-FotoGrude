@@ -293,7 +293,13 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
   // Listas de molduras e cartões vindas do natal.js
   Object.keys(NATAL.MOLDURAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.MOLDURAS[k].nome; $('moldura').appendChild(o); });
-  Object.keys(NATAL.CARTOES).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.CARTOES[k].nome; $('cartao-modelo').appendChild(o); });
+  // Cartões em dois grupos: os em forma de geladeira e os clássicos de Natal
+  var grupos = {};
+  Object.keys(NATAL.CARTOES).forEach(function (k) {
+    var g = /^geladeira/.test(k) ? 'Geladeiras' : 'Cartões clássicos de Natal', o = document.createElement('option');
+    if (!grupos[g]) { grupos[g] = document.createElement('optgroup'); grupos[g].label = g; $('cartao-modelo').appendChild(grupos[g]); }
+    o.value = k; o.textContent = NATAL.CARTOES[k].nome; grupos[g].appendChild(o);
+  });
 
   // Textos sugeridos de cada cartão: ao trocar o modelo, só muda o que a pessoa não editou
   var TEXTOS_CARTAO = { titulo: 'c-titulo', frase1: 'c-frase1', frase2: 'c-frase2' }, PADRAO_CARTAO = {}, padraoAtual = {};

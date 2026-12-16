@@ -257,10 +257,10 @@ var NATAL = (function () {
   }
   function textosGeladeira(titulo, frase) {
     return [
-      { campo: 'titulo', x: 51, y: 33, size: 12.5, font: 'script', fill: titulo },
+      { campo: 'titulo', x: 51, y: 33, size: 12.5, font: 'script', fill: titulo, cabe: 12.6 },
       { campo: 'frase1', x: 51, y: 41, size: 3.5, font: 'serif', italic: true, fill: frase, max: 42 },
       { campo: 'frase2', x: 50, y: 116, size: 3.8, font: 'serif', italic: true, fill: frase, max: 38 },
-      { campo: 'assinatura', x: 50, y: 126.5, size: 5.6, font: 'script', fill: titulo }
+      { campo: 'assinatura', x: 50, y: 126.5, size: 5.6, font: 'script', fill: titulo, cabe: 30 }
     ];
   }
   var RECADO_IMA = 'Para a sua geladeira ou qualquer superfície metálica.';
@@ -293,6 +293,147 @@ var NATAL = (function () {
     textos: textosGeladeira('#1F4468', '#27415A'),
     vaga: { cor: '#2F5D8A', fundo: 'rgba(255,255,255,.55)' },
     padrao: { titulo: 'Boas memórias', frase1: 'Uma memória para ver todos os dias.', frase2: RECADO_IMA }
+  };
+
+  // ---------- Mais geladeiras: datas e ocasiões ----------
+  function grupo(x, y, s, miolo, ang) { return '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s) + ')' + (ang ? ' rotate(' + ang + ')' : '') + '">' + miolo + '</g>'; }
+  function espalhar(pts, f) { return pts.map(f).join(''); }
+  var LADOS = [[5, 34], [95, 28], [5, 74], [95, 66], [5, 108], [95, 104]];
+  function flor(x, y, s, cor, miolo) {
+    var o = '', i;
+    for (i = 0; i < 6; i++) o += '<ellipse cx="0" cy="-2.3" rx="1.5" ry="2.2" transform="rotate(' + i * 60 + ')" fill="' + cor + '"/>';
+    return grupo(x, y, s, o + '<circle r="1.35" fill="' + (miolo || '#F5C04A') + '"/>');
+  }
+  function ramo(x, y, ang, s) { return '<g transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + ang + ') scale(' + s + ')"><path d="M0 0 C2 -2.6 6 -2.4 8 0 C6 2.4 2 2.6 0 0Z" fill="#4E9A6C"/><path d="M.6 0 H7" stroke="#fff" stroke-width=".3" opacity=".5"/></g>'; }
+  function floreira() {
+    // flores ao longo do topo da geladeira
+    var cs = ['#E0567C', '#FFFFFF', '#F58F6C', '#B58AD6', '#FFFFFF', '#E0567C', '#F58F6C'], o = '', i;
+    for (i = 0; i < 12; i++) o += ramo(16 + i * 6.2, 15, i % 2 ? -38 : -140, .8) + ramo(14 + i * 6.4, 15.6, i % 2 ? 20 : 160, .7);
+    for (i = 0; i < 7; i++) o += flor(17 + i * 11, i % 2 ? 11.4 : 14, i % 2 ? 1.25 : 1.05, cs[i], cs[i] === '#FFFFFF' ? '#F5C04A' : '#FFE9A8');
+    return o;
+  }
+  function buque(x, y, s, papel) {
+    return grupo(x, y, s, ramo(0, -7, -60, .9) + ramo(0, -7, -120, .9) + flor(-3.2, -10, .95, '#E0567C', '#FFE9A8') + flor(3.2, -10, .95, '#B58AD6', '#FFE9A8') + flor(0, -13, 1, '#FFFFFF') +
+      '<path d="M-5.4 -8.4 L5.4 -8.4 L1.8 0 H-1.8Z" fill="' + papel + '"/><path d="M-5.4 -8.4 L0 -5.4 L5.4 -8.4 L1.8 0 H-1.8Z" fill="#fff" opacity=".28"/>' + laco(0, -3, .25, '#A21F52', '#7A1640'));
+  }
+  function balao(x, y, s, cor, formaCoracao) {
+    return grupo(x, y, s, '<path d="M0 4.4 Q1.6 9 -.6 13.5" stroke="#9A9094" stroke-width=".35" fill="none"/>' +
+      (formaCoracao ? coracao(0, .6, 1.25, cor) : '<ellipse cx="0" cy="0" rx="3.5" ry="4.2" fill="' + cor + '"/><path d="M-.8 4.9 L0 3.9 L.8 4.9Z" fill="' + cor + '"/>') +
+      '<ellipse cx="-1.3" cy="-1.5" rx=".6" ry="1.1" transform="rotate(25 -1.3 -1.5)" fill="#fff" opacity=".6"/>');
+  }
+  function bolo(x, y, s) {
+    var v = [-3, 0, 3].map(function (a, i) { return '<rect x="' + (a - .35) + '" y="-11.6" width=".7" height="3" fill="' + ['#2F8FB5', '#F5C04A', '#4E9A6C'][i] + '"/><path d="M' + a + ' -13.6 C' + (a - .8) + ' -12.6 ' + (a - .5) + ' -11.8 ' + a + ' -11.8 C' + (a + .5) + ' -11.8 ' + (a + .8) + ' -12.6 ' + a + ' -13.6Z" fill="#F58A2C"/>'; }).join('');
+    return grupo(x, y, s, v + '<rect x="-9.5" y="-.8" width="19" height=".8" rx=".4" fill="#D5CBC6"/><rect x="-8" y="-5" width="16" height="4.3" rx=".8" fill="#F7B3C6"/><rect x="-5.5" y="-8.8" width="11" height="4" rx=".8" fill="#FFF3F6"/>' +
+      '<path d="M-8 -4.6 V-3.2 Q-6.7 -1.8 -5.4 -3.2 T-2.7 -3.2 T0 -3.2 T2.7 -3.2 T5.4 -3.2 T8 -3.2 V-4.6Q8 -5 7.2 -5 H-7.2Q-8 -5 -8 -4.6Z" fill="#A21F52"/>' +
+      '<circle cx="-3.4" cy="-6.6" r=".5" fill="#F5C04A"/><circle cx="-1" cy="-7.2" r=".5" fill="#2F8FB5"/><circle cx="1.6" cy="-6.4" r=".5" fill="#D9467E"/><circle cx="3.8" cy="-7.2" r=".5" fill="#4E9A6C"/>');
+  }
+  function chapeuFesta(x, y, s) {
+    return grupo(x, y, s, '<path d="M-3.4 0 L0 -8.4 L3.4 0Z" fill="#2F8FB5"/><path d="M-2.5 -2.2 L2.2 -3 L1.6 -4.4 L-1.9 -3.8Z" fill="#FFF3C9"/><circle cy="-8.6" r="1.2" fill="#D9467E"/><rect x="-3.8" y="-.8" width="7.6" height=".9" rx=".4" fill="#D9467E"/>');
+  }
+  function confete(x, y, i) {
+    var c = ['#D9467E', '#2F8FB5', '#4E9A6C', '#F58A2C', '#7C5CB0'][i % 5];
+    return i % 3 ? '<rect x="' + x + '" y="' + y + '" width="1.6" height=".8" rx=".2" transform="rotate(' + i * 47 + ' ' + x + ' ' + y + ')" fill="' + c + '"/>' : '<circle cx="' + x + '" cy="' + y + '" r=".7" fill="' + c + '"/>';
+  }
+  var CONFETES = [[4, 22], [7, 29], [3, 46], [7, 53], [4, 66], [6, 80], [3, 88], [7, 98], [4, 116], [96, 20], [93, 46], [97, 54], [94, 66], [96, 78], [93, 88], [97, 97], [94, 112], [8, 8], [36, 4], [64, 5], [91, 9], [30, 10], [70, 11]];
+  function bigode(x, y, s, cor) { return grupo(x, y, s, '<path d="M0 -.6 C-1.4 -2.4 -3.6 -1.6 -4.4 0 C-5 1 -6 .9 -6.4 .2 C-6.2 2.6 -2.2 3 0 .9 C2.2 3 6.2 2.6 6.4 .2 C6 .9 5 1 4.4 0 C3.6 -1.6 1.4 -2.4 0 -.6Z" fill="' + cor + '"/>'); }
+  function chapeu(x, y, s) { return grupo(x, y, s, '<rect x="-8" y="-1.5" width="16" height="1.5" rx=".75" fill="#6B4A2F"/><path d="M-5 -1.4 C-5 -6.6 -4 -7.4 -1.6 -6.8 Q0 -6 1.6 -6.8 C4 -7.4 5 -6.6 5 -1.4Z" fill="#7D5839"/><rect x="-5" y="-3" width="10" height="1.6" fill="#2B2B33"/>'); }
+  function trofeu(x, y, s) {
+    return grupo(x, y, s, '<path d="M-3 -9 C-6.4 -9 -5.6 -4.8 -2.4 -4.6 M3 -9 C6.4 -9 5.6 -4.8 2.4 -4.6" stroke="#E0A72E" stroke-width=".9" fill="none"/><path d="M-3.4 -10 H3.4 C3.4 -5.6 2 -3.8 0 -3.6 C-2 -3.8 -3.4 -5.6 -3.4 -10Z" fill="#F5C04A"/><rect x="-.7" y="-3.8" width="1.4" height="2" fill="#E0A72E"/><rect x="-2.8" y="-1.9" width="5.6" height="1.9" rx=".4" fill="#5B3A1E"/>' + estrela(0, -7.4, 1.4, '#fff'));
+  }
+  function gravata(x, y, s, cor) { return grupo(x, y, s, '<path d="M-1.8 -6 H1.8 L1 -3.6 H-1Z" fill="' + cor + '"/><path d="M-1 -3.6 H1 L2.4 5 L0 7.4 L-2.4 5Z" fill="' + cor + '"/><path d="M-1.5 -.4 L1.3 -1.8 L1.5 -.6 L-1.7 .9Z M-2 2.6 L1.8 .8 L2 2 L-2.2 3.9Z" fill="#fff" opacity=".45"/>'); }
+  function maca(x, y, s) { return grupo(x, y, s, '<path d="M0 -6.6 C-1.2 -7.8 -4.6 -7.6 -4.6 -4 C-4.6 -1.2 -2.6 0 -1.6 0 C-.8 0 -.6 -.3 0 -.3 C.6 -.3 .8 0 1.6 0 C2.6 0 4.6 -1.2 4.6 -4 C4.6 -7.6 1.2 -7.8 0 -6.6Z" fill="#D6293E"/><path d="M0 -6.6 Q0 -8.6 1 -9.4" stroke="#5B3A1E" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M.7 -8 C1.8 -9.6 3.8 -9.4 4.2 -8.8 C3.2 -7.4 1.6 -7.3 .7 -8Z" fill="#4E9A6C"/><ellipse cx="-2.6" cy="-4.8" rx=".7" ry="1.3" transform="rotate(20 -2.6 -4.8)" fill="#fff" opacity=".55"/>'); }
+  function lapis(x, y, ang, s, cor) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + ang + ') scale(' + s + ')"><rect x="-.9" y="-9" width="1.8" height="9" fill="' + cor + '"/><rect x="-.3" y="-9" width=".6" height="9" fill="#fff" opacity=".3"/><path d="M-.9 -9 L0 -11.4 L.9 -9Z" fill="#F2D2B6"/><path d="M-.35 -10.5 L0 -11.4 L.35 -10.5Z" fill="#2B2B33"/></g>'; }
+  function potelapis(x, y, s) { return grupo(x, y, s, lapis(-1.6, -3, -14, .8, '#F5C04A') + lapis(0, -3, 0, .9, '#D9467E') + lapis(1.7, -3, 14, .8, '#4A8FC2') + '<path d="M-3.2 -6 H3.2 L2.8 0 H-2.8Z" fill="#F58A2C"/><rect x="-3.4" y="-6.4" width="6.8" height="1.2" rx=".5" fill="#DB7420"/>'); }
+  function urso(x, y, s) {
+    return grupo(x, y, s, '<circle cx="-3" cy="-11.6" r="1.6" fill="#B98254"/><circle cx="3" cy="-11.6" r="1.6" fill="#B98254"/><circle cx="-3" cy="-11.6" r=".8" fill="#EBC9A4"/><circle cx="3" cy="-11.6" r=".8" fill="#EBC9A4"/><ellipse cx="0" cy="-3.4" rx="3.9" ry="3.6" fill="#B98254"/><ellipse cx="0" cy="-3.1" rx="2.2" ry="2.4" fill="#EBC9A4"/><circle cx="0" cy="-9" r="3.7" fill="#C28D5E"/>' +
+      '<ellipse cx="0" cy="-7.9" rx="1.7" ry="1.3" fill="#EBC9A4"/><circle cx="-1.4" cy="-9.6" r=".42" fill="#2B2B33"/><circle cx="1.4" cy="-9.6" r=".42" fill="#2B2B33"/><ellipse cx="0" cy="-8.4" rx=".55" ry=".38" fill="#2B2B33"/><path d="M-.7 -7.5 Q0 -6.9 .7 -7.5" stroke="#2B2B33" stroke-width=".25" fill="none"/><ellipse cx="-3.2" cy="-.9" rx="1.6" ry="1.2" fill="#B98254"/><ellipse cx="3.2" cy="-.9" rx="1.6" ry="1.2" fill="#B98254"/>' + laco(0, -5.6, .2, '#E58BAA', '#C4637F'));
+  }
+  function mamadeira(x, y, s) { return grupo(x, y, s, '<rect x="-2.6" y="-7.4" width="5.2" height="7.4" rx="1.2" fill="#FFFFFF" stroke="#B9AFC6" stroke-width=".3"/><path d="M-2.4 -4.6 H2.4 V-1.2 Q2.4 -.2 1.4 -.2 H-1.4 Q-2.4 -.2 -2.4 -1.2Z" fill="#FFF0C9"/><rect x="-2.9" y="-8.8" width="5.8" height="1.6" rx=".5" fill="#7FB7C9"/><path d="M-1.3 -8.8 Q-1.2 -10.2 -.6 -10.6 Q-.6 -11.8 0 -11.8 Q.6 -11.8 .6 -10.6 Q1.2 -10.2 1.3 -8.8Z" fill="#F0B99A"/><path d="M.6 -5.6 H2 M.6 -4.2 H2 M.6 -2.8 H2" stroke="#8C84A0" stroke-width=".25"/>'); }
+  function cubos(x, y, s) {
+    function cubo(a, b, cor, l) { return '<rect x="' + a + '" y="' + b + '" width="4.6" height="4.6" rx=".6" fill="' + cor + '"/><rect x="' + (a + .6) + '" y="' + (b + .6) + '" width="3.4" height="3.4" rx=".4" fill="#fff" opacity=".85"/>' + (l === 'c' ? coracao(a + 2.3, b + 2.4, .38, cor) : estrela(a + 2.3, b + 2.4, 1.2, cor)); }
+    return grupo(x, y, s, cubo(-4.9, -4.6, '#E58BAA', 'c') + cubo(.2, -4.6, '#7FB7C9', 'e') + cubo(-2.3, -9.3, '#F5C04A', 'c'));
+  }
+  function neveNoTopo() {
+    return '<path d="M9 24 C8 15 14 11.4 24 12.4 C36 10.4 48 12.2 58 11.2 C70 10.2 92 10.4 91 23 C90.6 26 87.6 26 87 23 C86 20.2 83 20.4 82 22 C80.6 24.4 78 24 77 21.4 C75.6 19 72 19.4 70 20.4 C66 22.2 64 19.4 60 19.6 C55 20 54 22 50 21.2 C46 20.2 45 18.8 41 19.6 C37 20.4 36 23 32.6 22 C30 21 29 19.4 26 20.4 C23 21.6 23 25.4 20.4 25 C17.6 24.6 18 21.6 15.4 22 C13 22.4 13.6 27 11.4 27 C9.6 27 9.2 25.6 9 24Z" fill="#FFFFFF"/>' +
+      '<path d="M16 16 C24 13.6 40 14.6 52 13.8" stroke="#DCE9F2" stroke-width=".8" fill="none" stroke-linecap="round"/>';
+  }
+  function fundoLiso(cor) { return '<rect width="100" height="140" fill="' + cor + '"/>'; }
+  var FRASE_DIA = 'Uma memória para ver todos os dias.';
+
+  CARTOES.geladeiraVermelha = {
+    nome: 'Geladeira vermelha (o ano todo)',
+    fundo: fundoLiso('#FFF8EF') + espalhar(LADOS, function (p, i) { return coracao(p[0], p[1], i % 2 ? .65 : .8, i % 2 ? '#F5C04A' : '#D6293E'); }) +
+      vasinho(25, 16.4, .95, '#FFFFFF') + '<path d="M21.9 10.7 H28.1 L27.6 16 H22.4Z" fill="none" stroke="#D9CBBE" stroke-width=".3"/>' + livros(50, 16.2, 1) + xicara(75, 16.2, 1, '#2F5D8A') +
+      geladeira({ id: 'verm', corpo: '#A3152B', clara: '#E2546A', porta: '#CC2E45', lado: '#B92138' }),
+    textos: textosGeladeira('#FFF1DC', '#FFFFFF'),
+    vaga: { cor: '#8E0B21', fundo: 'rgba(255,250,244,.9)' },
+    padrao: { titulo: 'Com carinho', frase1: FRASE_DIA, frase2: RECADO_IMA }
+  };
+  CARTOES.geladeiraNatalVermelha = {
+    nome: 'Geladeira de Natal (vermelha com neve)',
+    fundo: fundoLiso('#E6F0F4') + espalhar([[5, 34, 2.4], [95, 40, 2.6], [4.6, 60, 1.8], [95.4, 70, 2], [5, 88, 2.6], [95, 98, 2.2], [12, 6, 2], [34, 5, 1.6], [64, 6, 1.8], [89, 5, 2.2]], function (p) { return floco(p[0], p[1], p[2], '#FFFFFF', .45); }) +
+      '<path d="M-2 133 Q24 128 50 132 T102 131 V142 H-2Z" fill="#FFFFFF"/>' +
+      geladeira({ id: 'natverm', corpo: '#9E1429', clara: '#DC4A60', porta: '#C5283F', lado: '#B21D34' }) + neveNoTopo() +
+      azevinho(50, 13.4, 0, 1.05) + bola(22, 19.5, 2.3, '#E9C46A') + bola(79, 20.5, 2.3, '#1E6B3A') +
+      presente(2.5, 137, 12, 9, '#1E6B3A', '#F0C75E') + presente(84, 137, 13, 11, '#E9C46A', '#C8102E') + presente(79, 137.6, 7, 5.5, '#FFFFFF', '#1E6B3A'),
+    textos: textosGeladeira('#FFF1DC', '#FFFFFF').map(function (t) { if (t.campo === 'titulo') { t.y = 35.5; } if (t.campo === 'frase1') { t.y = 42.5; } return t; }),
+    vaga: { cor: '#8E0B21', fundo: 'rgba(255,250,244,.9)' },
+    padrao: { titulo: 'Feliz Natal', frase1: 'Um pedacinho do nosso Natal para você.', frase2: 'Que este Natal seja cheio de amor, luz e boas memórias.' }
+  };
+  CARTOES.geladeiraMaes = {
+    nome: 'Geladeira Dia das Mães',
+    fundo: fundoLiso('#FFF9F3') + espalhar(LADOS, function (p, i) { return i % 2 ? coracao(p[0], p[1], .75, '#E0567C') : flor(p[0], p[1], .62, ['#B58AD6', '', '#F58F6C', '', '#E0567C'][i], '#F5C04A'); }) +
+      geladeira({ id: 'maes', corpo: '#E99A86', clara: '#FFE3DA', porta: '#FBCDBF', lado: '#F4B5A4' }) + floreira() + buque(9, 137.5, .95, '#F5C04A') + buque(91, 137.5, .95, '#F7B3C6'),
+    textos: textosGeladeira('#A21F52', '#6A2A36'),
+    vaga: { cor: '#A21F52', fundo: 'rgba(255,255,255,.6)' },
+    padrao: { titulo: 'Feliz Dia das Mães', frase1: 'Para a melhor mãe do mundo.', frase2: 'Obrigado por encher a nossa vida de amor todos os dias.' }
+  };
+  CARTOES.geladeiraPais = {
+    nome: 'Geladeira Dia dos Pais',
+    fundo: fundoLiso('#F7F5EF') + espalhar(LADOS, function (p, i) { return i % 2 ? estrela(p[0], p[1], 1.6, '#E0A72E') : (i === 2 ? bigode(p[0], p[1], .62, '#3B3A44') : gravata(p[0], p[1], .68, i ? '#C23B4A' : '#2F6F8F')); }) +
+      xicara(24, 16.2, 1.05, '#C23B4A') + chapeu(50, 16.2, 1.1) + trofeu(76, 16.2, 1.05) +
+      geladeira({ id: 'pais', corpo: '#1F4A63', clara: '#4F88A6', porta: '#34708F', lado: '#285E7B' }),
+    textos: textosGeladeira('#FFE9B8', '#FFFFFF'),
+    vaga: { cor: '#1F4A63', fundo: 'rgba(255,255,255,.9)' },
+    padrao: { titulo: 'Feliz Dia dos Pais', frase1: 'Para o melhor pai do mundo.', frase2: 'Nosso herói de todos os dias.' }
+  };
+  CARTOES.geladeiraAniversario = {
+    nome: 'Geladeira de aniversário',
+    fundo: fundoLiso('#FFFDF6') + espalhar(CONFETES, function (p, i) { return confete(p[0], p[1], i); }) +
+      balao(5, 33, .85, '#D9467E') + balao(95, 32, .85, '#2F8FB5') + chapeuFesta(24, 16.2, 1.05) + bolo(50, 16.2, 1) + presente(71, 16.2, 10, 6.4, '#4E9A6C', '#FFF3C9') +
+      geladeira({ id: 'aniv', corpo: '#EBA92B', clara: '#FFF0BF', porta: '#FCD978', lado: '#F6C650' }) +
+      presente(2.5, 137, 12, 9, '#D9467E', '#FFF3C9') + presente(84, 137, 13, 11, '#2F8FB5', '#FFF3C9') + presente(79, 137.6, 7, 5.5, '#FFFFFF', '#D9467E'),
+    textos: textosGeladeira('#A21F52', '#5B3A1E'),
+    vaga: { cor: '#A21F52', fundo: 'rgba(255,255,255,.65)' },
+    padrao: { titulo: 'Feliz Aniversário', frase1: 'Hoje o dia é todo seu!', frase2: 'Obrigado por fazer parte desta festa e das nossas memórias.' }
+  };
+  CARTOES.geladeiraNamorados = {
+    nome: 'Geladeira Dia dos Namorados',
+    fundo: fundoLiso('#FDE9EE') + espalhar(LADOS.slice(2), function (p, i) { return coracao(p[0], p[1], i % 2 ? .65 : .9, i % 2 ? '#F29BB0' : '#D6293E'); }) +
+      balao(5, 30, .85, '#D6293E', true) + balao(95, 26, .85, '#E8688A', true) + xicara(42, 16.2, 1.1, '#D6293E') + grupo(58, 16.2, 1, '<g transform="scale(-1 1)">' + xicara(0, 0, 1.1, '#3B3A44') + '</g>') + coracao(50, 5.4, 1, '#D6293E') + coracao(46.6, 2.6, .4, '#E8688A') + coracao(53.6, 2.2, .45, '#E8688A') +
+      vasinho(21, 16.4, .85, '#F29BB0') + livros(78, 16.2, .85) +
+      geladeira({ id: 'namor', corpo: '#CF3B55', clara: '#FFFFFF', porta: '#FFF6F2', lado: '#FBE3E1' }),
+    textos: textosGeladeira('#B3122E', '#5A2430'),
+    vaga: { cor: '#D6293E', fundo: 'rgba(253,233,238,.7)' },
+    padrao: { titulo: 'Eu amo você', frase1: 'Você é a minha melhor memória.', frase2: 'Para lembrar de nós toda vez que abrir a geladeira.' }
+  };
+  CARTOES.geladeiraProfessora = {
+    nome: 'Geladeira para professora',
+    fundo: fundoLiso('#FFFBF0') + espalhar(LADOS, function (p, i) { return i % 2 ? estrela(p[0], p[1], 1.6, '#F5C04A') : lapis(p[0], p[1] + 5, i === 2 ? -12 : 10, .95, ['#F58A2C', '', '#4A8FC2', '', '#D9467E'][i]); }) +
+      maca(24, 16.2, 1.1) + livros(50, 16.2, 1.15) + potelapis(76, 16.2, .95) +
+      geladeira({ id: 'prof', corpo: '#1F5C43', clara: '#4F9474', porta: '#33775A', lado: '#286A4E' }),
+    textos: textosGeladeira('#FFE9B8', '#FFFFFF'),
+    vaga: { cor: '#1F5C43', fundo: 'rgba(255,255,255,.9)' },
+    padrao: { titulo: 'Obrigado, Prô!', frase1: 'Você marcou a nossa história.', frase2: 'Obrigado por ensinar com tanto carinho e dedicação.' }
+  };
+  CARTOES.geladeiraBebe = {
+    nome: 'Geladeira nascimento e chá de bebê',
+    fundo: fundoLiso('#FBF8FF') + espalhar(LADOS, function (p, i) { return i % 2 ? estrela(p[0], p[1], 1.6, '#F5C04A') : coracao(p[0], p[1], .8, ['#E58BAA', '', '#7FB7C9', '', '#B58AD6'][i]); }) +
+      mamadeira(24, 16.2, 1.05) + urso(50, 16.4, 1.1) + cubos(76, 16.2, 1.05) +
+      geladeira({ id: 'bebe', corpo: '#B49BD0', clara: '#EFE6F9', porta: '#D9C9EC', lado: '#C9B5E0' }),
+    textos: textosGeladeira('#5F3F86', '#4A3A60'),
+    vaga: { cor: '#7C5CB0', fundo: 'rgba(255,255,255,.6)' },
+    padrao: { titulo: 'Cheguei!', frase1: 'Uma lembrancinha com muito amor.', frase2: 'Obrigado por fazer parte da minha história desde o começo.' }
   };
 
   // ---------- Brindes: ímãs com arte pronta (sem foto), 0–100 = frente do ímã ----------
@@ -636,8 +777,10 @@ var NATAL = (function () {
         if (!v) return;
       }
       var linhas = quebrar(v, t.max);
+      // texto mais longo que o espaço ("cabe" = nº de letras no tamanho cheio) encolhe para não sair do desenho
+      var tam = t.cabe && v.length > t.cabe ? n(t.size * t.cabe / v.length) : t.size;
       linhas.forEach(function (l, i) {
-        out.push({ s: l, x: t.x, y: t.y + i * t.size * 1.35 - (linhas.length - 1) * t.size * .35, size: t.size, font: t.font, fill: t.fill, italic: t.italic, rot: t.rot || 0 });
+        out.push({ s: l, x: t.x, y: t.y + i * t.size * 1.35 - (linhas.length - 1) * t.size * .35, size: tam, font: t.font, fill: t.fill, italic: t.italic, rot: t.rot || 0 });
       });
     });
     return out;
