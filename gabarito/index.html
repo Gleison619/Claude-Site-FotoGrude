@@ -173,7 +173,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
     <div class="abas" role="tablist" aria-label="O que montar">
       <button type="button" role="tab" id="aba-imas" aria-selected="true" aria-controls="painel-imas">Ímãs</button>
-      <button type="button" role="tab" id="aba-cartoes" aria-selected="false" aria-controls="painel-cartoes">Cartões de Natal</button>
+      <button type="button" role="tab" id="aba-cartoes" aria-selected="false" aria-controls="painel-cartoes">Cartões</button>
     </div>
 
     <div class="painel" id="painel-imas" role="tabpanel" aria-labelledby="aba-imas">
@@ -294,6 +294,19 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   // Listas de molduras e cartões vindas do natal.js
   Object.keys(NATAL.MOLDURAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.MOLDURAS[k].nome; $('moldura').appendChild(o); });
   Object.keys(NATAL.CARTOES).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.CARTOES[k].nome; $('cartao-modelo').appendChild(o); });
+
+  // Textos sugeridos de cada cartão: ao trocar o modelo, só muda o que a pessoa não editou
+  var TEXTOS_CARTAO = { titulo: 'c-titulo', frase1: 'c-frase1', frase2: 'c-frase2' }, PADRAO_CARTAO = {}, padraoAtual = {};
+  Object.keys(TEXTOS_CARTAO).forEach(function (c) { PADRAO_CARTAO[c] = padraoAtual[c] = $(TEXTOS_CARTAO[c]).value; });
+  function textosDoModelo() {
+    var p = NATAL.CARTOES[$('cartao-modelo').value].padrao || PADRAO_CARTAO;
+    Object.keys(TEXTOS_CARTAO).forEach(function (c) {
+      var campo = $(TEXTOS_CARTAO[c]);
+      if (campo.value === padraoAtual[c]) campo.value = p[c];
+      padraoAtual[c] = p[c];
+    });
+  }
+  $('cartao-modelo').addEventListener('change', textosDoModelo);
 
   function cfg() {
     var c = {};
@@ -816,7 +829,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
           x.restore();
           if (k.gCorte) { x.strokeStyle = '#9AA4AA'; x.lineWidth = 0.25 * DPMM; x.strokeRect(X, Y, cw, ch); }
         }
-        baixarCanvas(cv, 'cartoes-natal-folha-' + (p + 1) + '.png');
+        baixarCanvas(cv, 'cartoes-folha-' + (p + 1) + '.png');
       }
     });
   }

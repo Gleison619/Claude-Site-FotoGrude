@@ -197,6 +197,104 @@ var NATAL = (function () {
     }
   };
 
+  // ---------- Cartões em forma de geladeira (o ímã vai colado na porta) ----------
+  function coracao(x, y, s, cor) {
+    return '<path transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s) + ')" d="M0,3 C-4.2,0 -3.6,-3.2 -1.6,-3.2 C-.6,-3.2 0,-2.3 0,-1.8 C0,-2.3 .6,-3.2 1.6,-3.2 C3.6,-3.2 4.2,0 0,3Z" fill="' + cor + '"/>';
+  }
+  function puxador(y, h) {
+    return '<rect x="14.6" y="' + (y + .5) + '" width="3" height="' + h + '" rx="1.5" fill="#000" opacity=".16"/>' +
+      '<rect x="14" y="' + y + '" width="3" height="' + h + '" rx="1.5" fill="#C9D0D6"/>' +
+      '<rect x="14.6" y="' + (y + 1) + '" width=".9" height="' + (h - 2) + '" rx=".45" fill="#fff" opacity=".9"/>' +
+      '<circle cx="15.5" cy="' + (y + 2) + '" r=".6" fill="#8D979E"/><circle cx="15.5" cy="' + (y + h - 2) + '" r=".6" fill="#8D979E"/>';
+  }
+  // c: cores { id, corpo (moldura), clara, porta, lado (borda direita da porta) }
+  function geladeira(c) {
+    return '<defs><linearGradient id="gel-' + c.id + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + c.clara + '"/><stop offset=".55" stop-color="' + c.porta + '"/><stop offset="1" stop-color="' + c.lado + '"/></linearGradient></defs>' +
+      '<ellipse cx="50" cy="135" rx="43" ry="2" fill="#000" opacity=".13"/>' +
+      '<rect x="18" y="129" width="8" height="6" rx="1.2" fill="#5F686E"/><rect x="74" y="129" width="8" height="6" rx="1.2" fill="#5F686E"/>' +
+      '<rect x="10" y="16" width="80" height="116" rx="9" fill="' + c.corpo + '"/>' +
+      '<rect x="11.5" y="17.5" width="77" height="29.5" rx="7.5" fill="url(#gel-' + c.id + ')"/>' +
+      '<rect x="11.5" y="48.5" width="77" height="82" rx="7.5" fill="url(#gel-' + c.id + ')"/>' +
+      '<path d="M19 19.6 H74" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M19 50.4 H74" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".6"/>' +
+      '<rect x="86.6" y="44" width="3" height="7.5" rx="1" fill="#AEB7BD"/>' +
+      puxador(27, 14) + puxador(60, 26);
+  }
+  function vasinho(x, y, s, vaso) {
+    // y = onde o vaso apoia
+    return '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s) + ')">' +
+      [[-34, 8], [-14, 10], [8, 10.5], [30, 8.5]].map(function (f, i) {
+        return '<path transform="translate(0 -5) rotate(' + f[0] + ')" d="M0 0 C-2.4 -3 -2 -' + (f[1] - 2) + ' 0 -' + f[1] + ' C2 -' + (f[1] - 2) + ' 2.4 -3 0 0Z" fill="' + (i % 2 ? '#3E8E62' : '#5FAE80') + '"/>';
+      }).join('') +
+      '<path d="M-3.6 -6 H3.6 L2.8 0 H-2.8Z" fill="' + vaso + '"/><rect x="-4.1" y="-6.8" width="8.2" height="1.8" rx=".6" fill="' + vaso + '"/><rect x="-4.1" y="-5.2" width="8.2" height=".5" fill="#000" opacity=".12"/></g>';
+  }
+  function xicara(x, y, s, cor) {
+    return '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s) + ')">' +
+      '<path d="M3 -4.6 C6.2 -4.8 6.2 -1 2.6 -1.2" fill="none" stroke="' + cor + '" stroke-width="1"/>' +
+      '<path d="M-3.4 -6 H3.4 V-1.8 Q3.4 0 1.6 0 H-1.6 Q-3.4 0 -3.4 -1.8Z" fill="' + cor + '"/>' + coracao(0, -3, .45, '#fff') +
+      '<path d="M-1.2 -7.2 Q-2 -8.4 -1.2 -9.6 M1.2 -7.2 Q.4 -8.4 1.2 -9.6" stroke="#B9B2AE" stroke-width=".45" fill="none" stroke-linecap="round"/></g>';
+  }
+  function livros(x, y, s) {
+    return '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s) + ')">' +
+      '<rect x="-8" y="-2.4" width="16" height="2.4" rx=".4" fill="#2F5D8A"/><rect x="-7" y="-4.6" width="14.4" height="2.2" rx=".4" fill="#F5C04A"/><rect x="-7.6" y="-6.6" width="13.4" height="2" rx=".4" fill="#D9467E"/>' +
+      '<path d="M-5.6 -2.4 V0 M-4.6 -4.6 V-2.4 M3.6 -6.6 V-4.6" stroke="#fff" stroke-width=".5" opacity=".7"/></g>';
+  }
+  function presente(x, y, w, h, cor, fita) {
+    // x, y = canto inferior esquerdo
+    return '<rect x="' + x + '" y="' + n(y - h) + '" width="' + w + '" height="' + h + '" rx=".8" fill="' + cor + '"/>' +
+      '<rect x="' + n(x + w / 2 - .9) + '" y="' + n(y - h) + '" width="1.8" height="' + h + '" fill="' + fita + '"/>' +
+      '<rect x="' + n(x - .5) + '" y="' + n(y - h - .4) + '" width="' + n(w + 1) + '" height="2.2" rx=".6" fill="' + cor + '"/><rect x="' + n(x - .5) + '" y="' + n(y - h + 1.5) + '" width="' + n(w + 1) + '" height=".4" fill="#000" opacity=".15"/>' +
+      '<rect x="' + n(x + w / 2 - .9) + '" y="' + n(y - h - .4) + '" width="1.8" height="2.2" fill="' + fita + '"/>' + laco(x + w / 2, y - h - .8, .28, fita, '#B98A1E');
+  }
+  function festao() {
+    // galhos de pinheiro sobre a geladeira, com luzinhas e laço no meio
+    var o = '', i, cores = ['#F5C04A', '#C8102E', '#fff', '#F5C04A', '#C8102E', '#fff', '#F5C04A', '#C8102E'];
+    for (i = 0; i < 7; i++) { o += galho(50 + i * 6, 13.6 + i * .25, 10 - i, 11, 1.15) + galho(50 - i * 6, 13.6 + i * .25, 170 + i, 11, 1.15); }
+    o += galho(90, 15, 62, 17, 1) + galho(10, 15, 118, 17, 1);
+    for (i = 0; i < 8; i++) { var lx = 15 + i * 10; if (lx > 42 && lx < 58) continue; o += '<circle cx="' + lx + '" cy="' + (i % 2 ? 12 : 15.6) + '" r="2.1" fill="' + cores[i] + '" opacity=".28"/><circle cx="' + lx + '" cy="' + (i % 2 ? 12 : 15.6) + '" r="1.25" fill="' + cores[i] + '" stroke="#000" stroke-opacity=".12" stroke-width=".2"/>'; }
+    return o + pinha(31, 13.4, 60, .75) + pinha(69, 13.4, -60, .75) + azevinho(90, 16, 60, .75) + azevinho(10, 16, 120, .75) + laco(50, 10.5, .8);
+  }
+  function textosGeladeira(titulo, frase) {
+    return [
+      { campo: 'titulo', x: 51, y: 33, size: 12.5, font: 'script', fill: titulo },
+      { campo: 'frase1', x: 51, y: 41, size: 3.5, font: 'serif', italic: true, fill: frase, max: 42 },
+      { campo: 'frase2', x: 50, y: 116, size: 3.8, font: 'serif', italic: true, fill: frase, max: 38 },
+      { campo: 'assinatura', x: 50, y: 126.5, size: 5.6, font: 'script', fill: titulo }
+    ];
+  }
+  var RECADO_IMA = 'Para a sua geladeira ou qualquer superfície metálica.';
+  CARTOES.geladeiraNatal = {
+    nome: 'Geladeira de Natal (verde-menta)',
+    fundo: '<rect width="100" height="140" fill="#FFF7EC"/>' +
+      [[5, 30, 2.2], [95, 36, 2.6], [5, 62, 2.6], [95, 70, 2], [5, 96, 2], [95, 100, 2.4]].map(function (p) { return floco(p[0], p[1], p[2], '#D9B98A'); }).join('') +
+      geladeira({ id: 'menta', corpo: '#8FC4AE', clara: '#D6EEE4', porta: '#BCE0D1', lado: '#A6D2C0' }) + festao() +
+      presente(2.5, 137, 12, 9, '#C8102E', '#F0C75E') + presente(84, 137, 13, 11, '#1E6B3A', '#F0C75E') + presente(79, 137.6, 7, 5.5, '#FFFFFF', '#C8102E'),
+    textos: textosGeladeira('#A50F28', '#24483A'),
+    vaga: { cor: '#3F8A6C', fundo: 'rgba(255,255,255,.55)' },
+    padrao: { titulo: 'Feliz Natal', frase1: 'Um pedacinho do nosso Natal para você.', frase2: 'Que este Natal seja cheio de amor, luz e boas memórias.' }
+  };
+  CARTOES.geladeiraRosa = {
+    nome: 'Geladeira rosa (o ano todo)',
+    fundo: '<rect width="100" height="140" fill="#FFFAF4"/>' +
+      [[5, 34, .8], [95, 28, .65], [5, 74, .6], [95, 66, .85], [5, 112, .75], [95, 108, .6]].map(function (p, i) { return coracao(p[0], p[1], p[2], i % 2 ? '#F5C04A' : '#E58BAA'); }).join('') +
+      vasinho(25, 16.4, .95, '#F5C04A') + livros(50, 16.2, 1) + xicara(75, 16.2, 1, '#A21F52') +
+      geladeira({ id: 'rosa', corpo: '#E59BB4', clara: '#FBDCE6', porta: '#F6C6D5', lado: '#EFB0C4' }),
+    textos: textosGeladeira('#8A1A46', '#5A2038'),
+    vaga: { cor: '#A21F52', fundo: 'rgba(255,255,255,.55)' },
+    padrao: { titulo: 'Com carinho', frase1: 'Uma memória para ver todos os dias.', frase2: RECADO_IMA }
+  };
+  CARTOES.geladeiraAzul = {
+    nome: 'Geladeira azul (o ano todo)',
+    fundo: '<rect width="100" height="140" fill="#FBFAF5"/>' +
+      [[5, 34, 1.5], [95, 28, 1.3], [5, 74, 1.2], [95, 66, 1.6], [5, 112, 1.5], [95, 108, 1.2]].map(function (p, i) { return estrela(p[0], p[1], p[2], i % 2 ? '#F5C04A' : '#7FA8CF'); }).join('') +
+      xicara(25, 16.2, 1, '#E0703F') + livros(50, 16.2, 1) + vasinho(75, 16.4, .95, '#F5C04A') +
+      geladeira({ id: 'azul', corpo: '#86AECF', clara: '#D7E7F3', porta: '#BAD4E8', lado: '#A2C3DD' }),
+    textos: textosGeladeira('#1F4468', '#27415A'),
+    vaga: { cor: '#2F5D8A', fundo: 'rgba(255,255,255,.55)' },
+    padrao: { titulo: 'Boas memórias', frase1: 'Uma memória para ver todos os dias.', frase2: RECADO_IMA }
+  };
+
   // ---------- Brindes: ímãs com arte pronta (sem foto), 0–100 = frente do ímã ----------
   var CREME = '#F6E7C8', OURO = '#E9C46A';
   var anoNovo = (function () { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); })();
