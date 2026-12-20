@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<script src="artes.js"></script>
 <script src="natal.js"></script>
 <script src="licencas.js"></script>
 <script src="venda.js"></script>
@@ -228,7 +229,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       <fieldset>
         <legend>Textos do cartão</legend>
         <label class="texto">Título<input type="text" id="c-titulo" value="Feliz Natal" maxlength="24"></label>
-        <label class="texto">Frase acima do ímã<input type="text" id="c-frase1" value="Um pedacinho do nosso Natal para você." maxlength="48"></label>
+        <label class="texto">Frase acima do ímã<input type="text" id="c-frase1" value="Um pedacinho do nosso Natal para você." maxlength="60"></label>
         <label class="texto">Frase abaixo do ímã<input type="text" id="c-frase2" value="Que este Natal seja cheio de amor, luz e boas memórias." maxlength="96"></label>
         <label class="texto">Assinatura (opcional)<input type="text" id="c-assinatura" value="" maxlength="32" placeholder="Ex.: Com carinho, Família Silva"></label>
       </fieldset>
@@ -296,7 +297,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   // Cartões em dois grupos: os em forma de geladeira e os clássicos de Natal
   var grupos = {};
   Object.keys(NATAL.CARTOES).forEach(function (k) {
-    var g = /^geladeira/.test(k) ? 'Geladeiras' : 'Cartões clássicos de Natal', o = document.createElement('option');
+    var g = /^geladeira/.test(k) ? 'Geladeiras' : /^fe/.test(k) ? 'Fé' : 'Cartões clássicos de Natal', o = document.createElement('option');
     if (!grupos[g]) { grupos[g] = document.createElement('optgroup'); grupos[g].label = g; $('cartao-modelo').appendChild(grupos[g]); }
     o.value = k; o.textContent = NATAL.CARTOES[k].nome; grupos[g].appendChild(o);
   });
@@ -498,7 +499,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     return k;
   }
   function vagaSvg(k) {
-    var F = k.final, x = (CARTAO.w - F) / 2, y = 52, v = k.modelo.vaga;
+    var F = k.final, x = (CARTAO.w - F) / 2, v = k.modelo.vaga, y = v.y ? v.y + (56 - F) / 2 : 52;
     return '<rect x="' + x + '" y="' + y + '" width="' + F + '" height="' + F + '" rx="' + k.raio + '" fill="' + v.fundo + '" stroke="' + v.cor + '" stroke-width=".4" stroke-dasharray="1.4 1"/>';
   }
   function renderCartoes() {

@@ -436,6 +436,68 @@ var NATAL = (function () {
     padrao: { titulo: 'Cheguei!', frase1: 'Uma lembrancinha com muito amor.', frase2: 'Obrigado por fazer parte da minha história desde o começo.' }
   };
 
+  // ---------- Cartões de fé: ilustração em cima, texto no meio e o ímã embaixo ----------
+  var VERDE = '#6F8F6B', VINHO = '#8C2F39', DOURADO = '#B98F3C';
+  function raminho(x, y, s, ang, cor) {
+    var o = '<path d="M0 5 Q.6 0 0 -5.4" stroke="' + cor + '" stroke-width=".5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-6" rx=".8" ry="1.6" fill="' + cor + '"/>';
+    [3, .6, -1.8, -4].forEach(function (b, i) { var t = 1 - i * .13; [-1, 1].forEach(function (d) { o += '<ellipse cx="' + n(d * 1.9 * t) + '" cy="' + n(b - 1) + '" rx="' + n(.75 * t) + '" ry="' + n(1.9 * t) + '" transform="rotate(' + d * 52 + ' ' + n(d * 1.9 * t) + ' ' + n(b - 1) + ')" fill="' + cor + '"' + (d < 0 ? ' opacity=".82"' : '') + '/>'; }); });
+    return grupo(x, y, s, o, ang);
+  }
+  function pinheirinho(x, y, s) { return grupo(x, y, s, '<rect x="-.6" y="3" width="1.2" height="2" fill="#8A6A48"/><path d="M0 -6 L2.4 -2.4 H1.4 L3.2 .4 H2 L4 3.4 H-4 L-2 .4 H-3.2 L-1.4 -2.4 H-2.4Z" fill="' + VERDE + '"/><circle cx="-.8" cy="-1" r=".4" fill="#E9C46A"/><circle cx="1" cy=".9" r=".4" fill="#C9505B"/><circle cx="-1.3" cy="2.2" r=".4" fill="#E9C46A"/>' + estrela(0, -6.4, 1.1, DOURADO)); }
+  function bengala(x, y, s, lado) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s * lado) + ' ' + s + ')"><path d="M0 5 V-2.4 A2.2 2.2 0 0 1 4.4 -2.4 V-1.4" stroke="#F0CFCB" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M0 5 V-2.4 A2.2 2.2 0 0 1 4.4 -2.4 V-1.4" stroke="' + VINHO + '" stroke-width="1.7" fill="none" stroke-dasharray="1.2 1.1"/></g>'; }
+  function lanterna(x, y, s) {
+    return '<circle cx="' + x + '" cy="' + n(y + 8 * s) + '" r="' + n(7.5 * s) + '" fill="#F9DD84" opacity=".28"/><circle cx="' + x + '" cy="' + n(y + 8 * s) + '" r="' + n(5 * s) + '" fill="#F9DD84" opacity=".35"/>' +
+      grupo(x, y, s, '<path d="M0 -5 V1" stroke="#9A7440" stroke-width=".5"/><circle cy="1.6" r=".9" fill="none" stroke="#9A7440" stroke-width=".5"/><path d="M-3 5 L0 2.4 L3 5Z" fill="#9A7440"/><path d="M-2.5 5 H2.5 L2 11.4 H-2Z" fill="#FFF2C2" stroke="#9A7440" stroke-width=".6"/><rect x="-.6" y="8.2" width="1.2" height="3" fill="#fff" stroke="#D9C48F" stroke-width=".15"/><path d="M0 5.8 C-.9 7 -.6 8.1 0 8.1 C.6 8.1 .9 7 0 5.8Z" fill="#F0932B"/><rect x="-2.8" y="11.2" width="5.6" height="1.1" rx=".4" fill="#9A7440"/>');
+  }
+  function arcoJesus(id) {
+    // arco de 54 mm com a ilustração; a base some devagar no fundo creme
+    var arco = 'M23 50 V31 C23 15 35 6 50 6 C65 6 77 15 77 31 V50';
+    return '<defs><clipPath id="arco-' + id + '"><path d="' + arco + 'Z"/></clipPath><linearGradient id="some-' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF8EC" stop-opacity="0"/><stop offset="1" stop-color="#FDF8EC"/></linearGradient></defs>' +
+      '<g clip-path="url(#arco-' + id + ')"><rect x="22" y="5" width="56" height="46" fill="#1F4650"/>' + (typeof ARTES !== 'undefined' ? '<image href="' + ARTES.jesus + '" x="20.6" y="-1.6" width="58.6" height="58.6" preserveAspectRatio="xMidYMid slice"/>' : '') +
+      '<rect x="22" y="44.5" width="56" height="5.6" fill="url(#some-' + id + ')"/></g>' +
+      '<path d="' + arco + '" fill="none" stroke="#FDF8EC" stroke-width="2.2"/><path d="' + arco + '" fill="none" stroke="' + DOURADO + '" stroke-width="1"/>' + estrela(50, 5.6, 3, '#FDF8EC') + estrela(50, 5.6, 2.3, '#D9A93F');
+  }
+  function textosFe() {
+    return [
+      { campo: 'titulo', x: 50, y: 57.4, size: 9.2, font: 'script', fill: '#A97B22', cabe: 18 },
+      { campo: 'frase1', x: 50, y: 64.8, size: 3.8, font: 'serif', italic: true, fill: '#7A2430', max: 32 },
+      { campo: 'frase2', x: 50, y: 131.6, size: 3.2, font: 'serif', italic: true, fill: '#7A2430', max: 48 },
+      { campo: 'assinatura', x: 50, y: 138, size: 4.6, font: 'script', fill: '#A97B22', cabe: 34 }
+    ];
+  }
+  function ladosFe(itens) {
+    // a mesma coluna de enfeites dos dois lados, espelhada
+    return itens.map(function (f, i) { var y = 50 + i * 12; return f(9, y, 1, i) + f(91, y, -1, i); }).join('') +
+      itens.map(function (f, i) { return i ? '<circle cx="' + (i % 2 ? 11.5 : 6.5) + '" cy="' + (44 + i * 12) + '" r=".55" fill="#D9A93F"/><circle cx="' + (i % 2 ? 88.5 : 93.5) + '" cy="' + (44 + i * 12) + '" r=".55" fill="#D9A93F"/>' : ''; }).join('');
+  }
+  function eRamo(x, y, l) { return raminho(x, y, .82, 14 * l, VERDE); }
+  function eArvore(x, y) { return pinheirinho(x, y, .85); }
+  function eFloco(x, y) { return floco(x, y, 3.4, VINHO, .5); }
+  function eBengala(x, y, l) { return bengala(x - 1.6 * l, y, .85, l); }
+  function ePomba(x, y, l) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (l * .8) + ' .8)"><path d="M-5 1.4 C-3.4 1.6 -2.4 1 -1.6 .2 C-3 -2.6 -2.2 -4.6 -.6 -5.6 C-.2 -3.6 1 -2.4 2.2 -1.6 C3 -2.8 4.4 -2.6 4.8 -1.6 L6 -1.2 L4.8 -.6 C4.4 2 2 3.6 -.6 3.2 C-2.4 3 -4 2.6 -5 1.4Z" fill="#fff" stroke="#8FA7B5" stroke-width=".45" stroke-linejoin="round"/><circle cx="4" cy="-1.5" r=".28" fill="#3B3A44"/></g>'; }
+  function eCoracao(x, y) { return coracao(x, y, .85, VINHO); }
+  function eCruz(x, y) { return '<path d="M' + x + ' ' + (y - 4) + ' V' + (y + 4) + ' M' + (x - 2.4) + ' ' + (y - 1.4) + ' H' + (x + 2.4) + '" stroke="' + DOURADO + '" stroke-width="1.1" stroke-linecap="round"/>'; }
+
+  CARTOES.feJesusNatal = {
+    nome: 'Jesus com a criança (Natal)',
+    fundo: fundoLiso('#FDF8EC') + lanterna(13, 15, .95) + lanterna(87, 15, .95) +
+      '<path d="M23 30 C22 17 16 10 6 10.2 M77 30 C78 17 84 10 94 10.2" stroke="' + DOURADO + '" stroke-width=".8" fill="none" stroke-linecap="round"/>' +
+      azevinho(7, 9, 35, .8) + azevinho(93, 9, 145, .8) + estrela(17, 5.6, 1.3, '#D9A93F') + estrela(83, 5.6, 1.3, '#D9A93F') + estrela(28, 6.4, 1, '#D9A93F') + estrela(72, 6.4, 1, '#D9A93F') + estrela(6, 36, 1.2, '#D9A93F') + estrela(94, 36, 1.2, '#D9A93F') +
+      arcoJesus('natal') + azevinho(22.5, 45, 150, .8) + azevinho(77.5, 45, 30, .8) + ladosFe([eRamo, eArvore, eRamo, eFloco, eBengala, eRamo, eArvore, eFloco]),
+    textos: textosFe(),
+    vaga: { cor: '#B98F3C', fundo: '#FFFFFF', y: 71 },
+    padrao: { titulo: 'Feliz Natal!', frase1: 'Que Jesus abençoe a sua vida e ilumine os seus caminhos.', frase2: 'Amo você!' }
+  };
+  CARTOES.feJesus = {
+    nome: 'Jesus com a criança (o ano todo)',
+    fundo: fundoLiso('#FDF8EC') + raminho(11, 25, 1.5, 12, VERDE) + raminho(89, 25, 1.5, -12, VERDE) + raminho(17, 12, 1, 40, '#8FAE89') + raminho(83, 12, 1, -40, '#8FAE89') +
+      estrela(6, 9, 1.3, '#D9A93F') + estrela(94, 9, 1.3, '#D9A93F') + estrela(28, 6.4, 1, '#D9A93F') + estrela(72, 6.4, 1, '#D9A93F') + estrela(6, 38, 1.1, '#D9A93F') + estrela(94, 38, 1.1, '#D9A93F') +
+      arcoJesus('ano') + raminho(23, 46, .9, -35, VERDE) + raminho(77, 46, .9, 35, VERDE) + ladosFe([eRamo, ePomba, eRamo, eCruz, eRamo, eCoracao, eRamo, ePomba]),
+    textos: textosFe(),
+    vaga: { cor: '#B98F3C', fundo: '#FFFFFF', y: 71 },
+    padrao: { titulo: 'Deus te abençoe!', frase1: 'Que Jesus abençoe a sua vida e ilumine os seus caminhos.', frase2: 'Gruda na geladeira e em superfícies metálicas.' }
+  };
+
   // ---------- Brindes: ímãs com arte pronta (sem foto), 0–100 = frente do ímã ----------
   var CREME = '#F6E7C8', OURO = '#E9C46A';
   var anoNovo = (function () { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); })();
