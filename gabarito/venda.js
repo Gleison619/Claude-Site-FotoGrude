@@ -4,7 +4,7 @@
 var GABARITO_VENDA = {
   preco: "R$ 29,99",
   precoAntigo: "",          // opcional, ex.: "R$ 97,00" (aparece riscado)
-  checkout: "",             // ex.: "https://pay.kiwify.com.br/xxxx"
+  checkout: "https://pay.kiwify.com.br/SD1ucBV",  // link de pagamento da Kiwify (vazio = compra pelo WhatsApp)
   whatsapp: "5531982598701",
   pagina: "/gabarito-de-imas.html"
 };
