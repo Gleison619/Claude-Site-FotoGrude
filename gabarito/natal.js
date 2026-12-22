@@ -498,6 +498,179 @@ var NATAL = (function () {
     padrao: { titulo: 'Deus te abençoe!', frase1: 'Que Jesus abençoe a sua vida e ilumine os seus caminhos.', frase2: 'Gruda na geladeira e em superfícies metálicas.' }
   };
 
+  // ---------- Orixás e Umbanda: o símbolo de cada um no arco, fio de contas nas laterais ----------
+  function traco(d, cor, w) { return '<path d="' + d + '" stroke="' + cor + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function forma(d, cor, extra) { return '<path d="' + d + '" fill="' + cor + '" ' + (extra || '') + '/>'; }
+  function bolinha(x, y, r, cor, extra) { return '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + n(r) + '" fill="' + cor + '" ' + (extra || '') + '/>'; }
+  function espelhado(m) { return m + '<g transform="scale(-1 1)">' + m + '</g>'; }
+  function buzio(x, y, s, ang) {
+    return '<g transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + (ang || 0) + ') scale(' + s + ')"><ellipse rx="1.7" ry="2.5" fill="#FFF6E2" stroke="#C9AE7C" stroke-width=".3"/><path d="M0 -1.9 Q-.5 0 0 1.9 Q.5 0 0 -1.9Z" fill="#7A5A34"/><path d="M-.7 -1.1 H-.2 M-.8 -.3 H-.2 M-.8 .5 H-.2 M.2 -1.1 H.7 M.2 -.3 H.8 M.2 .5 H.8" stroke="#A98B5A" stroke-width=".2"/></g>';
+  }
+  function fioDeContas(x, cores) {
+    // guia: contas nas cores do orixá, com um búzio de tempos em tempos
+    var o = '<path d="M' + x + ' 51 V135" stroke="#B9A78A" stroke-width=".3"/>', i, y;
+    for (i = 0; i < 29; i++) {
+      y = 51.5 + i * 2.95;
+      if (i % 7 === 3) { o += buzio(x, y, .62); continue; }
+      o += bolinha(x, y, 1.3, cores[i % cores.length], 'stroke="#000" stroke-opacity=".22" stroke-width=".18"') + bolinha(x - .4, y - .45, .35, '#fff', 'opacity=".6"');
+    }
+    return o;
+  }
+  function raios(q, r1, r2, cor, op) {
+    var o = '', i, a, b = Math.PI / q * .45;
+    for (i = 0; i < q; i++) { a = i * 2 * Math.PI / q; o += 'M' + n(r1 * Math.cos(a - b)) + ' ' + n(r1 * Math.sin(a - b)) + ' L' + n(r2 * Math.cos(a - b)) + ' ' + n(r2 * Math.sin(a - b)) + ' L' + n(r2 * Math.cos(a + b)) + ' ' + n(r2 * Math.sin(a + b)) + ' L' + n(r1 * Math.cos(a + b)) + ' ' + n(r1 * Math.sin(a + b)) + 'Z '; }
+    return forma(o, cor, 'opacity="' + op + '"');
+  }
+  function ondas(y, cor, op) { return forma('M-30 ' + y + ' Q-25 ' + (y - 3) + ' -20 ' + y + ' T-10 ' + y + ' T0 ' + y + ' T10 ' + y + ' T20 ' + y + ' T30 ' + y + ' V26 H-30Z', cor, 'opacity="' + (op || 1) + '"'); }
+  function raioCeu(x, y, s, cor) { return grupo(x, y, s, forma('M1.6 -8 L-3 .8 H-.2 L-1.8 8 L3.4 -1.8 H.4Z', cor)); }
+  function pomba(x, y, s) {
+    return grupo(x, y, s, forma('M-1 1 C-7 -1 -11 -6 -12.5 -11 C-7.5 -10.5 -2.5 -8 .5 -3.6Z', '#EEF3F7', 'stroke="#9FB2C0" stroke-width=".35"') +
+      forma('M-10 6.4 C-7 5.6 -5 3.6 -3 1 C-1 -2.4 2.4 -4 5.6 -3.8 C6.4 -5.4 8.6 -5.6 9.6 -4.2 L11.6 -3.4 L9.8 -2.8 C9.4 1.6 5 5.2 0 5 C-2.6 5.2 -6 6.8 -8.6 9 L-8.2 7 L-10.6 7.6Z', '#FFFFFF', 'stroke="#9FB2C0" stroke-width=".35" stroke-linejoin="round"') +
+      forma('M-.6 .8 C-2.4 -5 -1.6 -10.6 1.8 -14.6 C5 -10 5.6 -4.6 3.6 .4 C2.4 1.8 .4 1.9 -.6 .8Z', '#FFFFFF', 'stroke="#9FB2C0" stroke-width=".35" stroke-linejoin="round"') +
+      traco('M1 -1 C.6 -5 .9 -8 2 -11 M2.4 -.6 C2.8 -4 2.8 -6.4 2.6 -8.6', '#C3D0DA', .3) + bolinha(8.2, -3.8, .4, '#33414D'));
+  }
+  function vela(x, y, s) {
+    return bolinha(x, y - 13 * s, 7 * s, '#FFE9A8', 'opacity=".28"') + bolinha(x, y - 13 * s, 4 * s, '#FFE9A8', 'opacity=".4"') +
+      grupo(x, y, s, '<rect x="-1.7" y="-10" width="3.4" height="10" rx=".5" fill="#FFFFFF" stroke="#D8CDB8" stroke-width=".25"/><path d="M0 -10 V-11.4" stroke="#6B5A46" stroke-width=".35"/><path d="M0 -15.4 C-1.7 -13 -1.4 -11 0 -11 C1.4 -11 1.7 -13 0 -15.4Z" fill="#F39A2B"/><path d="M0 -13.6 C-.8 -12.4 -.6 -11.3 0 -11.3 C.6 -11.3 .8 -12.4 0 -13.6Z" fill="#FFE27A"/>');
+  }
+  function abebe(cor, borda, miolo) {
+    // leque-espelho de Oxum e de Iemanjá
+    var i, a, o = '<rect x="-1.1" y="6" width="2.2" height="13" rx="1.1" fill="' + borda + '"/>' + bolinha(0, 19, 1.7, borda) + bolinha(0, -4, 12, cor, 'stroke="' + borda + '" stroke-width="1"');
+    for (i = 0; i < 20; i++) { a = i * Math.PI / 10; o += bolinha(12 * Math.cos(a), -4 + 12 * Math.sin(a), 1, i % 2 ? borda : '#fff', 'stroke="' + borda + '" stroke-width=".3"'); }
+    return o + bolinha(0, -4, 8, '#F4FBFF', 'stroke="' + borda + '" stroke-width=".7"') + forma('M-5.4 -6.6 A6 6 0 0 1 -1 -9.8', 'none', 'stroke="#fff" stroke-width="1.2" stroke-linecap="round"') + miolo;
+  }
+  function mata(c1, c2) {
+    return [[-24, 25, -8], [-17, 27, 10], [18, 27, -10], [25, 25, 8]].map(function (p, i) {
+      var o = traco('M0 0 V-24', c1, .6), k; for (k = 0; k < 7; k++) o += espelhado(forma('M0 ' + (-3 - k * 3) + ' C3 ' + (-7 - k * 3) + ' 7 ' + (-7 - k * 3) + ' ' + (9 - k * .9) + ' ' + (-4 - k * 3.2) + ' C6 ' + (-4 - k * 3) + ' 3 ' + (-3 - k * 3) + ' 0 ' + (-3 - k * 3) + 'Z', i % 2 ? c1 : c2)); return grupo(p[0], p[1], .9, o, p[2]);
+    }).join('');
+  }
+  var EMBLEMAS = {
+    oxala: raios(24, 8, 40, '#FFFFFF', .45) + bolinha(0, -2, 15, '#FFFFFF', 'opacity=".45"') +
+      // opaxorô: o cajado de Oxalá
+      '<rect x="-.7" y="-17" width="1.4" height="42" fill="#A9B7C2"/><rect x="-.3" y="-17" width=".5" height="42" fill="#EEF3F6"/>' +
+      [[-6, 9], [1, 11], [8, 13]].map(function (d) { var w = d[1], o = forma('M' + -w + ' ' + (d[0] + 2) + ' Q0 ' + (d[0] - 3.4) + ' ' + w + ' ' + (d[0] + 2) + 'Z', '#DCE5EB', 'stroke="#93A5B2" stroke-width=".35"'), i; for (i = -2; i <= 2; i++) o += traco('M' + n(i * w * .42) + ' ' + (d[0] + 2) + ' v1.8', '#93A5B2', .25) + bolinha(i * w * .42, d[0] + 4.2, .6, '#fff', 'stroke="#93A5B2" stroke-width=".25"'); return o; }).join('') +
+      pomba(-.6, -11.6, .62),
+    iemanja: grupo(18.6, -8, 1, forma('M1.6 -4.4 A4.7 4.7 0 1 0 4.4 2.4 A3.9 3.9 0 0 1 1.6 -4.4Z', '#FFF7DC')) + [[-17, -9], [-12, -16], [-20, 0], [21, 1]].map(function (p) { return estrela(p[0], p[1], 1.2, '#FFFFFF'); }).join('') +
+      ondas(7, '#5FA9D6') + ondas(11, '#3F8CC2') + grupo(0, -2, .95, abebe('#DCEBF5', '#8FA9BC', estrela(0, -4, 5, '#6FA8D0'))) + ondas(15, '#2A73AB', .92) + traco('M-24 18 q3 -2 6 0 t6 0 M8 19 q3 -2 6 0 t6 0', '#D8EEFA', .6),
+    oxum: raios(20, 10, 40, '#FFF3B8', .4) + ondas(12, '#F3C64A') + grupo(0, -2, .95, abebe('#F9D65C', '#B47B12', coracao(0, -4, 1.35, '#E0A21B'))) + ondas(16, '#DFA628', .92) + espelhado(flor(17, 13, 1, '#FFF1A6', '#D98A12') + flor(22, 7, .75, '#FFFFFF', '#E6A81C')),
+    ogum: raios(16, 6, 40, '#8FB3E6', .2) + [1, -1].map(function (l) {
+        return '<g transform="scale(' + l + ' 1) rotate(38)"><path d="M-1.7 5 V-16 Q-1.4 -20 1.9 -21.6 Q1.9 -18 1.7 5Z" fill="#E7EDF2" stroke="#7E8C99" stroke-width=".35"/><path d="M.1 4 V-17" stroke="#A9B6C1" stroke-width=".4"/><rect x="-4.6" y="4.6" width="9.2" height="1.8" rx=".9" fill="#D9A93F"/><rect x="-1.1" y="6.4" width="2.2" height="7" rx=".8" fill="#5B3A22"/><circle cy="14.2" r="1.5" fill="#D9A93F"/></g>'; }).join('') +
+      forma('M-7.5 -6 Q0 -9 7.5 -6 C8 1.6 5 7 0 9.6 C-5 7 -8 1.6 -7.5 -6Z', '#B3202E', 'stroke="#E7C66A" stroke-width=".8"') + forma('M-1 -4.4 H1 V-1 H4.2 V1 H1 V5.4 H-1 V1 H-4.2 V-1 H-1Z', '#FFFFFF'),
+    oxossi: mata('#1F6B45', '#2F8A58') +
+      // ofá: arco e flecha numa peça só
+      traco('M-13 8 C-14 -12 14 -12 13 8', '#5B3A1E', 2.2) + traco('M-13 8 C-14 -12 14 -12 13 8', '#C08A45', 1.1) + traco('M-13 8 H13', '#F2E7CB', .5) +
+      '<rect x="-.6" y="-13" width="1.2" height="29" fill="#E9D3A0"/>' + forma('M0 -20 L3.4 -12 L0 -13.6 L-3.4 -12Z', '#EDF2F4', 'stroke="#8795A0" stroke-width=".35"') + espelhado(forma('M.4 10 L4 13 V18 L.4 15Z', '#38A6C9')) + bolinha(0, -6.9, 1.5, '#38A6C9'),
+    xango: raios(16, 6, 40, '#F7C873', .22) + raioCeu(-18, -4, .95, '#FFD766') + raioCeu(18, -4, .95, '#FFD766') +
+      forma('M-26 26 L-19 15 L-10 19 L-3 14 L7 18 L16 14 L27 26Z', '#6B4430') + forma('M-26 26 L-14 20 L-2 22 L10 19 L27 26Z', '#8A5B40') +
+      // oxê: o machado de duas lâminas
+      '<rect x="-1.1" y="-17" width="2.2" height="36" rx="1" fill="#6E431F"/><rect x="-.6" y="-16" width=".6" height="34" fill="#A8713C"/>' + espelhado(forma('M1 -11 C5 -11 8.6 -13.6 11 -17 C14.6 -10.6 14.6 -3.4 11 3 C8.6 -.4 5 -3 1 -3Z', '#D98A3D', 'stroke="#7A3E12" stroke-width=".5"') + traco('M10.4 -13.8 C12.4 -9.4 12.4 -4.6 10.4 -.2', '#F9D79B', .7)) + bolinha(0, -7, 2, '#F4D08A', 'stroke="#7A3E12" stroke-width=".4"') + bolinha(0, -17.6, 1.7, '#F4D08A', 'stroke="#7A3E12" stroke-width=".4"'),
+    iansa: traco('M-26 -8 C-14 -16 -8 -2 2 -9 S18 -14 26 -7 M-26 0 C-16 -7 -8 6 4 -1 S18 -5 26 1 M-26 9 C-14 3 -6 13 6 7 S20 4 26 9', '#FFE1C4', .9) + raioCeu(-19.5, 9, 1.05, '#FFE27A') + raioCeu(19.5, 9, 1.05, '#FFE27A') +
+      // borboleta, bicho de Iansã
+      espelhado(forma('M.6 -1 C4 -12 14 -14 15.6 -8.6 C16.6 -4 10 .6 .8 1.2Z', '#E2572B', 'stroke="#6E1D12" stroke-width=".6"') + forma('M.8 1.4 C8 1.4 13 5 11.4 9.4 C9.6 13.6 2.6 9.6 .6 3Z', '#F08A3C', 'stroke="#6E1D12" stroke-width=".6"') + bolinha(11.6, -8.2, 1.4, '#FFE27A') + bolinha(7.6, -5, 1.1, '#FFE27A') + bolinha(7.4, 6.8, 1.2, '#FFE27A') + traco('M.4 -5 Q2 -10 4.4 -11.6', '#4A1A12', .45)) + '<ellipse cy="1" rx="1" ry="6.4" fill="#4A1A12"/>',
+    nana: raios(18, 8, 40, '#FFFFFF', .18) + ondas(16, '#6F5490') + ondas(20, '#574078') +
+      // ibiri: feixe de palha curvado, com búzios
+      traco('M-3 21 C-5 6 -9 -6 -4 -13 C1 -19.6 10 -15 7.6 -8 C6 -3.6 .8 -4.6 1.4 -8', '#8A6A3A', 5.2) + traco('M-3 21 C-5 6 -9 -6 -4 -13 C1 -19.6 10 -15 7.6 -8 C6 -3.6 .8 -4.6 1.4 -8', '#DDBE83', 4.2) + traco('M-4 14 l2.8 -.6 M-5.4 7 l2.8 -.8 M-7.2 0 l3 -.8', '#7A4FA0', 1.3) + buzio(-6.6, -6.2, .8, 10) + buzio(-2.6, -13.4, .8, 50) + buzio(4.4, -14, .8, 110) + espelhado(flor(18, 9, .95, '#E4D3F2', '#8D63B5')),
+    omolu: raios(18, 8, 40, '#F2DCAA', .2) +
+      // xaxará de palha e as pipocas (as flores do Velho)
+      forma('M-3 20 L-1.6 -8 H1.6 L3 20Z', '#CDA35C', 'stroke="#7A5526" stroke-width=".4"') + [-7, -4.6, -2.3, 0, 2.3, 4.6, 7].map(function (a) { return forma('M-1 -7 L' + n(a - 1) + ' -19 L' + n(a + 1) + ' -19 L1 -7Z', a % 2 ? '#E3C07C' : '#D2A65A', 'stroke="#7A5526" stroke-width=".25"'); }).join('') + [-6, 0, 6, 12].map(function (y, i) { return '<rect x="' + n(-2.4 - i * .25) + '" y="' + y + '" width="' + n(4.8 + i * .5) + '" height="1.8" rx=".6" fill="' + ['#1F1B1A', '#A3262B', '#F7EFE0', '#1F1B1A'][i] + '"/>'; }).join('') + buzio(0, 4, .85) + buzio(0, 10, .85) +
+      espelhado([[9, 20], [13, 17.6], [16.6, 20.4], [20.4, 18], [12, 12.6], [18, 12.4], [23, 13.6], [15, 7], [21, 6]].map(function (p) { return grupo(p[0], p[1], .9, bolinha(-1, 0, 1.4, '#FFFDF6') + bolinha(1, -.3, 1.4, '#FFF8E6') + bolinha(0, -1.2, 1.4, '#FFFFFF') + bolinha(0, .7, 1.1, '#FFF3D2') + bolinha(.1, -.1, .5, '#E3B75A')); }).join('')),
+    umbanda: raios(14, 9, 40, '#FFF1B8', .55) + bolinha(0, -4, 11, '#FFFFFF', 'opacity=".55"') + pomba(0, -4.6, .92) + vela(-15, 20, .85) + vela(15, 20, .85) + espelhado(raminho(6.6, 16, .85, 62, '#5E8F62')) + estrela(0, 15.6, 2.6, '#E0AE3C'),
+    pretoVelho: raios(16, 9, 40, '#FFE9BF', .25) + vela(-13, 14, .95) + forma('M-26 14 H26 V26 H-26Z', '#7A4E2C') + traco('M-26 14 H26', '#A8744A', .8) + traco('M-22 18.4 H-6 M4 20 H22', '#5F3A1E', .4) +
+      '<path d="M8.4 1.6 C14.4 .8 14.4 9.4 7.8 9.4" fill="none" stroke="#E9E4D8" stroke-width="1.6"/>' + forma('M-4.6 -1 H8.6 L7.8 11.6 Q7.7 14 5.4 14 H-1.4 Q-3.7 14 -3.8 11.6Z', '#FBF8F0', 'stroke="#B9AC94" stroke-width=".4"') + '<ellipse cx="2" cy="-1" rx="6.6" ry="1.5" fill="#4B2A14" stroke="#B9AC94" stroke-width=".4"/>' + traco('M-.6 -4 q-1.8 -2.4 0 -4.8 t0 -4.6 M4.4 -4 q-1.8 -2.4 0 -4.8 t0 -4.6', '#FFFFFF', .7) + raminho(19, 6, 1.35, 14, '#4F8B57') + raminho(22, 9, .9, 34, '#6BA471'),
+    caboclo: mata('#22643F', '#3A8C57') + [-66, -48, -31, -15, 0, 15, 31, 48, 66].map(function (a, i) {
+        var c = ['#C8362B', '#F2C544', '#2F8F5B', '#F2C544', '#C8362B', '#F2C544', '#2F8F5B', '#F2C544', '#C8362B'][i];
+        return '<g transform="translate(0 9) rotate(' + a + ')"><path d="M0 -6 C-3.4 -12 -2.8 -20 0 -25 C2.8 -20 3.4 -12 0 -6Z" fill="' + c + '" stroke="#3B2413" stroke-width=".3"/><path d="M-1.9 -19.6 C-1.4 -22 -.8 -23.8 0 -25 C.8 -23.8 1.4 -22 1.9 -19.6Z" fill="#FFF8E8"/><path d="M0 -6 V-23.4" stroke="#fff" stroke-width=".35" opacity=".8"/></g>'; }).join('') +
+      forma('M-11.6 9.6 Q0 -2 11.6 9.6 L9.6 13.4 Q0 3.4 -9.6 13.4Z', '#8A4E26', 'stroke="#3B2413" stroke-width=".4"') + [-7.6, -3.9, 0, 3.9, 7.6].map(function (x, i) { return bolinha(x, 5.6 + Math.abs(x) * .47, 1.2, i % 2 ? '#F2C544' : '#FFFFFF', 'stroke="#3B2413" stroke-width=".25"'); }).join(''),
+    axe: raios(20, 10, 40, '#FFFFFF', .2) + (function () {
+        var o = '', i, a, cs = ['#FFFFFF', '#2F7FC1', '#F2C544', '#C8362B', '#2F8F5B', '#7A4FA0', '#E8792F'];
+        for (i = 0; i < 35; i++) { a = i * 2 * Math.PI / 35; o += bolinha(16 * Math.cos(a), 16 * Math.sin(a), 1.5, cs[i % 7], 'stroke="#000" stroke-opacity=".3" stroke-width=".2"'); }
+        for (i = 0; i < 8; i++) { a = i * Math.PI / 4; o += buzio(9 * Math.cos(a), 9 * Math.sin(a), 1.35, i * 45 + 90); }
+        return o + bolinha(0, 0, 4.6, '#F2C544', 'stroke="#8A5A12" stroke-width=".5"') + estrela(0, 0, 4, '#FFFFFF');
+      })()
+  };
+  // m: { nome, ceu [cima, baixo], papel, tinta, titulo, contas [cores], ramo, padrao }
+  function cartaoOrixa(id, m) {
+    var arco = 'M23 50 V31 C23 15 35 6 50 6 C65 6 77 15 77 31 V50Z';
+    CARTOES['orixa' + id.charAt(0).toUpperCase() + id.slice(1)] = {
+      nome: m.nome,
+      fundo: '<defs><clipPath id="orx-a-' + id + '"><path d="' + arco + '"/></clipPath><linearGradient id="orx-c-' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + m.ceu[0] + '"/><stop offset="1" stop-color="' + m.ceu[1] + '"/></linearGradient></defs>' +
+        fundoLiso(m.papel) + '<rect x="3" y="3" width="94" height="134" rx="2.5" fill="none" stroke="' + DOURADO + '" stroke-width=".5"/>' +
+        raminho(13, 27, 1.5, 10, m.ramo) + raminho(87, 27, 1.5, -10, m.ramo) + raminho(19, 13, 1, 40, m.ramo) + raminho(81, 13, 1, -40, m.ramo) +
+        [[9, 10], [91, 10], [8, 41], [92, 41]].map(function (p) { return estrela(p[0], p[1], 1.2, '#D9A93F'); }).join('') +
+        '<g transform="translate(3 .5) scale(.94)"><g clip-path="url(#orx-a-' + id + ')"><rect x="22" y="5" width="56" height="46" fill="url(#orx-c-' + id + ')"/><g transform="translate(50 28.5)">' + EMBLEMAS[id] + '</g></g>' +
+        '<path d="' + arco + '" fill="none" stroke="' + m.papel + '" stroke-width="2.4"/><path d="' + arco + '" fill="none" stroke="' + DOURADO + '" stroke-width="1"/></g>' +
+        fioDeContas(9, m.contas) + fioDeContas(91, m.contas),
+      textos: [
+        { campo: 'titulo', x: 50, y: 55.4, size: 7.2, font: 'serif', italic: true, fill: m.titulo, cabe: 19 },
+        { campo: 'frase1', x: 50, y: 61.9, size: 3.5, font: 'serif', italic: true, fill: m.tinta, max: 44 },
+        { campo: 'frase2', x: 50, y: 128.6, size: 2.9, font: 'serif', italic: true, fill: m.tinta, max: 54 },
+        { campo: 'assinatura', x: 50, y: 135.4, size: 4, font: 'script', fill: m.titulo, cabe: 34 }
+      ],
+      vaga: { cor: DOURADO, fundo: '#FFFFFF', y: 67.5 },
+      padrao: m.padrao
+    };
+  }
+  cartaoOrixa('oxala', { nome: 'Oxalá abençoando a todos', ceu: ['#8FB9D6', '#DCEAF3'], papel: '#FBFCFD', tinta: '#35566E', titulo: '#4A7492', contas: ['#FFFFFF', '#FFFFFF', '#DDE6EC'], ramo: '#A9BCC9',
+    padrao: { titulo: 'Epa Babá, Oxalá!', frase1: 'Que Oxalá abençoe a todos nós.', frase2: 'Paz, luz e fé em cada novo dia.' } });
+  cartaoOrixa('axe', { nome: 'Bênção em yorubá (Àṣẹ)', ceu: ['#7A3B1D', '#C47A35'], papel: '#FFF9EE', tinta: '#5E3216', titulo: '#9A4F1C', contas: ['#FFFFFF', '#2F7FC1', '#F2C544', '#C8362B', '#2F8F5B', '#7A4FA0', '#E8792F'], ramo: '#B98A4E',
+    padrao: { titulo: 'Kí Òṣàlá bùkún un yín', frase1: 'Que Oxalá abençoe vocês.', frase2: 'Àṣẹ! Que assim seja.' } });
+  cartaoOrixa('iemanja', { nome: 'Iemanjá', ceu: ['#1D5B92', '#7DBBE0'], papel: '#F5FBFF', tinta: '#1D4C74', titulo: '#1F6BA5', contas: ['#FFFFFF', '#7DBBE0', '#CDE7F6'], ramo: '#7FB0CC',
+    padrao: { titulo: 'Odoyá, Iemanjá!', frase1: 'Rainha do mar, cuide do nosso lar.', frase2: 'Que as ondas levem o mal e tragam a paz.' } });
+  cartaoOrixa('oxum', { nome: 'Oxum', ceu: ['#D9951B', '#FBE08A'], papel: '#FFFCF0', tinta: '#6E4A08', titulo: '#A86E0A', contas: ['#F2BE32', '#FBE08A', '#E0A21B'], ramo: '#D3AC4C',
+    padrao: { titulo: 'Ora Iê Iê Ô, Oxum!', frase1: 'Que não falte amor nem doçura nesta casa.', frase2: 'Mãe das águas doces, abençoe a nossa família.' } });
+  cartaoOrixa('ogum', { nome: 'Ogum', ceu: ['#14305E', '#3C6CB0'], papel: '#F8FAFE', tinta: '#1B3158', titulo: '#1E4688', contas: ['#1E4688', '#1E4688', '#B3202E'], ramo: '#7E95B8',
+    padrao: { titulo: 'Ogunhê, meu Pai!', frase1: 'Que Ogum abra os nossos caminhos.', frase2: 'Força e coragem para vencer cada batalha.' } });
+  cartaoOrixa('oxossi', { nome: 'Oxóssi', ceu: ['#0F4A33', '#6FB98A'], papel: '#F8FDF8', tinta: '#1D4A33', titulo: '#1F6B45', contas: ['#2F8F5B', '#38A6C9', '#8FD0A8'], ramo: '#6FA57F',
+    padrao: { titulo: 'Okê Arô, Oxóssi!', frase1: 'Que não falte o pão na nossa mesa.', frase2: 'Fartura, foco e fé para acertar o alvo.' } });
+  cartaoOrixa('xango', { nome: 'Xangô', ceu: ['#5A1717', '#B5532E'], papel: '#FFFAF4', tinta: '#5A2416', titulo: '#98301F', contas: ['#A3262B', '#FFFFFF', '#7A4A2A'], ramo: '#B0815E',
+    padrao: { titulo: 'Kaô Kabecilê, Xangô!', frase1: 'Que a justiça de Xangô nos proteja.', frase2: 'Firme como a pedreira, justo em cada passo.' } });
+  cartaoOrixa('iansa', { nome: 'Iansã', ceu: ['#8C1F2B', '#F0854A'], papel: '#FFF9F5', tinta: '#6A1F1C', titulo: '#B23A22', contas: ['#B3202E', '#F0854A', '#E2572B'], ramo: '#D08F6C',
+    padrao: { titulo: 'Eparrei, Iansã!', frase1: 'Que os seus ventos levem todo o mal.', frase2: 'Coragem para enfrentar qualquer tempestade.' } });
+  cartaoOrixa('nana', { nome: 'Nanã', ceu: ['#5B3F7F', '#B79AD3'], papel: '#FCFAFE', tinta: '#46305F', titulo: '#6B4696', contas: ['#7A4FA0', '#FFFFFF', '#B79AD3'], ramo: '#A48FBC',
+    padrao: { titulo: 'Saluba, Nanã!', frase1: 'Que a sabedoria da avó nos guie.', frase2: 'Paciência, acolhimento e bênção para a família.' } });
+  cartaoOrixa('omolu', { nome: 'Obaluaê / Omolu', ceu: ['#3A241A', '#9C6B3A'], papel: '#FFFBF3', tinta: '#4A2E1A', titulo: '#7A4A1E', contas: ['#1F1B1A', '#FFFFFF', '#A3262B'], ramo: '#B99762',
+    padrao: { titulo: 'Atotô, Obaluaê!', frase1: 'Saúde e proteção para todos nós.', frase2: 'Que o Senhor da cura cuide de quem amamos.' } });
+  cartaoOrixa('umbanda', { nome: 'Umbanda: paz, amor e caridade', ceu: ['#6FA9CF', '#FCEBC0'], papel: '#FFFEFA', tinta: '#3F5A4A', titulo: '#3F7A55', contas: ['#FFFFFF', '#7DBBE0', '#FFFFFF', '#F2C544', '#FFFFFF', '#2F8F5B', '#FFFFFF', '#C8362B'], ramo: '#8DB48F',
+    padrao: { titulo: 'Saravá, Umbanda!', frase1: 'Paz, amor e caridade.', frase2: 'Que a luz de Oxalá ilumine os nossos caminhos.' } });
+  cartaoOrixa('pretoVelho', { nome: 'Pretos Velhos', ceu: ['#4E3A2C', '#D9A866'], papel: '#FFFBF4', tinta: '#4A3423', titulo: '#75502E', contas: ['#FFFFFF', '#1F1B1A'], ramo: '#86A583',
+    padrao: { titulo: 'Adorei as Almas!', frase1: 'Que a bênção dos Pretos Velhos nos guarde.', frase2: 'Humildade, paciência e fé.' } });
+  cartaoOrixa('caboclo', { nome: 'Caboclos', ceu: ['#12472F', '#9CCB8A'], papel: '#FAFDF7', tinta: '#234A2F', titulo: '#2B7045', contas: ['#2F8F5B', '#FFFFFF', '#C8362B', '#F2C544'], ramo: '#7DAA7E',
+    padrao: { titulo: 'Okê, Caboclo!', frase1: 'Que a força da mata nos proteja.', frase2: 'Saúde, firmeza e caminhos abertos.' } });
+
+  // Frases prontas: a pessoa escolhe e depois muda o que quiser. [título, frase de cima, frase de baixo]
+  var FRASES = {
+    'Em yorubá (com tradução)': [
+      ['Kí Òṣàlá bùkún un yín', 'Que Oxalá abençoe vocês.', 'Àṣẹ! Que assim seja.'],
+      ['Kí Olúwa bùkún un yín', 'Que o Senhor abençoe vocês.', 'Kí ó sì fún un yín ní àlàáfíà: e lhes dê a paz.'],
+      ['Àṣẹ!', 'Que assim seja. Força que realiza.', 'Que o axé esteja em tudo o que você fizer.'],
+      ['Àlàáfíà', 'Paz, saúde e bem-estar.', 'Que a paz more na sua casa.'],
+      ['Ẹ ṣé!', 'Gratidão!', 'É uma alegria ter você no nosso caminho.'],
+      ['Ẹ kú ọdún tuntun!', 'Feliz Ano Novo!', 'Que o novo ano traga axé, saúde e caminhos abertos.'],
+      ['Ẹ kú ọjọ́ ìbí!', 'Feliz aniversário!', 'Que nunca faltem axé e alegria na sua vida.']
+    ],
+    'Orixás': [
+      ['Epa Babá, Oxalá!', 'Que Oxalá abençoe a todos nós.', 'Paz, luz e fé em cada novo dia.'],
+      ['Oxalá te abençoe!', 'Que o seu manto branco cubra a nossa casa de paz.', 'Epa Babá!'],
+      ['Odoyá, Iemanjá!', 'Rainha do mar, cuide do nosso lar.', 'Que as ondas levem o mal e tragam a paz.'],
+      ['Ora Iê Iê Ô, Oxum!', 'Que não falte amor nem doçura nesta casa.', 'Mãe das águas doces, abençoe a nossa família.'],
+      ['Ogunhê, meu Pai!', 'Que Ogum abra os nossos caminhos.', 'Força e coragem para vencer cada batalha.'],
+      ['Okê Arô, Oxóssi!', 'Que não falte o pão na nossa mesa.', 'Fartura, foco e fé para acertar o alvo.'],
+      ['Kaô Kabecilê, Xangô!', 'Que a justiça de Xangô nos proteja.', 'Firme como a pedreira, justo em cada passo.'],
+      ['Eparrei, Iansã!', 'Que os seus ventos levem todo o mal.', 'Coragem para enfrentar qualquer tempestade.'],
+      ['Saluba, Nanã!', 'Que a sabedoria da avó nos guie.', 'Paciência, acolhimento e bênção para a família.'],
+      ['Atotô, Obaluaê!', 'Saúde e proteção para todos nós.', 'Que o Senhor da cura cuide de quem amamos.'],
+      ['Meu Pai, minha Mãe', 'Que os orixás guiem cada passo meu.', 'Quem tem fé nunca caminha só. Axé!']
+    ],
+    'Umbanda': [
+      ['Saravá, Umbanda!', 'Paz, amor e caridade.', 'Que a luz de Oxalá ilumine os nossos caminhos.'],
+      ['Adorei as Almas!', 'Que a bênção dos Pretos Velhos nos guarde.', 'Humildade, paciência e fé.'],
+      ['Okê, Caboclo!', 'Que a força da mata nos proteja.', 'Saúde, firmeza e caminhos abertos.'],
+      ['Fé, luz e caridade', 'Fazer o bem sem olhar a quem.', 'Que os nossos guias protejam esta casa.'],
+      ['Axé para a sua casa', 'Que nunca falte fé, saúde e união.', 'Saravá!'],
+      ['Gratidão aos guias', 'Pela proteção de ontem, de hoje e de sempre.', 'Axé e saravá!']
+    ]
+  };
+
   // ---------- Brindes: ímãs com arte pronta (sem foto), 0–100 = frente do ímã ----------
   var CREME = '#F6E7C8', OURO = '#E9C46A';
   var anoNovo = (function () { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 6 ? 1 : 0); })();
@@ -848,5 +1021,5 @@ var NATAL = (function () {
     return out;
   }
 
-  return { MOLDURAS: MOLDURAS, CARTOES: CARTOES, ESTAMPAS: ESTAMPAS, FONTES: FONTES, textos: textos };
+  return { MOLDURAS: MOLDURAS, CARTOES: CARTOES, ESTAMPAS: ESTAMPAS, FONTES: FONTES, FRASES: FRASES, textos: textos };
 })();

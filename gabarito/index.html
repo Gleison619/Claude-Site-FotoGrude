@@ -228,6 +228,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       </fieldset>
       <fieldset>
         <legend>Textos do cartão</legend>
+        <label class="texto">Frases prontas<select id="c-frases"><option value="">Texto sugerido do cartão</option></select></label>
+        <p class="dica">Escolha uma frase em yorubá, dos orixás ou da Umbanda e depois mude o que quiser nos campos abaixo.</p>
         <label class="texto">Título<input type="text" id="c-titulo" value="Feliz Natal" maxlength="24"></label>
         <label class="texto">Frase acima do ímã<input type="text" id="c-frase1" value="Um pedacinho do nosso Natal para você." maxlength="60"></label>
         <label class="texto">Frase abaixo do ímã<input type="text" id="c-frase2" value="Que este Natal seja cheio de amor, luz e boas memórias." maxlength="96"></label>
@@ -294,10 +296,10 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
   // Listas de molduras e cartões vindas do natal.js
   Object.keys(NATAL.MOLDURAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.MOLDURAS[k].nome; $('moldura').appendChild(o); });
-  // Cartões em dois grupos: os em forma de geladeira e os clássicos de Natal
+  // Cartões em grupos: geladeiras, fé, orixás e Umbanda e os clássicos de Natal
   var grupos = {};
   Object.keys(NATAL.CARTOES).forEach(function (k) {
-    var g = /^geladeira/.test(k) ? 'Geladeiras' : /^fe/.test(k) ? 'Fé' : 'Cartões clássicos de Natal', o = document.createElement('option');
+    var g = /^geladeira/.test(k) ? 'Geladeiras' : /^fe/.test(k) ? 'Fé' : /^orixa/.test(k) ? 'Orixás e Umbanda' : 'Cartões clássicos de Natal', o = document.createElement('option');
     if (!grupos[g]) { grupos[g] = document.createElement('optgroup'); grupos[g].label = g; $('cartao-modelo').appendChild(grupos[g]); }
     o.value = k; o.textContent = NATAL.CARTOES[k].nome; grupos[g].appendChild(o);
   });
@@ -314,6 +316,18 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     });
   }
   $('cartao-modelo').addEventListener('change', textosDoModelo);
+
+  // Frases prontas (yorubá, orixás, Umbanda): preenchem os campos, que continuam livres para editar
+  Object.keys(NATAL.FRASES).forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g;
+    NATAL.FRASES[g].forEach(function (f, i) { var o = document.createElement('option'); o.value = g + '|' + i; o.textContent = f[0] + ' ' + f[1]; og.appendChild(o); });
+    $('c-frases').appendChild(og);
+  });
+  $('c-frases').addEventListener('change', function () {
+    var v = this.value.split('|'), f = this.value ? NATAL.FRASES[v[0]][+v[1]] : null;
+    ['titulo', 'frase1', 'frase2'].forEach(function (c, i) { $(TEXTOS_CARTAO[c]).value = f ? f[i] : padraoAtual[c]; });
+    render();
+  });
 
   function cfg() {
     var c = {};
@@ -747,7 +761,9 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   }
   function fontesProntas() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.all(['40px "Great Vibes"', 'italic 500 40px "Lora"', '500 40px "Lora"'].map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+    // as letras do yorubá (ẹ, ọ, ṣ) ficam em outro arquivo da fonte: pede também as que foram digitadas
+    var letras = 'BESbswy ' + ['c-titulo', 'c-frase1', 'c-frase2', 'c-assinatura', 'moldura-texto'].map(function (k) { return $(k).value; }).join(' ');
+    return Promise.all(['40px "Great Vibes"', 'italic 500 40px "Lora"', '500 40px "Lora"'].map(function (f) { return document.fonts.load(f, letras).catch(function () {}); }));
   }
   var DPMM = 300 / 25.4;
 
