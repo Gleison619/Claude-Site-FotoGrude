@@ -46,12 +46,13 @@ function brindeAtivo() {
 }
 
 /* Reajuste de preços: aviso com contagem regressiva no topo, nos pacotes e no pedido.
-   "data" = primeiro dia com o preço NOVO. Quando ela chega, os avisos somem sozinhos,
-   mas os preços NÃO mudam sozinhos: atualize KITS (no fim deste arquivo) e os valores do index.html.
-   Para desligar: ativo: false. */
+   "data" = primeiro dia com o preço NOVO. Quando ela chega, os avisos somem e os preços
+   de "precosNovos" (em CENTAVOS) entram sozinhos no site todo.
+   ativo: false cancela tudo: o aviso e a troca de preços. */
 var REAJUSTE = {
   ativo: true,
-  data: "2027-01-05T00:00:00-03:00"
+  data: "2027-01-05T00:00:00-03:00",
+  precosNovos: { avulso: 890, mini: 4490, familia: 6490, memorias: 8290 }
 };
 function reajusteAtivo() {
   return !!(REAJUSTE && REAJUSTE.ativo && new Date(REAJUSTE.data).getTime() > Date.now());
@@ -201,7 +202,8 @@ function valorEnvio(k, regiao) {
 var AVALIACOES = [
 ];
 
-/* Opções de venda (preços em centavos) */
+/* Opções de venda (preços em centavos). É daqui que saem todos os preços do site.
+   Valem até a data do REAJUSTE; depois entram os "precosNovos" de lá. */
 var KITS = {
   avulso:   { nome: "Ímã Avulso",   qtd: 1,  preco: 790,  porIma: 790, escolheQtd: true },
   mini:     { nome: "Kit Mini",     qtd: 6,  preco: 3900, porIma: 650 },
@@ -209,6 +211,19 @@ var KITS = {
   memorias: { nome: "Kit Memórias", qtd: 12, preco: 7200, porIma: 600 },
   festa:    { nome: "Kit Festa",    qtd: 20, preco: null, sobConsulta: true }
 };
+// Reajuste: a partir da data marcada, usa os preços novos
+if (REAJUSTE && REAJUSTE.ativo && REAJUSTE.precosNovos && Date.now() >= new Date(REAJUSTE.data).getTime()) {
+  Object.keys(REAJUSTE.precosNovos).forEach(function (k) {
+    if (!KITS[k]) return;
+    KITS[k].preco = REAJUSTE.precosNovos[k];
+    KITS[k].porIma = Math.round(KITS[k].preco / KITS[k].qtd);
+  });
+}
+/* Quanto o kit economiza em relação ao avulso: { valor (centavos), porcento } */
+function economiaKit(k) {
+  var cheio = KITS.avulso.preco * KITS[k].qtd, v = cheio - KITS[k].preco;
+  return { valor: v, porcento: Math.floor(v / cheio * 100) };
+}
 
 function formatarReais(centavos) {
   return "R$ " + (centavos / 100).toFixed(2).replace(".", ",");

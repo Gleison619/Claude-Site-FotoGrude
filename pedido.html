@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <style>
 :root{--accent:#A21F52;--accent-dark:#7A1640;--ink:#1F1A1C;--muted:#4A4246;--bg:#FBFAF7;--pink:#FCE3EC;--line:#E6E0DD;--gold:#F5C04A;--green:#1F8F4E}
 *{box-sizing:border-box}
@@ -470,7 +470,7 @@ main{padding:40px 0 96px}
       'O valor da entrega já está somado no total.';
 
     if (!kit.escolheQtd) {
-      var economia = 790 * qtd - kit.preco;
+      var economia = economiaKit(chave).valor;
       var el = document.getElementById('economia');
       el.textContent = 'Você economiza ' + formatarReais(economia) + ' em relação ao avulso';
       el.hidden = false;
@@ -529,6 +529,8 @@ main{padding:40px 0 96px}
     var rj = reajusteDatas();
     document.getElementById('valido-txt').textContent = 'se pago até ' + rj.ultimo;
     document.getElementById('linha-valido').hidden = false;
+    // página aberta na virada: recarrega com o preço novo
+    setInterval(function () { if (!reajusteAtivo()) location.reload(); }, 15000);
   }
 
   // Edição com IA: já vem com o que o cliente marcou na página inicial

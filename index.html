@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FotoGrude · Ímã de geladeira personalizado com foto</title>
-<meta name="description" content="Ímã de geladeira personalizado com foto, 5x5 cm, pronto em 3 dias úteis. Gruda na geladeira e em superfícies e painéis metálicos. Ímã avulso por R$ 7,90 e kits de 6, 9 e 12 ímãs a partir de R$ 6,00 cada. Envio para todo o Brasil, Pix ou cartão.">
+<meta name="description" content="Ímã de geladeira personalizado com foto, 5x5 cm, pronto em 3 dias úteis. Gruda na geladeira e em superfícies e painéis metálicos. Ímã avulso e kits de 6, 9 e 12 ímãs, com desconto por quantidade. Envio para todo o Brasil, Pix ou cartão.">
 <link rel="canonical" href="https://fotogrude.buytoday99.com/">
 <meta property="og:title" content="FotoGrude · Ímã de geladeira personalizado com foto">
-<meta property="og:description" content="Suas memórias favoritas, na porta da geladeira. Ímãs 5x5 cm a partir de R$ 6,00.">
+<meta property="og:description" content="Suas memórias favoritas, na porta da geladeira. Ímãs 5x5 cm com as suas fotos, prontos em 3 dias úteis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fotogrude.buytoday99.com/">
 <meta property="og:locale" content="pt_BR">
@@ -50,10 +50,10 @@
         "offerCount": 4,
         "seller": { "@id": "https://fotogrude.buytoday99.com/#loja" },
         "offers": [
-          { "@type": "Offer", "name": "Ímã avulso", "price": "7.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=avulso" },
-          { "@type": "Offer", "name": "Kit Mini (6 ímãs)", "price": "39.00", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=mini" },
-          { "@type": "Offer", "name": "Kit Família (9 ímãs)", "price": "55.80", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=familia" },
-          { "@type": "Offer", "name": "Kit Memórias (12 ímãs)", "price": "72.00", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=memorias" }
+          { "@type": "Offer", "name": "Ímã avulso", "price": "7.90", "priceCurrency": "BRL", "priceValidUntil": "2027-01-04", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=avulso" },
+          { "@type": "Offer", "name": "Kit Mini (6 ímãs)", "price": "39.00", "priceCurrency": "BRL", "priceValidUntil": "2027-01-04", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=mini" },
+          { "@type": "Offer", "name": "Kit Família (9 ímãs)", "price": "55.80", "priceCurrency": "BRL", "priceValidUntil": "2027-01-04", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=familia" },
+          { "@type": "Offer", "name": "Kit Memórias (12 ímãs)", "price": "72.00", "priceCurrency": "BRL", "priceValidUntil": "2027-01-04", "availability": "https://schema.org/InStock", "url": "https://fotogrude.buytoday99.com/pedido.html?kit=memorias" }
         ]
       }
     }
@@ -482,13 +482,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <body>
 
 <!-- Configuração (WhatsApp, Pix e links de pagamento) fica no arquivo config.js -->
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <script>
   var WHATSAPP = LOJA.whatsapp;
 </script>
 
 <div class="announce" id="announce">
-  <a href="#pacotes" id="announce-normal">Kits a partir de <strong>R$ 6,00 por ímã</strong> · Envio para todo o Brasil</a>
+  <a href="#pacotes" id="announce-normal">Kits a partir de <strong><span data-preco="memorias.porIma">R$ 6,00</span> por ímã</strong> · Envio para todo o Brasil</a>
   <a href="#pacotes" id="announce-promo" class="promo" hidden><span class="promo-txt" id="promo-txt"></span><span class="countdown" id="countdown" aria-live="off"></span></a>
 </div>
 
@@ -681,7 +681,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     <div class="wrap">
       <div class="head">
         <h2>Escolha seu pacote</h2>
-        <p>Cada ímã tem 5x5 cm e cada um pode ter uma foto diferente. Quanto maior o kit, menor o preço por ímã. A economia mostrada é em relação ao ímã avulso (R$ 7,90).</p>
+        <p>Cada ímã tem 5x5 cm e cada um pode ter uma foto diferente. Quanto maior o kit, menor o preço por ímã. A economia mostrada é em relação ao ímã avulso (<span data-preco="avulso.preco">R$ 7,90</span>).</p>
       </div>
       <div class="reajuste" id="reajuste" hidden>
         <div>
@@ -723,7 +723,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <h3>Ímã Avulso</h3>
           <div class="mini" aria-hidden="true"><div class="mini-grid um" data-n="1" style="--c:1"></div></div>
           <p class="qty">1 ímã</p>
-          <p class="price">R$ 7,90</p>
+          <p class="price" data-preco="avulso.preco">R$ 7,90</p>
           <p class="unit">Compre quantos quiser</p>
           <p class="desc">Para presentear alguém com aquela foto especial ou completar o seu kit.</p>
           <a class="btn" href="pedido.html?kit=avulso">Quero avulso</a>
@@ -732,9 +732,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <h3>Kit Mini</h3>
           <div class="mini" aria-hidden="true"><div class="mini-grid" data-n="6" style="--c:3"></div></div>
           <p class="qty">6 ímãs</p>
-          <p class="price">R$ 39,00</p>
-          <p class="unit">R$ 6,50 cada ímã</p>
-          <p class="save">Economize R$ 8,40 (17%)</p>
+          <p class="price" data-preco="mini.preco">R$ 39,00</p>
+          <p class="unit"><span data-preco="mini.porIma">R$ 6,50</span> cada ímã</p>
+          <p class="save">Economize <span data-preco="mini.economia">R$ 8,40</span> (<span data-preco="mini.porcento">17%</span>)</p>
           <p class="brinde-tag" hidden>+ 1 ímã de Natal de brinde</p>
           <p class="desc">Ideal para lembrancinha ou para experimentar.</p>
           <a class="btn" href="pedido.html?kit=mini">Quero este</a>
@@ -743,9 +743,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <h3>Kit Família</h3>
           <div class="mini" aria-hidden="true"><div class="mini-grid" data-n="9" style="--c:3"></div></div>
           <p class="qty">9 ímãs</p>
-          <p class="price">R$ 55,80</p>
-          <p class="unit">R$ 6,20 cada ímã</p>
-          <p class="save">Economize R$ 15,30 (21%)</p>
+          <p class="price" data-preco="familia.preco">R$ 55,80</p>
+          <p class="unit"><span data-preco="familia.porIma">R$ 6,20</span> cada ímã</p>
+          <p class="save">Economize <span data-preco="familia.economia">R$ 15,30</span> (<span data-preco="familia.porcento">21%</span>)</p>
           <p class="brinde-tag" hidden>+ 1 ímã de Natal de brinde</p>
           <p class="desc">O favorito: monta um quadrado perfeito na geladeira.</p>
           <a class="btn" href="pedido.html?kit=familia">Quero este</a>
@@ -754,9 +754,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <div class="plan-top"><h3>Kit Memórias</h3><span class="badge">Mais vendido</span></div>
           <div class="mini" aria-hidden="true"><div class="mini-grid" data-n="12" style="--c:4"></div></div>
           <p class="qty">12 ímãs</p>
-          <p class="price">R$ 72,00</p>
-          <p class="unit">R$ 6,00 cada ímã · melhor preço</p>
-          <p class="save">Economize R$ 22,80 (24%)</p>
+          <p class="price" data-preco="memorias.preco">R$ 72,00</p>
+          <p class="unit"><span data-preco="memorias.porIma">R$ 6,00</span> cada ímã · melhor preço</p>
+          <p class="save">Economize <span data-preco="memorias.economia">R$ 22,80</span> (<span data-preco="memorias.porcento">24%</span>)</p>
           <p class="brinde-tag" hidden>+ 1 ímã de Natal de brinde</p>
           <p class="desc">Para quem tem muitas fotos especiais e não consegue escolher.</p>
           <a class="btn" href="pedido.html?kit=memorias">Quero este</a>
@@ -809,7 +809,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <details><summary>Que tipo de foto eu posso mandar?</summary><p>Fotos do celular funcionam muito bem. Evite prints e fotos muito escuras ou tremidas. Se alguma não ficar boa, avisamos antes de imprimir.</p></details>
         <details class="so-ia" hidden><summary>A edição com IA é grátis mesmo?</summary><p>É, para quem compra os ímãs: não cobramos nada a mais pela edição. Diga o que você quer ao fazer o pedido e mande a foto original pelo WhatsApp. Usamos ferramentas de inteligência artificial, e o resultado depende da qualidade da foto; se não ficar bom, avisamos antes de imprimir.</p></details>
         <details id="faq-brinde" hidden><summary>Como funciona o ímã de Natal de brinde?</summary><p>Comprando 6 ímãs ou mais no mesmo pedido, você ganha 1 ímã de Natal a mais, com tema sortido (Papai Noel, presépio, árvore, rena, sinos e outros). Ele vai junto com o seu pedido, sem custo.</p></details>
-        <details><summary>Posso comprar só um ímã?</summary><p>Pode! O ímã avulso sai por R$ 7,90 cada. Nos kits o valor por ímã fica mais em conta: R$ 6,50 (6 ímãs), R$ 6,20 (9 ímãs) e R$ 6,00 (12 ímãs).</p></details>
+        <details><summary>Posso comprar só um ímã?</summary><p>Pode! O ímã avulso sai por <span data-preco="avulso.preco">R$ 7,90</span> cada. Nos kits o valor por ímã fica mais em conta: <span data-preco="mini.porIma">R$ 6,50</span> (6 ímãs), <span data-preco="familia.porIma">R$ 6,20</span> (9 ímãs) e <span data-preco="memorias.porIma">R$ 6,00</span> (12 ímãs).</p></details>
         <details><summary>Posso misturar fotos diferentes no mesmo kit?</summary><p>Pode! Cada ímã pode ter uma foto diferente.</p></details>
         <details><summary>Quanto tempo demora?</summary><p>A produção leva 3 dias úteis após o envio das fotos, mais o prazo de entrega da sua região.</p></details>
         <details><summary>Como faço o pagamento?</summary><p>Aceitamos Pix e cartão. É só chamar no WhatsApp que enviamos os dados.</p></details>
@@ -1055,6 +1055,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     function $b(id) { return document.getElementById(id); }
   })();
 
+  // Preços: tudo o que tem data-preco="kit.campo" vem do KITS (config.js), já com o reajuste quando ele chega
+  (function () {
+    document.querySelectorAll('[data-preco]').forEach(function (e) {
+      var p = e.getAttribute('data-preco').split('.'), k = KITS[p[0]]; if (!k) return;
+      e.textContent = p[1] === 'economia' ? formatarReais(economiaKit(p[0]).valor) : p[1] === 'porcento' ? economiaKit(p[0]).porcento + '%' : formatarReais(k[p[1]]);
+    });
+    // dados para o Google: acompanham os preços novos
+    if (!REAJUSTE || !REAJUSTE.ativo || reajusteAtivo()) return;
+    var s = document.querySelector('script[type="application/ld+json"]'); if (!s) return;
+    try {
+      var d = JSON.parse(s.textContent), v = function (c) { return (c / 100).toFixed(2); };
+      (d['@graph'] || [d]).forEach(function (x) {
+        if (x.priceRange) x.priceRange = formatarReais(KITS.memorias.porIma) + ' - ' + formatarReais(KITS.memorias.preco);
+        var o = x.offers; if (!o) return;
+        o.lowPrice = v(KITS.avulso.preco); o.highPrice = v(KITS.memorias.preco);
+        (o.offers || []).forEach(function (f) { var k = KITS[(f.url || '').split('kit=')[1]]; if (k) f.price = v(k.preco); delete f.priceValidUntil; });
+      });
+      s.textContent = JSON.stringify(d);
+    } catch (e) {}
+  })();
+
   // Aviso de reajuste: relógio, escolha rápida do kit e etiqueta nos pacotes (REAJUSTE no config.js)
   (function () {
     if (typeof reajusteAtivo !== 'function' || !reajusteAtivo()) return;
@@ -1074,7 +1095,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     });
     function tic() {
       var r = fim - Date.now();
-      if (r <= 0) { caixa.hidden = true; etiquetas.forEach(function (t) { t.remove(); }); clearInterval(timer); return; }
+      if (r <= 0) { clearInterval(timer); location.reload(); return; }   // chegou a hora: recarrega já com os preços novos
       [Math.floor(r / 864e5), Math.floor(r % 864e5 / 36e5), Math.floor(r % 36e5 / 6e4), Math.floor(r % 6e4 / 1e3)].forEach(function (v, i) {
         var p = partes[i]; if (p.v === v) return;
         p.v = v; p.s.textContent = String(v).padStart(2, '0');

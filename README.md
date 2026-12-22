@@ -7,6 +7,9 @@ Site de venda de ímãs personalizados com fotos.
 
 ## Preços
 
+> A partir de 05/01/2027 entram sozinhos os preços de `REAJUSTE.precosNovos` (config.js):
+> avulso R$ 8,90, Mini R$ 44,90, Família R$ 64,90 e Memórias R$ 82,90.
+
 | Opção | Total | Por ímã |
 |---|---|---|
 | Ímã avulso | R$ 7,90 | R$ 7,90 |
