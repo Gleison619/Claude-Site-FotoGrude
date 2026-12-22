@@ -139,8 +139,26 @@ var NATAL = (function () {
       fundo: bg('#FFFFFF'),
       frente: azevinho(10, 88, 20, .7) + azevinho(90, 88, 160, .7),
       textos: [{ campo: 'texto', x: 50, y: 92, size: 12.5, font: 'script', fill: '#B3122E' }]
-    }
+    },
+    // Molduras redondas: anel em volta da foto e faixa embaixo para o texto
+    redondaVerde: molduraRedonda('Natal redondo (verde e dourado)', '#12372A', '#E9C46A', '#E9C46A',
+      azevinho(24, 74, 20, .7) + azevinho(76, 74, 160, .7) + brilho(50, 95, 1.6, '#E9C46A')),
+    redondaVermelha: molduraRedonda('Natal redondo (vermelho com neve)', '#B3122E', '#FFFFFF', '#FFFFFF',
+      floco(23, 76, 2.6, '#fff') + floco(77, 76, 2.6, '#fff') + floco(50, 95, 1.8, '#fff')),
+    redondaBranca: molduraRedonda('Faixa branca com texto (qualquer data)', '#FFFFFF', '#A21F52', '#A21F52', ''),
+    redondaRosa: molduraRedonda('Faixa rosa com texto (qualquer data)', '#A21F52', '#FCE3EC', '#FFFFFF', '')
   };
+  function molduraRedonda(nome, cor, fio, letra, enfeite) {
+    return {
+      nome: nome, redonda: true,
+      janela: { x: 6, y: 6, w: 88, h: 88, r: 44 },
+      fundo: bg(cor),
+      frente: '<path d="M-60 74 L6 74 Q50 65 94 74 L160 74 V200 H-60 Z" fill="' + cor + '"/>' +
+        '<path d="M12.6 72.8 Q50 65.6 87.4 72.8" fill="none" stroke="' + fio + '" stroke-width=".9"/>' +
+        '<path d="M12.6 72.8 A44 44 0 1 1 87.4 72.8" fill="none" stroke="' + fio + '" stroke-width=".9"/>' + enfeite,
+      textos: [{ campo: 'texto', x: 50, y: 86, size: 14, font: 'script', fill: letra, cabe: 12 }]
+    };
+  }
 
   // ---------- Cartões (100 x 140 mm) ----------
   function cantosCartao(s, bolas) {
@@ -757,7 +775,7 @@ var NATAL = (function () {
         '<circle cx="50" cy="71" r="6" fill="#F8E3A3" opacity=".35"/>' +
         '<ellipse cx="50" cy="73" rx="6.2" ry="2.6" fill="' + CREME + '"/><circle cx="55" cy="72.2" r="2" fill="#F6CBA8"/>' +
         '<path d="M42,75 L58,75 L55,82 L45,82Z" fill="#5B3A1E"/>' +
-        '<rect x="-6" y="82" width="112" height="30" fill="#081226"/>',
+        '<rect x="-30" y="82" width="160" height="60" fill="#081226"/>',
       textos: [{ fixo: 'Nasceu Jesus', x: 50, y: 95, size: 11, font: 'script', fill: '#F8E3A3' }]
     },
     arvore: {
@@ -777,7 +795,7 @@ var NATAL = (function () {
     boneco: {
       nome: 'Boneco de neve',
       arte: bg('#CFE6F5') + [[12, 14, 3], [86, 12, 2.6], [10, 52, 2], [90, 48, 2.4], [16, 84, 2], [86, 84, 2.4]].map(function (p) { return floco(p[0], p[1], p[2], '#fff'); }).join('') +
-        '<path d="M-6,82 Q30,74 50,80 Q74,86 106,76 L106,106 L-6,106Z" fill="#fff"/>' +
+        '<path d="M-30,88 L-6,82 Q30,74 50,80 Q74,86 106,76 L130,70 L130,140 L-30,140Z" fill="#fff"/>' +
         '<circle cx="50" cy="70" r="15" fill="#fff" stroke="#BCD6EA" stroke-width=".6"/>' +
         '<circle cx="50" cy="45" r="11" fill="#fff" stroke="#BCD6EA" stroke-width=".6"/>' +
         '<rect x="38" y="53" width="24" height="5" rx="2.5" fill="#C8102E"/><path d="M56,56 L60,68 L64,66 L60,56Z" fill="#C8102E"/>' +
@@ -902,9 +920,9 @@ var NATAL = (function () {
         '<path d="M11,43 L50,22 L89,43 L84,45 L50,28 L16,45Z" fill="#5E3A17"/>' +
         '<rect x="17" y="42" width="3" height="42" fill="#5E3A17"/><rect x="80" y="42" width="3" height="42" fill="#5E3A17"/>' +
         // palha no chão
-        '<rect x="-6" y="78" width="112" height="9" fill="#E8C66A"/>' +
+        '<rect x="-30" y="78" width="160" height="9" fill="#E8C66A"/>' +
         '<g stroke="#C9A24A" stroke-width=".5">' + [8, 22, 36, 64, 78, 92].map(function (x) { return '<path d="M' + x + ',80 L' + (x + 4) + ',84"/>'; }).join('') + '</g>' +
-        '<rect x="-6" y="86" width="112" height="22" fill="#3B2412"/>' +
+        '<rect x="-30" y="86" width="160" height="54" fill="#3B2412"/>' +
         // luz na manjedoura
         '<circle cx="50" cy="69" r="11" fill="#FFE38A" opacity=".3"/>' +
         // Maria (manto azul)

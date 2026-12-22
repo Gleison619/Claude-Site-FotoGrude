@@ -35,6 +35,7 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;margin:0;letter-s
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
 label.campo{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:10px;font-size:14px}
+label.campo[hidden],label.texto[hidden]{display:none}
 label.campo span small{display:block;color:var(--muted);font-size:12px}
 label.texto{display:flex;flex-direction:column;gap:4px;font-size:14px}
 input[type=number],input[type=text],select{width:100%;min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
@@ -86,6 +87,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .galeria button{padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;aspect-ratio:1/1;overflow:hidden;min-height:44px}
 .galeria button svg{display:block;width:100%;height:100%;border-radius:10px}
+.galeria.redonda button,.galeria.redonda button svg{border-radius:50%}
 .galeria button[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 2px #fff inset}
 .galeria-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .galeria-acoes .btn{min-height:42px;font-size:14px;padding:8px 10px}
@@ -173,18 +175,31 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     <p class="licenca-ok" id="licenca-ok" hidden><span>✓ Gabarito ativado</span><button type="button" id="trocar-codigo">trocar código</button></p>
 
     <div class="abas" role="tablist" aria-label="O que montar">
-      <button type="button" role="tab" id="aba-imas" aria-selected="true" aria-controls="painel-imas">Ímãs</button>
+      <button type="button" role="tab" id="aba-imas" aria-selected="true" aria-controls="painel-imas">Ímãs e chaveiros</button>
       <button type="button" role="tab" id="aba-cartoes" aria-selected="false" aria-controls="painel-cartoes">Cartões</button>
     </div>
 
     <div class="painel" id="painel-imas" role="tabpanel" aria-labelledby="aba-imas">
       <fieldset>
         <legend>Modelo</legend>
-        <select id="modelo" aria-label="Modelo de ímã">
-          <option value="botton">Máquina de botton quadrada 5,6x5,6 cm (foto dobra por trás)</option>
-          <option value="manta">Manta magnética 5,6x5,6 cm (corte reto, sem dobra)</option>
+        <select id="modelo" aria-label="Modelo de ímã ou chaveiro">
+          <optgroup label="Ímãs quadrados">
+            <option value="botton">Máquina de botton quadrada 5,6x5,6 cm (foto dobra por trás)</option>
+            <option value="manta">Manta magnética 5,6x5,6 cm (corte reto, sem dobra)</option>
+          </optgroup>
+          <optgroup label="Ímãs redondos">
+            <option value="redondo58">Ímã redondo 5,8 cm (máquina de botton, foto dobra por trás)</option>
+            <option value="redondo44">Ímã redondo 4,4 cm (máquina de botton, foto dobra por trás)</option>
+            <option value="mantaRedonda">Manta magnética redonda 5 cm (corte reto, sem dobra)</option>
+          </optgroup>
+          <optgroup label="Chaveiros redondos">
+            <option value="chaveiro58">Chaveiro redondo 5,8 cm (máquina de botton, foto dobra por trás)</option>
+            <option value="chaveiro44">Chaveiro redondo 4,4 cm (máquina de botton, foto dobra por trás)</option>
+            <option value="chaveiroReto">Chaveiro redondo 4 cm (acrílico ou resina, corte reto)</option>
+          </optgroup>
           <option value="custom">Personalizado</option>
         </select>
+        <p class="dica" id="dica-redondo" hidden>O papel cortado muda de máquina para máquina. Meça o círculo que o seu cortador faz e ajuste em "Papel cortado".</p>
       </fieldset>
 
       <fieldset>
@@ -207,9 +222,10 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
       <fieldset>
         <legend>Medidas (mm)</legend>
-        <label class="campo"><span>Ímã pronto<small>o que aparece na frente</small></span><input type="number" id="final" min="20" max="120" step="0.5"></label>
+        <label class="campo"><span>Formato</span><select id="formato"><option value="quadrado">Quadrado</option><option value="redondo">Redondo</option></select></label>
+        <label class="campo"><span>Ímã ou chaveiro pronto<small id="final-dica">o que aparece na frente</small></span><input type="number" id="final" min="20" max="120" step="0.5"></label>
         <label class="campo"><span>Papel cortado<small>tamanho do corte da sua máquina</small></span><input type="number" id="corte" min="20" max="140" step="0.5"></label>
-        <label class="campo"><span>Cantos arredondados<small>raio do canto (0 = reto)</small></span><input type="number" id="raio" min="0" max="20" step="0.5"></label>
+        <label class="campo" id="campo-raio"><span>Cantos arredondados<small>raio do canto (0 = reto)</small></span><input type="number" id="raio" min="0" max="20" step="0.5"></label>
         <label class="campo"><span>Espaço entre fotos</span><input type="number" id="espaco" min="0" max="20" step="0.5"></label>
         <label class="campo"><span>Margem da folha<small>a impressora não imprime na borda</small></span><input type="number" id="margem" min="0" max="30" step="0.5"></label>
       </fieldset>
@@ -239,7 +255,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         <legend>Impressão</legend>
         <label class="campo"><span>Quantidade de cartões</span><input type="number" id="c-qtd" min="1" max="200" step="1" value="4"></label>
         <label class="check"><input type="checkbox" id="c-vaga" checked>Marcar o lugar do ímã</label>
-        <p class="dica">O lugar do ímã segue a medida "Ímã pronto" da aba Ímãs. Imprima em papel couché ou fotográfico de 180 a 250 g e cole o ímã por cima.</p>
+        <p class="dica">O lugar do ímã segue a medida "Ímã ou chaveiro pronto" da aba Ímãs e chaveiros. Imprima em papel couché ou fotográfico de 180 a 250 g e cole o ímã por cima.</p>
       </fieldset>
     </div>
 
@@ -286,8 +302,23 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   var PAPEIS = { a4: [210, 297], carta: [215.9, 279.4], '10x15': [100, 150] };
   var MODELOS = {
     botton: { final: 56, corte: 58, raio: 3, espaco: 2, margem: 6 },
-    manta:  { final: 56, corte: 56, raio: 2, espaco: 3, margem: 6 }
+    manta:  { final: 56, corte: 56, raio: 2, espaco: 3, margem: 6 },
+    // redondos: medida = diâmetro
+    redondo58:    { redondo: true, final: 58, corte: 70, espaco: 2, margem: 5 },
+    redondo44:    { redondo: true, final: 44, corte: 54, espaco: 2, margem: 5 },
+    mantaRedonda: { redondo: true, final: 50, corte: 50, espaco: 2, margem: 5 },
+    chaveiro58:   { redondo: true, tipo: 'chaveiro', final: 58, corte: 70, espaco: 2, margem: 5 },
+    chaveiro44:   { redondo: true, tipo: 'chaveiro', final: 44, corte: 54, espaco: 2, margem: 5 },
+    chaveiroReto: { redondo: true, tipo: 'chaveiro', final: 40, corte: 40, espaco: 2, margem: 5 }
   };
+  var RESPIRO = 1.2; // redondo: a arte dos brindes encolhe um pouco para o texto não sair do círculo
+  // no redondo, a borda quadrada da arte vira um círculo acompanhando a beirada
+  function arteDe(E, redondo) {
+    return !redondo ? E.arte : E.arte.replace(/<rect x="([\d.]+)" y="\1" width="[\d.]+" height="[\d.]+" rx="[\d.]+" (fill="none" stroke="[^"]+" stroke-width="[^"]+")\/>/g, function (t, x, traco) {
+      return '<circle cx="50" cy="50" r="' + (50 * RESPIRO - x) + '" ' + traco + '/>';
+    });
+  }
+  var tipo = 'ímã';  // 'ímã' ou 'chaveiro': só muda os textos
   var CARTAO = { w: 100, h: 140, espaco: 2, margem: 4 };
   var $ = function (id) { return document.getElementById(id); };
   var campos = ['final', 'corte', 'raio', 'espaco', 'margem'];
@@ -295,7 +326,18 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   var sel = -1, modo = 'imas';
 
   // Listas de molduras e cartões vindas do natal.js
-  Object.keys(NATAL.MOLDURAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = NATAL.MOLDURAS[k].nome; $('moldura').appendChild(o); });
+  // (cada formato tem as suas: as quadradas ficariam cortadas num ímã redondo)
+  function listarMolduras() {
+    var red = $('formato').value === 'redondo', atual = $('moldura').value;
+    $('moldura').innerHTML = '';
+    Object.keys(NATAL.MOLDURAS).forEach(function (k) {
+      var M = NATAL.MOLDURAS[k]; if (M.janela && !!M.redonda !== red) return;
+      var o = document.createElement('option'); o.value = k; o.textContent = M.nome; $('moldura').appendChild(o);
+      if (k === atual) o.selected = true;
+    });
+    $('moldura-texto-campo').hidden = !NATAL.MOLDURAS[$('moldura').value].janela;
+  }
+  listarMolduras();
   // Cartões em grupos: geladeiras, fé, orixás e Umbanda e os clássicos de Natal
   var grupos = {};
   Object.keys(NATAL.CARTOES).forEach(function (k) {
@@ -334,6 +376,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     campos.forEach(function (k) { c[k] = Math.max(0, parseFloat($(k).value) || 0); });
     if (c.final < 10) c.final = 10;
     if (c.corte < c.final) c.corte = c.final;
+    c.redondo = $('formato').value === 'redondo';
+    if (c.redondo) c.raio = c.final / 2;
     c.papel = PAPEIS[$('papel').value];
     c.gCorte = $('g-corte').checked; c.gFinal = $('g-final').checked; c.gRegua = $('g-regua').checked;
     var W = c.papel[0], H = c.papel[1], S = c.corte, g = c.espaco, m = c.margem;
@@ -345,6 +389,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     var rows = c.gRegua ? c.rowsRegua : c.rows;
     c.gridW = c.cols * (S + g) - g; c.gridH = rows * (S + g) - g;
     c.x0 = (W - c.gridW) / 2; c.y0 = c.gRegua ? m : (H - c.gridH) / 2;
+    c.passoX = S + g; c.desce = 0;
+    if (c.redondo) intercalar(c, W, H);
     c.dobra = (c.corte - c.final) / 2;
     c.mold = NATAL.MOLDURAS[$('moldura').value] || NATAL.MOLDURAS.nenhuma;
     c.temMoldura = !!c.mold.janela;
@@ -359,7 +405,29 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     c.textosMoldura = c.temMoldura ? NATAL.textos(c.mold, { texto: $('moldura-texto').value }) : [];
     var e = c.dobra / c.final * 100;
     c.viewBox = (-e) + ' ' + (-e) + ' ' + (100 + 2 * e) + ' ' + (100 + 2 * e);
+    c.escArte = c.redondo ? 1 / RESPIRO : 1;
+    var lado = (100 + 2 * e) / c.escArte;
+    c.viewBoxArte = (50 - lado / 2) + ' ' + (50 - lado / 2) + ' ' + lado + ' ' + lado;
     return c;
+  }
+  // Círculos intercalados: as colunas ímpares descem meia posição e encaixam nos vãos.
+  // Só usa quando cabem mais por folha do que na grade reta.
+  function intercalar(c, W, H) {
+    var S = c.corte, g = c.espaco, m = c.margem, passo = S + g, pX = passo * Math.sqrt(3) / 2;
+    var cols = W - 2 * m < S ? 0 : 1 + Math.floor((W - 2 * m - S) / pX + 1e-6);
+    if (cols < 2) return;
+    var rows = Math.floor((H - 2 * m + g - passo / 2) / passo + 1e-6);
+    if (c.gRegua && rows > 1 && H - 2 * m - (rows * passo - g + passo / 2) < 8) rows--;
+    if (rows < 1 || cols * rows <= c.porFolha) return;
+    c.cols = cols; c.rows = c.rowsRegua = rows; c.porFolha = cols * rows;
+    c.passoX = pX; c.desce = passo / 2;
+    c.gridW = (cols - 1) * pX + S; c.gridH = rows * passo - g + c.desce;
+    c.x0 = (W - c.gridW) / 2; c.y0 = c.gRegua ? m : (H - c.gridH) / 2;
+  }
+  // canto de cima/esquerda de cada peça na folha, em mm
+  function posicao(c, i) {
+    var col = i % c.cols, row = Math.floor(i / c.cols);
+    return { x: c.x0 + col * c.passoX, y: c.y0 + row * (c.corte + c.espaco) + (col % 2 ? c.desce : 0) };
   }
 
   // Posição da foto dentro da janela (em % da janela). Zoom 100% = a foto cobre a janela.
@@ -403,7 +471,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     if (f && f.arte) {
       // brinde: arte pronta ocupando o papel inteiro (inclui a parte que dobra)
       var E = NATAL.ESTAMPAS[f.arte];
-      el.appendChild(svgCamada(c.viewBox, E.arte, NATAL.textos(E, valoresBrinde())));
+      el.appendChild(svgCamada(c.viewBoxArte, arteDe(E, c.redondo), NATAL.textos(E, valoresBrinde())));
       return null;
     }
     if (c.temMoldura) el.appendChild(svgCamada(c.viewBox, c.mold.fundo));
@@ -433,30 +501,30 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     }
     var nFolhas = Math.max(1, Math.ceil(fotos.length / c.porFolha));
     var preenchidas = fotos.filter(Boolean).length;
-    $('resumo').innerHTML = '<strong>' + c.porFolha + ' ímãs por folha</strong> (' + c.cols + ' × ' + (c.gRegua ? c.rowsRegua : c.rows) + ')<br>' +
-      'Papel cortado ' + fmt(c.corte) + ' mm · ímã pronto ' + fmt(c.final) + ' mm' +
+    $('resumo').innerHTML = '<strong>' + c.porFolha + ' ' + tipo + 's por folha</strong> (' + c.cols + ' × ' + (c.gRegua ? c.rowsRegua : c.rows) + ')<br>' +
+      'Papel cortado ' + (c.redondo ? 'Ø ' : '') + fmt(c.corte) + ' mm · ' + tipo + ' pronto ' + (c.redondo ? 'Ø ' : '') + fmt(c.final) + ' mm' +
       (c.corte > c.final ? '<br>Dobra por trás: ' + fmt(c.dobra) + ' mm de cada lado' : '') +
       (c.temMoldura ? '<br>Moldura: ' + c.mold.nome : '') +
       '<br>' + preenchidas + (preenchidas === 1 ? ' foto' : ' fotos') + ' em ' + nFolhas + (nFolhas === 1 ? ' folha' : ' folhas');
 
-    var escala = escalaTela(W);
+    var escala = escalaTela(W), nomePeca = tipo === 'chaveiro' ? 'Chaveiro' : 'Ímã';
     for (var p = 0; p < nFolhas; p++) {
       var sheet = novaFolha(main, p, nFolhas, W, H, c, escala);
       for (var i = 0; i < c.porFolha; i++) {
         var idx = p * c.porFolha + i;
-        var col = i % c.cols, row = Math.floor(i / c.cols);
+        var pos = posicao(c, i);
         var cell = document.createElement('div');
         cell.className = 'cell' + (c.temMoldura ? ' moldura' : ''); cell.dataset.i = idx;
-        cell.style.left = (c.x0 + col * (c.corte + c.espaco)) + 'mm';
-        cell.style.top = (c.y0 + row * (c.corte + c.espaco)) + 'mm';
+        cell.style.left = pos.x + 'mm';
+        cell.style.top = pos.y + 'mm';
         cell.style.width = cell.style.height = c.corte + 'mm';
         cell.style.borderRadius = c.raioCelula + 'mm';
         cell.setAttribute('role', 'button'); cell.tabIndex = 0;
         var f = fotos[idx];
         montarIma(cell, f, c);
-        if (f && f.arte) { cell.classList.add('tem-arte'); cell.setAttribute('aria-label', 'Ímã ' + (idx + 1) + ': brinde ' + NATAL.ESTAMPAS[f.arte].nome); }
-        else if (f) { cell.classList.add('tem-foto'); cell.setAttribute('aria-label', 'Ímã ' + (idx + 1) + ': selecionar para ajustar'); }
-        else { cell.classList.add('vazia'); cell.setAttribute('aria-label', 'Ímã ' + (idx + 1) + ': adicionar foto'); }
+        if (f && f.arte) { cell.classList.add('tem-arte'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': brinde ' + NATAL.ESTAMPAS[f.arte].nome); }
+        else if (f) { cell.classList.add('tem-foto'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': selecionar para ajustar'); }
+        else { cell.classList.add('vazia'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': adicionar foto'); }
         if (c.gCorte) { var gc = document.createElement('span'); gc.className = 'guia-corte'; gc.style.borderRadius = 'inherit'; cell.appendChild(gc); }
         if (c.gFinal && c.corte > c.final) {
           var gf = document.createElement('span'); gf.className = 'guia-final';
@@ -587,7 +655,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     var f = modo === 'imas' ? fotos[sel] : null;
     $('editor').hidden = !f;
     if (!f) return;
-    $('editor-titulo').textContent = 'Ímã ' + (sel + 1) + (f.arte ? ': ' + NATAL.ESTAMPAS[f.arte].nome : '');
+    $('editor-titulo').textContent = (tipo === 'chaveiro' ? 'Chaveiro ' : 'Ímã ') + (sel + 1) + (f.arte ? ': ' + NATAL.ESTAMPAS[f.arte].nome : '');
     document.querySelectorAll('.so-foto').forEach(function (el) { el.hidden = !!f.arte; });
     if (!f.arte) {
       $('zoom').value = Math.round(f.zoom * 100);
@@ -679,9 +747,20 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   // Modelo pronto preenche as medidas; mexer numa medida vira "Personalizado"
   function aplicarModelo() {
     var m = MODELOS[$('modelo').value]; if (!m) return;
-    campos.forEach(function (k) { $(k).value = m[k]; });
+    campos.forEach(function (k) { if (m[k] !== undefined) $(k).value = m[k]; });
+    tipo = m.tipo || 'ímã';
+    $('formato').value = m.redondo ? 'redondo' : 'quadrado';
+    aplicarFormato();
     render();
   }
+  function aplicarFormato() {
+    var red = $('formato').value === 'redondo';
+    $('campo-raio').hidden = red; $('dica-redondo').hidden = !red;
+    $('final-dica').textContent = red ? 'diâmetro que aparece na frente' : 'o que aparece na frente';
+    listarMolduras();
+    if ($('galeria').classList.contains('redonda') !== red) { $('galeria').classList.toggle('redonda', red); montarGaleria(); }
+  }
+  $('formato').addEventListener('change', function () { $('modelo').value = 'custom'; aplicarFormato(); render(); });
   $('modelo').addEventListener('change', aplicarModelo);
   campos.forEach(function (k) { $(k).addEventListener('input', function () { $('modelo').value = 'custom'; render(); }); });
   ['papel', 'g-corte', 'g-final', 'g-regua', 'moldura', 'cartao-modelo', 'c-vaga'].forEach(function (k) { $(k).addEventListener('change', render); });
@@ -778,7 +857,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     var urls = {}, artes = {}; fotos.forEach(function (f) { if (f && f.url) urls[f.url] = 1; if (f && f.arte) artes[f.arte] = 1; });
     var imgs = {}, artesImg = {};
     return Promise.all(Object.keys(urls).map(function (u) { return carregarImg(u).then(function (im) { imgs[u] = im; }); })
-      .concat(Object.keys(artes).map(function (a) { return svgImg(c.viewBox, NATAL.ESTAMPAS[a].arte, S, S).then(function (im) { artesImg[a] = im; }); })))
+      .concat(Object.keys(artes).map(function (a) { return svgImg(c.viewBoxArte, arteDe(NATAL.ESTAMPAS[a], c.redondo), S, S).then(function (im) { artesImg[a] = im; }); })))
       .then(function () {
         return c.temMoldura ? Promise.all([svgImg(c.viewBox, c.mold.fundo, S, S), svgImg(c.viewBox, c.mold.frente, S, S)]) : [null, null];
       })
@@ -794,15 +873,14 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       var k = c.final / 100 * DPMM, ox = c.dobra * DPMM;
       for (var i = 0; i < c.porFolha; i++) {
         var f = fotos[p * c.porFolha + i]; if (!f) continue;
-        var col = i % c.cols, row = Math.floor(i / c.cols);
-        var cx = (c.x0 + col * (c.corte + c.espaco)) * DPMM, cy = (c.y0 + row * (c.corte + c.espaco)) * DPMM, L = c.corte * DPMM;
+        var pos = posicao(c, i), cx = pos.x * DPMM, cy = pos.y * DPMM, L = c.corte * DPMM;
         var raio = c.raioCelula * DPMM;
         x.save(); caminho(x, cx, cy, L, L, raio); x.clip();
         if (f.arte) {
           // brinde: arte pronta + textos
           var E = NATAL.ESTAMPAS[f.arte];
           if (artesImg[f.arte]) x.drawImage(artesImg[f.arte], cx, cy, L, L);
-          NATAL.textos(E, valoresBrinde()).forEach(function (t) { textoCanvas(x, t, cx + ox + t.x * k, cy + ox + t.y * k, k); });
+          NATAL.textos(E, valoresBrinde()).forEach(function (t) { textoCanvas(x, t, cx + L / 2 + (t.x - 50) * k * c.escArte, cy + L / 2 + (t.y - 50) * k * c.escArte, k * c.escArte); });
           x.restore();
           if (c.gCorte) { x.save(); x.strokeStyle = '#9AA4AA'; x.lineWidth = 0.25 * DPMM; caminho(x, cx, cy, L, L, raio); x.stroke(); x.restore(); }
           continue;
@@ -829,7 +907,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         x.fillStyle = '#7A8489'; x.font = (2.4 * DPMM) + 'px "DM Sans", sans-serif'; x.textBaseline = 'middle';
         x.fillText('confira: esta linha deve medir 5 cm', rx + rl + 2 * DPMM, ry);
       }
-      baixarCanvas(cv, 'gabarito-imas-folha-' + (p + 1) + '.png');
+      baixarCanvas(cv, 'gabarito-' + (tipo === 'chaveiro' ? 'chaveiros' : 'imas') + '-folha-' + (p + 1) + '.png');
     }
   }
 
@@ -862,7 +940,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   function atualizarPreview() {
     var f = fotos[sel]; if (!f) return;
     var c = cfg(), pv = $('preview');
-    var chave = sel + '|' + f.url + '|' + $('moldura').value + '|' + $('moldura-texto').value + '|' + c.final + '|' + c.corte + '|' + c.raio;
+    var chave = sel + '|' + f.url + '|' + $('moldura').value + '|' + $('moldura-texto').value + '|' + c.final + '|' + c.corte + '|' + c.raio + '|' + c.redondo;
     if (chave !== prevChave) {
       prevChave = chave;
       pv.innerHTML = '';
@@ -943,7 +1021,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = k;
       b.setAttribute('aria-label', E.nome); b.title = E.nome;
-      var s = svgCamada('0 0 100 100', E.arte, NATAL.textos(E, valoresBrinde()));
+      var folga = $('formato').value === 'redondo' ? (RESPIRO - 1) * 50 : 0;
+      var s = svgCamada((-folga) + ' ' + (-folga) + ' ' + (100 + 2 * folga) + ' ' + (100 + 2 * folga), arteDe(E, folga > 0), NATAL.textos(E, valoresBrinde()));
       s.setAttribute('class', ''); s.removeAttribute('preserveAspectRatio');
       b.appendChild(s);
       b.addEventListener('click', function () { escolherEstampa(k); });
