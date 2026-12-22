@@ -188,11 +188,13 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
             <option value="manta">Manta magnética 5,6x5,6 cm (corte reto, sem dobra)</option>
           </optgroup>
           <optgroup label="Ímãs redondos">
+            <option value="redondo55">Ímã redondo 5,5 cm (máquina de botton, papel de 6,5 cm)</option>
             <option value="redondo58">Ímã redondo 5,8 cm (máquina de botton, foto dobra por trás)</option>
             <option value="redondo44">Ímã redondo 4,4 cm (máquina de botton, foto dobra por trás)</option>
             <option value="mantaRedonda">Manta magnética redonda 5 cm (corte reto, sem dobra)</option>
           </optgroup>
           <optgroup label="Chaveiros redondos">
+            <option value="chaveiro55">Chaveiro redondo 5,5 cm (máquina de botton, papel de 6,5 cm)</option>
             <option value="chaveiro58">Chaveiro redondo 5,8 cm (máquina de botton, foto dobra por trás)</option>
             <option value="chaveiro44">Chaveiro redondo 4,4 cm (máquina de botton, foto dobra por trás)</option>
             <option value="chaveiroReto">Chaveiro redondo 4 cm (acrílico ou resina, corte reto)</option>
@@ -304,9 +306,11 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     botton: { final: 56, corte: 58, raio: 3, espaco: 2, margem: 6 },
     manta:  { final: 56, corte: 56, raio: 2, espaco: 3, margem: 6 },
     // redondos: medida = diâmetro
+    redondo55:    { redondo: true, final: 55, corte: 65, espaco: 2, margem: 5 },
     redondo58:    { redondo: true, final: 58, corte: 70, espaco: 2, margem: 5 },
     redondo44:    { redondo: true, final: 44, corte: 54, espaco: 2, margem: 5 },
     mantaRedonda: { redondo: true, final: 50, corte: 50, espaco: 2, margem: 5 },
+    chaveiro55:   { redondo: true, tipo: 'chaveiro', final: 55, corte: 65, espaco: 2, margem: 5 },
     chaveiro58:   { redondo: true, tipo: 'chaveiro', final: 58, corte: 70, espaco: 2, margem: 5 },
     chaveiro44:   { redondo: true, tipo: 'chaveiro', final: 44, corte: 54, espaco: 2, margem: 5 },
     chaveiroReto: { redondo: true, tipo: 'chaveiro', final: 40, corte: 40, espaco: 2, margem: 5 }
