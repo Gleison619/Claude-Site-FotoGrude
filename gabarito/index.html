@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <script src="artes.js"></script>
 <script src="natal.js"></script>
+<script src="calendario.js"></script>
 <script src="licencas.js"></script>
 <script src="venda.js"></script>
 <style>
@@ -187,6 +188,10 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
             <option value="botton">Máquina de botton quadrada 5,6x5,6 cm (foto dobra por trás)</option>
             <option value="manta">Manta magnética 5,6x5,6 cm (corte reto, sem dobra)</option>
           </optgroup>
+          <optgroup label="Ímã calendário (foto + mês)">
+            <option value="calBotton">Calendário 5,6x5,6 cm (máquina de botton)</option>
+            <option value="calManta">Calendário 5,6x5,6 cm (manta magnética, corte reto)</option>
+          </optgroup>
           <optgroup label="Ímãs redondos">
             <option value="redondo55">Ímã redondo 5,5 cm (máquina de botton, papel de 6,5 cm)</option>
             <option value="redondo58">Ímã redondo 5,8 cm (máquina de botton, foto dobra por trás)</option>
@@ -208,6 +213,15 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         <legend>Moldura</legend>
         <select id="moldura" aria-label="Moldura dos ímãs"></select>
         <label class="texto" id="moldura-texto-campo">Texto da moldura<input type="text" id="moldura-texto" value="Feliz Natal" maxlength="28"></label>
+      </fieldset>
+
+      <fieldset id="campo-calendario" hidden>
+        <legend>Calendário</legend>
+        <label class="campo"><span>Ano</span><input type="number" id="cal-ano" min="2020" max="2100" step="1"></label>
+        <label class="campo"><span>Primeiro mês</span><select id="cal-mes"></select></label>
+        <label class="texto">Meses na folha<select id="cal-modo"><option value="ano">Um mês em cada ímã</option><option value="mesmo">O mesmo mês em todos</option></select></label>
+        <label class="campo"><span>Cor</span><select id="cal-cor"></select></label>
+        <p class="dica">Uma foto só para o ano todo? Adicione a foto, toque nela e escolha "Repetir na folha": na folha A4 saem os 12 meses.</p>
       </fieldset>
 
       <fieldset>
@@ -303,6 +317,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   var SVGNS = 'http://www.w3.org/2000/svg';
   var PAPEIS = { a4: [210, 297], carta: [215.9, 279.4], '10x15': [100, 150] };
   var MODELOS = {
+    calBotton: { calendario: true, final: 56, corte: 58, raio: 3, espaco: 2, margem: 6 },
+    calManta:  { calendario: true, final: 56, corte: 56, raio: 2, espaco: 3, margem: 6 },
     botton: { final: 56, corte: 58, raio: 3, espaco: 2, margem: 6 },
     manta:  { final: 56, corte: 56, raio: 2, espaco: 3, margem: 6 },
     // redondos: medida = diâmetro
@@ -331,6 +347,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
 
   // Listas de molduras e cartões vindas do natal.js
   // (cada formato tem as suas: as quadradas ficariam cortadas num ímã redondo)
+  NATAL.MOLDURAS.calendario = CALENDARIO.moldura;
   function listarMolduras() {
     var red = $('formato').value === 'redondo', atual = $('moldura').value;
     $('moldura').innerHTML = '';
@@ -339,9 +356,23 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       var o = document.createElement('option'); o.value = k; o.textContent = M.nome; $('moldura').appendChild(o);
       if (k === atual) o.selected = true;
     });
-    $('moldura-texto-campo').hidden = !NATAL.MOLDURAS[$('moldura').value].janela;
+    camposDaMoldura();
   }
+  function camposDaMoldura() {
+    var M = NATAL.MOLDURAS[$('moldura').value];
+    $('moldura-texto-campo').hidden = !M.janela || !!M.calendario;
+    $('campo-calendario').hidden = !M.calendario;
+  }
+  CALENDARIO.MESES.forEach(function (m, i) { var o = document.createElement('option'); o.value = i; o.textContent = m; $('cal-mes').appendChild(o); });
+  Object.keys(CALENDARIO.CORES).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = CALENDARIO.CORES[k].nome; $('cal-cor').appendChild(o); });
+  $('cal-ano').value = CALENDARIO.anoSugerido();
   listarMolduras();
+  // textos por cima da foto: os da moldura ou, no calendário, os do mês daquele ímã (posição na folha)
+  function textosDoIma(c, idx) {
+    if (!c.cal) return c.textosMoldura;
+    var m = c.cal.mes + (c.cal.mesmo ? 0 : (idx || 0) % 12);
+    return CALENDARIO.textos(c.cal.ano + Math.floor(m / 12), m % 12, c.cal.cor);
+  }
   // Cartões em grupos: geladeiras, fé, orixás e Umbanda e os clássicos de Natal
   var grupos = {};
   Object.keys(NATAL.CARTOES).forEach(function (k) {
@@ -401,12 +432,19 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     c.raioCelula = c.raio ? Math.min(c.raio + c.dobra, c.corte / 2) : 0;
     // janela da foto em % do papel cortado (sem moldura = o quadrado inteiro)
     if (c.temMoldura) {
-      var J = c.mold.janela, k = c.final / 100 / c.corte * 100, d = c.dobra / c.corte * 100;
+      var J = c.mold.janela;
+      if (c.mold.calendario) {
+        // a foto passa da borda para cobrir a dobra em cima e dos lados
+        var s = c.dobra / c.final * 100;
+        J = { x: -s, y: -s, w: 100 + 2 * s, h: J.h + s, r: 0 };
+        c.cal = { ano: Math.max(1900, Math.min(2200, parseInt($('cal-ano').value, 10) || CALENDARIO.anoSugerido())), mes: +$('cal-mes').value, mesmo: $('cal-modo').value === 'mesmo', cor: $('cal-cor').value };
+      }
+      var k = c.final / 100 / c.corte * 100, d = c.dobra / c.corte * 100;
       c.jan = { x: d + J.x * k, y: d + J.y * k, w: J.w * k, h: J.h * k, rx: J.r / J.w * 100, ry: J.r / J.h * 100, aspecto: J.w / J.h };
     } else {
       c.jan = { x: 0, y: 0, w: 100, h: 100, rx: 0, ry: 0, aspecto: 1 };
     }
-    c.textosMoldura = c.temMoldura ? NATAL.textos(c.mold, { texto: $('moldura-texto').value }) : [];
+    c.textosMoldura = c.temMoldura && !c.cal ? NATAL.textos(c.mold, { texto: $('moldura-texto').value }) : [];
     var e = c.dobra / c.final * 100;
     c.viewBox = (-e) + ' ' + (-e) + ' ' + (100 + 2 * e) + ' ' + (100 + 2 * e);
     c.escArte = c.redondo ? 1 / RESPIRO : 1;
@@ -439,12 +477,14 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   function caixa(f, aspecto) {
     var a = f.w / f.h, z = f.zoom, ja = aspecto || 1, w, h;
     if (a >= ja) { h = 100 * z; w = a / ja * 100 * z; } else { w = 100 * z; h = ja / a * 100 * z; }
-    return { w: w, h: h, l: (100 - w) / 2 + f.dx, t: (100 - h) / 2 + f.dy };
+    // janela larga (calendário): começa mais para cima, para não cortar a cabeça das pessoas
+    var alto = ja > 1.5 && h > 100 ? .22 : .5;
+    return { w: w, h: h, l: (100 - w) / 2 + f.dx, t: (100 - h) * alto + f.dy };
   }
   // não deixa a foto sair inteira da janela (sempre fica um pedaço para pegar)
   function limitar(f, aspecto) {
-    var b = caixa(f, aspecto), mx = (100 + b.w) / 2 - 8, my = (100 + b.h) / 2 - 8;
-    f.dx = Math.max(-mx, Math.min(mx, f.dx)); f.dy = Math.max(-my, Math.min(my, f.dy));
+    var b = caixa(f, aspecto), l0 = b.l - f.dx, t0 = b.t - f.dy;
+    f.dx = Math.max(8 - b.w - l0, Math.min(92 - l0, f.dx)); f.dy = Math.max(8 - b.h - t0, Math.min(92 - t0, f.dy));
   }
   function aplicarCaixa(im, f, aspecto) {
     if (!im) return;
@@ -463,6 +503,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       el.setAttribute('fill', t.fill); el.setAttribute('text-anchor', 'middle');
       el.setAttribute('font-family', NATAL.FONTES[t.font]);
       if (t.italic) el.setAttribute('font-style', 'italic');
+      if (t.peso) el.setAttribute('font-weight', t.peso);
       if (t.rot) el.setAttribute('transform', 'rotate(' + t.rot + ' ' + t.x + ' ' + t.y + ')');
       el.textContent = t.s;
       s.appendChild(el);
@@ -471,7 +512,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   }
 
   // Monta o ímã (moldura + foto) dentro de "el". Devolve o <img> da foto (ou null).
-  function montarIma(el, f, c) {
+  function montarIma(el, f, c, idx) {
     if (f && f.arte) {
       // brinde: arte pronta ocupando o papel inteiro (inclui a parte que dobra)
       var E = NATAL.ESTAMPAS[f.arte];
@@ -490,7 +531,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
       jan.textContent = '+'; jan.style.fontSize = (c.corte * .12) + 'mm';
     }
     el.appendChild(jan);
-    if (c.temMoldura) el.appendChild(svgCamada(c.viewBox, c.mold.frente, c.textosMoldura));
+    if (c.temMoldura) el.appendChild(svgCamada(c.viewBox, c.mold.frente, textosDoIma(c, idx)));
     return im;
   }
 
@@ -508,7 +549,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     $('resumo').innerHTML = '<strong>' + c.porFolha + ' ' + tipo + 's por folha</strong> (' + c.cols + ' × ' + (c.gRegua ? c.rowsRegua : c.rows) + ')<br>' +
       'Papel cortado ' + (c.redondo ? 'Ø ' : '') + fmt(c.corte) + ' mm · ' + tipo + ' pronto ' + (c.redondo ? 'Ø ' : '') + fmt(c.final) + ' mm' +
       (c.corte > c.final ? '<br>Dobra por trás: ' + fmt(c.dobra) + ' mm de cada lado' : '') +
-      (c.temMoldura ? '<br>Moldura: ' + c.mold.nome : '') +
+      (c.cal ? '<br>Calendário: ' + (c.cal.mesmo ? CALENDARIO.MESES[c.cal.mes] + ' de ' + c.cal.ano + ' em todos' : '12 meses a partir de ' + CALENDARIO.MESES[c.cal.mes].toLowerCase() + ' de ' + c.cal.ano) : c.temMoldura ? '<br>Moldura: ' + c.mold.nome : '') +
       '<br>' + preenchidas + (preenchidas === 1 ? ' foto' : ' fotos') + ' em ' + nFolhas + (nFolhas === 1 ? ' folha' : ' folhas');
 
     var escala = escalaTela(W), nomePeca = tipo === 'chaveiro' ? 'Chaveiro' : 'Ímã';
@@ -525,7 +566,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         cell.style.borderRadius = c.raioCelula + 'mm';
         cell.setAttribute('role', 'button'); cell.tabIndex = 0;
         var f = fotos[idx];
-        montarIma(cell, f, c);
+        montarIma(cell, f, c, idx);
         if (f && f.arte) { cell.classList.add('tem-arte'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': brinde ' + NATAL.ESTAMPAS[f.arte].nome); }
         else if (f) { cell.classList.add('tem-foto'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': selecionar para ajustar'); }
         else { cell.classList.add('vazia'); cell.setAttribute('aria-label', nomePeca + ' ' + (idx + 1) + ': adicionar foto'); }
@@ -753,6 +794,9 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
     var m = MODELOS[$('modelo').value]; if (!m) return;
     campos.forEach(function (k) { if (m[k] !== undefined) $(k).value = m[k]; });
     tipo = m.tipo || 'ímã';
+    // modelo de calendário já liga a moldura certa; ao sair dele, volta para sem moldura
+    if (m.calendario) { $('formato').value = 'quadrado'; listarMolduras(); $('moldura').value = 'calendario'; }
+    else if ($('moldura').value === 'calendario') $('moldura').value = 'nenhuma';
     $('formato').value = m.redondo ? 'redondo' : 'quadrado';
     aplicarFormato();
     render();
@@ -769,10 +813,11 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   campos.forEach(function (k) { $(k).addEventListener('input', function () { $('modelo').value = 'custom'; render(); }); });
   ['papel', 'g-corte', 'g-final', 'g-regua', 'moldura', 'cartao-modelo', 'c-vaga'].forEach(function (k) { $(k).addEventListener('change', render); });
   var adiar;
-  ['moldura-texto', 'c-titulo', 'c-frase1', 'c-frase2', 'c-assinatura', 'c-qtd'].forEach(function (k) {
+  ['moldura-texto', 'c-titulo', 'c-frase1', 'c-frase2', 'c-assinatura', 'c-qtd', 'cal-ano'].forEach(function (k) {
     $(k).addEventListener('input', function () { clearTimeout(adiar); adiar = setTimeout(render, 200); });
   });
-  $('moldura').addEventListener('change', function () { $('moldura-texto-campo').hidden = !NATAL.MOLDURAS[this.value].janela; });
+  $('moldura').addEventListener('change', camposDaMoldura);
+  ['cal-mes', 'cal-modo', 'cal-cor'].forEach(function (k) { $(k).addEventListener('change', render); });
   window.addEventListener('resize', function () { clearTimeout(window.__r); window.__r = setTimeout(render, 150); });
 
   // Abas Ímãs / Cartões
@@ -816,7 +861,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   }
   function textoCanvas(x, t, X, Y, k) {
     x.save(); x.translate(X, Y); if (t.rot) x.rotate(t.rot * Math.PI / 180);
-    x.font = (t.italic ? 'italic ' : '') + (t.font === 'serif' ? '500 ' : '') + (t.size * k) + 'px ' + NATAL.FONTES[t.font];
+    x.font = (t.italic ? 'italic ' : '') + (t.peso ? t.peso + ' ' : t.font === 'serif' ? '500 ' : '') + (t.size * k) + 'px ' + NATAL.FONTES[t.font];
     x.fillStyle = t.fill; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     x.fillText(t.s, 0, 0); x.restore();
   }
@@ -845,8 +890,8 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   function fontesProntas() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     // as letras do yorubá (ẹ, ọ, ṣ) ficam em outro arquivo da fonte: pede também as que foram digitadas
-    var letras = 'BESbswy ' + ['c-titulo', 'c-frase1', 'c-frase2', 'c-assinatura', 'moldura-texto'].map(function (k) { return $(k).value; }).join(' ');
-    return Promise.all(['40px "Great Vibes"', 'italic 500 40px "Lora"', '500 40px "Lora"'].map(function (f) { return document.fonts.load(f, letras).catch(function () {}); }));
+    var letras = 'BESbswy Ç0123456789 ' + ['c-titulo', 'c-frase1', 'c-frase2', 'c-assinatura', 'moldura-texto'].map(function (k) { return $(k).value; }).join(' ');
+    return Promise.all(['40px "Great Vibes"', 'italic 500 40px "Lora"', '500 40px "Lora"', '500 40px "DM Sans"', '700 40px "DM Sans"'].map(function (f) { return document.fonts.load(f, letras).catch(function () {}); }));
   }
   var DPMM = 300 / 25.4;
 
@@ -899,7 +944,7 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
         if (imgs[f.url]) x.drawImage(imgs[f.url], jx + b.l / 100 * jw, jy + b.t / 100 * jh, b.w / 100 * jw, b.h / 100 * jh);
         x.restore();
         if (frente) x.drawImage(frente, cx, cy, L, L);
-        c.textosMoldura.forEach(function (t) { textoCanvas(x, t, cx + ox + t.x * k, cy + ox + t.y * k, k); });
+        textosDoIma(c, p * c.porFolha + i).forEach(function (t) { textoCanvas(x, t, cx + ox + t.x * k, cy + ox + t.y * k, k); });
         x.restore();
         if (c.gCorte) { x.save(); x.strokeStyle = '#9AA4AA'; x.lineWidth = 0.25 * DPMM; caminho(x, cx, cy, L, L, raio); x.stroke(); x.restore(); }
       }
@@ -944,12 +989,12 @@ main{padding:28px;display:flex;flex-direction:column;align-items:center;gap:28px
   function atualizarPreview() {
     var f = fotos[sel]; if (!f) return;
     var c = cfg(), pv = $('preview');
-    var chave = sel + '|' + f.url + '|' + $('moldura').value + '|' + $('moldura-texto').value + '|' + c.final + '|' + c.corte + '|' + c.raio + '|' + c.redondo;
+    var chave = sel + '|' + f.url + '|' + $('moldura').value + '|' + $('moldura-texto').value + '|' + JSON.stringify(c.cal || '') + '|' + c.final + '|' + c.corte + '|' + c.raio + '|' + c.redondo;
     if (chave !== prevChave) {
       prevChave = chave;
       pv.innerHTML = '';
       pv.style.borderRadius = c.raioCelula / c.corte * 100 + '%';
-      prevImg = montarIma(pv, f, c);
+      prevImg = montarIma(pv, f, c, sel);
       if (c.corte > c.final) {
         var fin = document.createElement('span'); fin.className = 'prev-final'; fin.setAttribute('aria-hidden', 'true');
         var d = c.dobra / c.corte * 100;

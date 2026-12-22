@@ -64,7 +64,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=Lora:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#A21F52; --accent-dark:#7A1640; --ink:#1F1A1C; --muted:#4A4246;
@@ -474,6 +474,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 .ia-pedido textarea{width:100%;min-height:74px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;resize:vertical;color:var(--ink)}
 .ia-status{font-size:15px;color:var(--muted);min-height:1.5em}
 .ia-status b{color:#14633A}
+
+/* Ímã calendário */
+.cal{padding:88px 24px;background:var(--bg)}
+.cal .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px 56px;align-items:center}
+.cal-txt{display:flex;flex-direction:column;gap:18px}
+.cal h2{font-size:clamp(32px,4vw,48px);line-height:1.06}
+.cal-txt > p{font-size:18px;line-height:1.6;color:var(--muted)}
+.cal-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.45}
+.cal-lista li{padding-left:30px;position:relative}
+.cal-lista li::before{content:"✓";position:absolute;left:0;color:#14633A;font-weight:700}
+.cal-porta{background:linear-gradient(105deg,#DDE4E8,#F3F6F7 38%,#D3DBE0);border-radius:32px;box-shadow:inset 0 0 0 2px #C3CDD3,0 22px 44px rgba(31,26,28,.16);padding:30px 24px 24px}
+.cal-palco{display:flex;align-items:center;justify-content:center;gap:14px}
+.cal-ima{flex:0 1 330px;min-width:0;aspect-ratio:1/1;border-radius:6%;overflow:hidden;background:#fff;box-shadow:0 14px 28px rgba(31,26,28,.28)}
+.cal-ima svg{display:block;width:100%;height:100%}
+.cal-seta{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--accent);font-size:26px;line-height:1;cursor:pointer}
+.cal-meses{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:22px}
+.cal-meses button{min-height:44px;border-radius:12px;border:1.5px solid transparent;background:#fff;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.cal-meses button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.cal-acao{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.cal-acao .btn{cursor:pointer;position:relative}
+.cal-acao .btn[hidden]{display:none}
+.cal-acao input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.cal-acao .btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.cal-legenda{text-align:center;font-size:14px;line-height:1.5;color:var(--muted);margin-top:14px}
+@media (max-width:900px){.cal{padding:64px 20px}.cal .wrap{grid-template-columns:1fr}.cal-porta{padding:22px 14px 20px}.cal-palco{gap:8px}.cal-seta{width:44px;height:44px}}
 @media (max-width:900px){.ia{padding:64px 20px}.ia .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.ia-demo{grid-column:auto;grid-row:auto}.reajuste{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
 @media (max-width:480px){.rj-relogio{gap:7px}.rj-relogio b{font-size:26px}.ia-abas button{padding:9px 14px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.rj-relogio b.vira span,.rj-preco strong.pulo{animation:none}}
@@ -483,6 +508,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 
 <!-- Configuração (WhatsApp, Pix e links de pagamento) fica no arquivo config.js -->
 <script src="config.js?v=13"></script>
+<script src="gabarito/calendario.js?v=1"></script>
 <script>
   var WHATSAPP = LOJA.whatsapp;
 </script>
@@ -515,6 +541,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   <a class="sn-item" href="temas.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>Temas</a>
   <a class="sn-item" href="#simulador" data-sec="simulador"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Teste sua foto</a>
   <a class="sn-item so-ia" href="#edicao-ia" data-sec="edicao-ia" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v5M16.5 18.5h5"/></svg>Edição com IA</a>
+  <a class="sn-item" href="#calendario" data-sec="calendario"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendário</a>
   <a class="sn-item" href="#como-funciona" data-sec="como-funciona"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Como funciona</a>
   <a class="sn-item" href="#pacotes" data-sec="pacotes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Pacotes</a>
   <a class="sn-item" href="#duvidas" data-sec="duvidas"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Dúvidas</a>
@@ -659,6 +686,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <a class="btn btn-accent" href="#pacotes" id="ia-kit">Escolher meu kit</a>
           <a class="btn" id="ia-wa" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ímã calendário: o desenho e as datas vêm do gabarito/calendario.js -->
+  <section class="cal" id="calendario" aria-labelledby="cal-titulo">
+    <div class="wrap">
+      <div class="cal-txt reveal">
+        <span class="kicker">Ímã calendário</span>
+        <h2 id="cal-titulo">Seu calendário <span class="cal-ano">2027</span> na geladeira, com as suas fotos.</h2>
+        <p>Cada ímã traz um mês do ano e uma foto sua. Deixe o ano inteiro à vista na geladeira, no armário de aço ou no painel metálico.</p>
+        <ul class="cal-lista">
+          <li>A mesma foto nos 12 meses ou uma foto para cada mês</li>
+          <li>Ímãs de 5x5 cm, como os outros</li>
+          <li>O ano inteiro são 12 ímãs: o Kit Memórias, por <strong data-preco="memorias.preco">R$ 72,00</strong></li>
+        </ul>
+        <div class="row">
+          <a class="btn btn-accent" id="cal-pedir">Quero o meu calendário</a>
+          <a class="btn" href="pedido.html?kit=memorias">Ver o Kit Memórias</a>
+        </div>
+      </div>
+      <div class="cal-porta reveal">
+        <div class="cal-palco">
+          <button type="button" class="cal-seta" id="cal-ant" aria-label="Mês anterior">‹</button>
+          <div class="cal-ima" id="cal-ima" aria-live="polite"></div>
+          <button type="button" class="cal-seta" id="cal-prox" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="cal-meses" id="cal-meses" role="group" aria-label="Escolher o mês"></div>
+        <div class="cal-acao">
+          <label class="btn">Testar com a minha foto<input type="file" id="cal-foto" accept="image/*"></label>
+          <button type="button" class="btn" id="cal-voltar" hidden>Voltar aos exemplos</button>
+        </div>
+        <p class="cal-legenda" id="cal-legenda">Fotos de exemplo, com pessoas criadas por IA.</p>
       </div>
     </div>
   </section>
@@ -811,6 +871,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <details id="faq-brinde" hidden><summary>Como funciona o ímã de Natal de brinde?</summary><p>Comprando 6 ímãs ou mais no mesmo pedido, você ganha 1 ímã de Natal a mais, com tema sortido (Papai Noel, presépio, árvore, rena, sinos e outros). Ele vai junto com o seu pedido, sem custo.</p></details>
         <details><summary>Posso comprar só um ímã?</summary><p>Pode! O ímã avulso sai por <span data-preco="avulso.preco">R$ 7,90</span> cada. Nos kits o valor por ímã fica mais em conta: <span data-preco="mini.porIma">R$ 6,50</span> (6 ímãs), <span data-preco="familia.porIma">R$ 6,20</span> (9 ímãs) e <span data-preco="memorias.porIma">R$ 6,00</span> (12 ímãs).</p></details>
         <details><summary>Posso misturar fotos diferentes no mesmo kit?</summary><p>Pode! Cada ímã pode ter uma foto diferente.</p></details>
+        <details><summary>Vocês fazem ímã calendário?</summary><p>Fazemos! Cada ímã de 5x5 cm traz um mês do ano e uma foto sua. O ano inteiro são 12 ímãs, com a mesma foto em todos ou uma foto para cada mês. <a href="#calendario">Veja como fica</a>.</p></details>
         <details><summary>Quanto tempo demora?</summary><p>A produção leva 3 dias úteis após o envio das fotos, mais o prazo de entrega da sua região.</p></details>
         <details><summary>Como faço o pagamento?</summary><p>Aceitamos Pix e cartão. É só chamar no WhatsApp que enviamos os dados.</p></details>
         <details><summary>Vocês entregam na minha cidade?</summary><p>Enviamos para todo o Brasil pelos Correios (PAC ou SEDEX), com o frete calculado pelo seu CEP. Também dá para retirar em mãos ou combinar uma entrega particular. A entrega é grátis em Conselheiro Lafaiete a partir de 6 ímãs, e em Congonhas, Ouro Branco, Itaverava e Queluzito a partir de 10 ímãs.</p></details>
@@ -1288,6 +1349,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     });
   })();
 
+  // Ímã calendário: troca de mês e teste com a foto do cliente (a foto não sai do aparelho)
+  (function () {
+    if (typeof CALENDARIO === 'undefined') { document.getElementById('calendario').hidden = true; return; }
+    function el(i) { return document.getElementById(i); }
+    var FOTOS = [['casal', .1], ['criancas-brincando', .42], ['recem-nascido', .42], ['sitio-animais', .3], ['mae-e-filhos', .45], ['casamento', .22], ['avo-pescaria', .42], ['gestante', .12], ['trabalho', .62], ['familia', .25], ['avos-e-neta', .3], ['formatura', .12]];
+    var ano = CALENDARIO.anoSugerido(), mes = 0, minha = null, botoes = [];
+    document.querySelectorAll('.cal-ano').forEach(function (s) { s.textContent = ano; });
+    CALENDARIO.MESES.forEach(function (m, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = m.slice(0, 3); b.setAttribute('aria-label', m);
+      b.addEventListener('click', function () { ver(i); });
+      el('cal-meses').appendChild(b); botoes.push(b);
+    });
+    function ver(i) {
+      mes = (i + 12) % 12;
+      el('cal-ima').innerHTML = CALENDARIO.svg(ano, mes, minha || { src: 'fotos/exemplo-' + FOTOS[mes][0] + '.jpg', foco: FOTOS[mes][1] }, 'preto');
+      botoes.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === mes)); });
+    }
+    el('cal-ant').addEventListener('click', function () { ver(mes - 1); });
+    el('cal-prox').addEventListener('click', function () { ver(mes + 1); });
+    el('cal-foto').addEventListener('change', function () {
+      var arq = this.files && this.files[0]; this.value = '';
+      if (!arq) return;
+      var url = URL.createObjectURL(arq), im = new Image();
+      im.onload = function () {
+        if (minha) URL.revokeObjectURL(minha.src);
+        minha = { src: url, prop: im.naturalWidth / im.naturalHeight, foco: .22 };
+        el('cal-legenda').textContent = 'Esta é só uma prévia: a foto não é enviada. Na produção, a gente ajusta o enquadramento.';
+        el('cal-voltar').hidden = false; ver(mes);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); el('cal-legenda').textContent = 'Não consegui abrir essa foto. Tente uma em JPG ou PNG.'; };
+      im.src = url;
+    });
+    el('cal-voltar').addEventListener('click', function () {
+      if (minha) URL.revokeObjectURL(minha.src);
+      minha = null; this.hidden = true;
+      el('cal-legenda').textContent = 'Fotos de exemplo, com pessoas criadas por IA.'; ver(mes);
+    });
+    el('cal-pedir').href = linkWhatsApp('Olá! Quero o ímã calendário ' + ano + ' com as minhas fotos (12 ímãs, um para cada mês).');
+    el('cal-pedir').target = '_blank'; el('cal-pedir').rel = 'noopener';
+    ver(0);
+  })();
+
   // Mural de ímãs: monta a faixa a partir das fotos da geladeira (duas cópias para o loop não ter emenda)
   (function () {
     var mural = document.getElementById('mural'), track = document.getElementById('mural-track');
@@ -1313,10 +1417,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     });
     // fotos de exemplo de temas com pessoas (não são pedidos de clientes), intercaladas com os ímãs reais
     [
+      ['calendario-janeiro', 'Exemplo · Calendário', 'Exemplo de ímã calendário: janeiro de 2027 com a foto de um casal na praia'],
       ['exemplo-recem-nascido', 'Exemplo · Bebê', 'Foto de exemplo: recém-nascido dormindo num cesto'],
       ['exemplo-casamento', 'Exemplo · Casamento', 'Foto de exemplo: noivos no dia do casamento'],
       ['exemplo-criancas-brincando', 'Exemplo · Crianças', 'Foto de exemplo: crianças brincando no quintal'],
       ['exemplo-natal-familia', 'Exemplo · Natal em família', 'Foto de exemplo: família na ceia de Natal'],
+      ['calendario-outubro', 'Exemplo · Calendário', 'Exemplo de ímã calendário: outubro de 2027 com a foto de uma família no parque'],
       ['exemplo-trabalho', 'Exemplo · Equipe', 'Foto de exemplo: colegas de trabalho comemorando'],
       ['exemplo-sitio-animais', 'Exemplo · No sítio', 'Foto de exemplo: pai e filha com um bezerro no sítio'],
       ['exemplo-avo-pescaria', 'Exemplo · Com o avô', 'Foto de exemplo: avô e neto pescando'],
