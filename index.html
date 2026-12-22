@@ -121,6 +121,7 @@ header nav{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:15p
 .sn-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sn-item.on svg{color:#fff}
 .sn-item.on:hover{color:#fff}
+.sn-item[hidden],.selo-ia[hidden]{display:none}
 .sn-head,.sn-close,.sn-title{display:none}
 .sn-backdrop{display:none}
 @media (min-width:1200px){body{padding-right:212px}}
@@ -407,12 +408,81 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   section.block{padding:72px 20px}
   .cta .wrap{padding:48px 24px}
 }
+/* Aviso de reajuste */
+.reajuste{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 36px;align-items:center;background:var(--ink);color:#fff;border-radius:24px;padding:28px 30px;margin-bottom:36px;position:relative;overflow:hidden}
+.reajuste[hidden]{display:none}
+.reajuste::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,192,74,.28),transparent 70%);pointer-events:none}
+.reajuste h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.reajuste h3 em{font-style:normal;color:var(--gold)}
+.reajuste p{font-size:16px;line-height:1.55;color:#D9D2D5}
+.rj-relogio{display:flex;gap:10px;margin-top:18px}
+.rj-relogio b{flex:1 1 0;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 9px;border-radius:14px;background:#2C2528;border:1px solid #443A3E;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.rj-relogio small{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:#D9D2D5}
+.rj-relogio b.vira span{animation:vira .35s ease}
+@keyframes vira{from{transform:translateY(-45%);opacity:.2}to{transform:none;opacity:1}}
+.rj-lado{background:#fff;color:var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.rj-lado fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rj-lado legend{padding:0;margin-bottom:10px;font-weight:700;font-size:15px}
+.rj-lado label{cursor:pointer;position:relative}
+.rj-lado input{position:absolute;opacity:0;pointer-events:none}
+.rj-lado label span{display:flex;flex-direction:column;align-items:center;padding:9px 2px;border:1.5px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.25;transition:border-color .15s,background .15s}
+.rj-lado label span b{font-size:18px;color:var(--ink)}
+.rj-lado input:checked+span{border-color:var(--accent);background:var(--pink)}
+.rj-lado input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.reajuste .rj-preco{color:var(--muted)}
+.rj-preco{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.rj-preco strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;color:var(--accent);white-space:nowrap}
+.rj-preco strong.pulo{animation:pulo .3s ease}
+@keyframes pulo{40%{transform:scale(1.12)}}
+.valido-tag{align-self:flex-start;background:#FFF1CC;color:#6B4A00;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;margin-top:-6px}
+.announce .promo[data-tipo="reajuste"] .promo-txt::before{content:"⏰ "}
+
+/* Edição de fotos com IA */
+.selo-ia{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.selo-ia[hidden]{display:none}
+.selo-ia:hover{background:var(--accent);color:#fff}
+.ia{background:var(--pink);padding:88px 24px}
+.ia .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px 56px;align-items:center}
+.ia-demo{grid-column:2;grid-row:1 / span 2}
+.ia h2{font-size:clamp(32px,4vw,48px);line-height:1.06}
+.ia-txt{display:flex;flex-direction:column;gap:18px}
+.ia-txt > p{font-size:18px;line-height:1.6;color:var(--muted)}
+.ia-gratis{background:var(--gold);color:var(--ink);padding:0 .16em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ia-abas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.ia-abas button{min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid transparent;background:#fff;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.ia-abas button[aria-selected="true"]{background:var(--ink);color:#fff}
+.compara{--p:50%;position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:1/1;border-radius:9%;overflow:hidden;background:#E9DDE1;box-shadow:0 22px 44px rgba(122,22,64,.24),0 0 0 5px #fff;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.compara .depois{clip-path:inset(0 0 0 var(--p))}
+.compara .etq{position:absolute;top:16px;padding:6px 13px;border-radius:999px;background:rgba(31,26,28,.82);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.compara .etq.a{left:16px}.compara .etq.d{right:16px;background:var(--accent)}
+.compara .alca{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 10px rgba(0,0,0,.3)}
+.compara .alca i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.compara:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:8px}
+.ia-legenda{text-align:center;font-size:14px;color:var(--muted);margin-top:18px;line-height:1.5}
+.ia-pedido{background:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ia-pedido fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ia-pedido legend{padding:0;margin-bottom:10px;font-weight:700;font-size:17px}
+.ia-chip{cursor:pointer;position:relative}
+.ia-chip input{position:absolute;opacity:0;pointer-events:none}
+.ia-chip span{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
+.ia-chip span::before{content:"+";font-weight:700;color:var(--accent)}
+.ia-chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.ia-chip input:checked+span::before{content:"✓";color:#fff}
+.ia-chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.ia-pedido textarea{width:100%;min-height:74px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;resize:vertical;color:var(--ink)}
+.ia-status{font-size:15px;color:var(--muted);min-height:1.5em}
+.ia-status b{color:#14633A}
+@media (max-width:900px){.ia{padding:64px 20px}.ia .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.ia-demo{grid-column:auto;grid-row:auto}.reajuste{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+@media (max-width:480px){.rj-relogio{gap:7px}.rj-relogio b{font-size:26px}.ia-abas button{padding:9px 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.rj-relogio b.vira span,.rj-preco strong.pulo{animation:none}}
 </style>
 </head>
 <body>
 
 <!-- Configuração (WhatsApp, Pix e links de pagamento) fica no arquivo config.js -->
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 <script>
   var WHATSAPP = LOJA.whatsapp;
 </script>
@@ -444,6 +514,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   <div class="sn-head"><span class="sn-title">Menu</span><button type="button" class="sn-close" id="sn-close" aria-label="Fechar menu">×</button></div>
   <a class="sn-item" href="temas.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>Temas</a>
   <a class="sn-item" href="#simulador" data-sec="simulador"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Teste sua foto</a>
+  <a class="sn-item so-ia" href="#edicao-ia" data-sec="edicao-ia" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v5M16.5 18.5h5"/></svg>Edição com IA</a>
   <a class="sn-item" href="#como-funciona" data-sec="como-funciona"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Como funciona</a>
   <a class="sn-item" href="#pacotes" data-sec="pacotes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Pacotes</a>
   <a class="sn-item" href="#duvidas" data-sec="duvidas"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Dúvidas</a>
@@ -457,6 +528,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       <h1>Suas memórias favoritas, na porta da geladeira.</h1>
       <p class="lead">Você manda as fotos, a gente transforma em ímãs bonitos e resistentes. Presente perfeito para quem você ama — ou para deixar a sua cozinha com a cara da sua família.</p>
       <p class="uso-ima">🧲 Grudam na geladeira e em qualquer superfície ou painel metálico.</p>
+      <a class="selo-ia so-ia" href="#edicao-ia" hidden>✨ Edição com IA grátis na compra</a>
       <div class="row">
         <a class="btn btn-accent" data-wa="Olá! Quero fazer um pedido de ímãs personalizados.">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
@@ -555,6 +627,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     </div>
   </section>
 
+  <!-- Edição de fotos com IA: textos e opções em EDICAO_IA no config.js -->
+  <section class="ia" id="edicao-ia" aria-labelledby="ia-titulo" hidden>
+    <div class="wrap">
+      <div class="ia-txt reveal">
+        <span class="kicker">Edição com IA</span>
+        <h2 id="ia-titulo">Sua foto editada com IA, <span class="ia-gratis">grátis</span> na compra dos ímãs.</h2>
+        <p>Foto antiga riscada, fundo bagunçado ou uma ideia divertida? A gente edita a sua foto com inteligência artificial antes de imprimir, sem cobrar nada a mais de quem compra os ímãs.</p>
+      </div>
+      <div class="ia-demo reveal">
+        <div class="ia-abas" role="tablist" aria-label="Exemplos de edição">
+          <button type="button" role="tab" id="ia-aba-restaurar" data-ex="restaurar" aria-selected="true" aria-controls="compara">Foto antiga</button>
+          <button type="button" role="tab" id="ia-aba-fundo" data-ex="fundo" aria-selected="false" aria-controls="compara" tabindex="-1">Trocar fundo</button>
+          <button type="button" role="tab" id="ia-aba-desenho" data-ex="desenho" aria-selected="false" aria-controls="compara" tabindex="-1">Virar desenho</button>
+        </div>
+        <div class="compara" id="compara" role="tabpanel" aria-labelledby="ia-aba-restaurar">
+          <img class="antes" id="ia-antes" src="fotos/ia-restaurar-antes.jpg" width="760" height="760" alt="Antes: foto antiga de um casal, em preto e branco, riscada e manchada" loading="lazy" draggable="false">
+          <img class="depois" id="ia-depois" src="fotos/ia-restaurar-depois.jpg" width="760" height="760" alt="Depois: a mesma foto restaurada e colorida" loading="lazy" draggable="false">
+          <span class="etq a" aria-hidden="true">Antes</span><span class="etq d" aria-hidden="true">Depois</span>
+          <input type="range" id="ia-range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+          <span class="alca" aria-hidden="true"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i></span>
+        </div>
+        <p class="ia-legenda">Arraste para comparar. Imagens de exemplo, com pessoas criadas por IA.</p>
+      </div>
+      <div class="ia-pedido reveal">
+        <fieldset id="ia-opcoes"><legend>O que você quer fazer na sua foto?</legend></fieldset>
+        <label class="ia-rotulo" for="ia-obs" style="font-weight:700;font-size:15px">Conte a sua ideia (opcional)</label>
+        <textarea id="ia-obs" maxlength="300" placeholder="Ex.: colocar meus avós na praia, com o nome deles embaixo."></textarea>
+        <p class="ia-status" id="ia-status" aria-live="polite"></p>
+        <div class="row">
+          <a class="btn btn-accent" href="#pacotes" id="ia-kit">Escolher meu kit</a>
+          <a class="btn" id="ia-wa" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="como-funciona" class="block dark">
     <div class="wrap">
       <div class="head">
@@ -574,6 +682,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       <div class="head">
         <h2>Escolha seu pacote</h2>
         <p>Cada ímã tem 5x5 cm e cada um pode ter uma foto diferente. Quanto maior o kit, menor o preço por ímã. A economia mostrada é em relação ao ímã avulso (R$ 7,90).</p>
+      </div>
+      <div class="reajuste" id="reajuste" hidden>
+        <div>
+          <h3>Os preços sobem em <em id="rj-dia"></em>.</h3>
+          <p>Pedidos pagos até <b id="rj-ultimo"></b> ficam com o valor de hoje. Falta pouco:</p>
+          <div class="rj-relogio" id="rj-relogio" role="timer" aria-live="off"></div>
+        </div>
+        <div class="rj-lado">
+          <fieldset>
+            <legend>Quantos ímãs você quer garantir?</legend>
+            <label><input type="radio" name="rj-kit" value="avulso"><span><b>1</b>avulso</span></label>
+            <label><input type="radio" name="rj-kit" value="mini"><span><b>6</b>Mini</span></label>
+            <label><input type="radio" name="rj-kit" value="familia"><span><b>9</b>Família</span></label>
+            <label><input type="radio" name="rj-kit" value="memorias" checked><span><b>12</b>Memórias</span></label>
+          </fieldset>
+          <p class="rj-preco" aria-live="polite"><span id="rj-nome"></span><strong id="rj-preco"></strong></p>
+          <a class="btn btn-accent" id="rj-ir">Garantir este preço</a>
+        </div>
       </div>
       <div class="vantagens">
       <div class="frete-gratis" role="note">
@@ -681,6 +807,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       <div class="faq-list">
         <details><summary>Onde posso colar os ímãs?</summary><p>Na geladeira e em qualquer superfície ou painel metálico: porta de armário de aço, quadro magnético, painel de recados, lousa de metal e caixa de correio.</p></details>
         <details><summary>Que tipo de foto eu posso mandar?</summary><p>Fotos do celular funcionam muito bem. Evite prints e fotos muito escuras ou tremidas. Se alguma não ficar boa, avisamos antes de imprimir.</p></details>
+        <details class="so-ia" hidden><summary>A edição com IA é grátis mesmo?</summary><p>É, para quem compra os ímãs: não cobramos nada a mais pela edição. Diga o que você quer ao fazer o pedido e mande a foto original pelo WhatsApp. Usamos ferramentas de inteligência artificial, e o resultado depende da qualidade da foto; se não ficar bom, avisamos antes de imprimir.</p></details>
         <details id="faq-brinde" hidden><summary>Como funciona o ímã de Natal de brinde?</summary><p>Comprando 6 ímãs ou mais no mesmo pedido, você ganha 1 ímã de Natal a mais, com tema sortido (Papai Noel, presépio, árvore, rena, sinos e outros). Ele vai junto com o seu pedido, sem custo.</p></details>
         <details><summary>Posso comprar só um ímã?</summary><p>Pode! O ímã avulso sai por R$ 7,90 cada. Nos kits o valor por ímã fica mais em conta: R$ 6,50 (6 ímãs), R$ 6,20 (9 ímãs) e R$ 6,00 (12 ímãs).</p></details>
         <details><summary>Posso misturar fotos diferentes no mesmo kit?</summary><p>Pode! Cada ímã pode ter uma foto diferente.</p></details>
@@ -928,15 +1055,129 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     function $b(id) { return document.getElementById(id); }
   })();
 
+  // Aviso de reajuste: relógio, escolha rápida do kit e etiqueta nos pacotes (REAJUSTE no config.js)
+  (function () {
+    if (typeof reajusteAtivo !== 'function' || !reajusteAtivo()) return;
+    function el(id) { return document.getElementById(id); }
+    var d = reajusteDatas(), fim = new Date(REAJUSTE.data).getTime(), caixa = el('reajuste'), relogio = el('rj-relogio');
+    el('rj-dia').textContent = d.dataCompleta; el('rj-ultimo').textContent = d.ultimoCompleto;
+    var partes = ['dias', 'horas', 'min', 'seg'].map(function (nome) {
+      var b = document.createElement('b'), s = document.createElement('span'), r = document.createElement('small');
+      r.textContent = nome; b.appendChild(s); b.appendChild(r); relogio.appendChild(b); return { b: b, s: s, v: null };
+    });
+    var etiquetas = [];
+    document.querySelectorAll('.plan').forEach(function (p) {
+      var preco = p.querySelector('.price');
+      if (!preco || !/\d/.test(preco.textContent)) return;   // Kit Festa é sob consulta
+      var t = document.createElement('p'); t.className = 'valido-tag'; t.textContent = 'Preço válido até ' + d.ultimo;
+      var depois = p.querySelector('.unit') || preco; depois.parentNode.insertBefore(t, depois.nextSibling); etiquetas.push(t);
+    });
+    function tic() {
+      var r = fim - Date.now();
+      if (r <= 0) { caixa.hidden = true; etiquetas.forEach(function (t) { t.remove(); }); clearInterval(timer); return; }
+      [Math.floor(r / 864e5), Math.floor(r % 864e5 / 36e5), Math.floor(r % 36e5 / 6e4), Math.floor(r % 6e4 / 1e3)].forEach(function (v, i) {
+        var p = partes[i]; if (p.v === v) return;
+        p.v = v; p.s.textContent = String(v).padStart(2, '0');
+        p.b.classList.remove('vira'); void p.b.offsetWidth; p.b.classList.add('vira');
+      });
+    }
+    function escolher(k) {
+      el('rj-nome').textContent = KITS[k].nome + ', valor de hoje';
+      var pr = el('rj-preco'); pr.textContent = formatarReais(KITS[k].preco);
+      pr.classList.remove('pulo'); void pr.offsetWidth; pr.classList.add('pulo');
+      el('rj-ir').href = 'pedido.html?kit=' + k;
+    }
+    document.querySelectorAll('input[name="rj-kit"]').forEach(function (r) { r.addEventListener('change', function () { escolher(r.value); }); if (r.checked) escolher(r.value); });
+    caixa.hidden = false; tic(); var timer = setInterval(tic, 1000);
+  })();
+
+  // Edição com IA: comparador antes/depois e escolha das edições (EDICAO_IA no config.js)
+  (function () {
+    if (typeof EDICAO_IA === 'undefined' || !EDICAO_IA.ativa) return;
+    function el(id) { return document.getElementById(id); }
+    el('edicao-ia').hidden = false;
+    document.querySelectorAll('.so-ia').forEach(function (e) { e.hidden = false; });
+
+    var EX = {
+      restaurar: ['Antes: foto antiga de um casal, em preto e branco, riscada e manchada', 'Depois: a mesma foto restaurada e colorida'],
+      fundo: ['Antes: mãe e filho abraçados numa cozinha bagunçada', 'Depois: a mesma foto com uma praia ao pôr do sol no fundo'],
+      desenho: ['Antes: foto de uma menina abraçada com um cachorro caramelo', 'Depois: a mesma cena transformada em desenho']
+    };
+    var area = el('compara'), range = el('ia-range'), abas = Array.prototype.slice.call(document.querySelectorAll('.ia-abas button'));
+    var mexeu = false, anim = 0, calmo = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function pos(v) { v = Math.max(0, Math.min(100, v)); area.style.setProperty('--p', v + '%'); range.value = Math.round(v); range.setAttribute('aria-valuetext', Math.round(100 - v) + '% da foto editada à mostra'); }
+    // mostra o efeito uma vez: a foto editada aparece e o divisor volta para o meio
+    function demonstrar() {
+      cancelAnimationFrame(anim); if (calmo) { pos(50); return; }
+      var t0 = null; mexeu = false;
+      anim = requestAnimationFrame(function passo(t) {
+        if (mexeu) return; if (t0 === null) t0 = t;
+        var x = Math.min(1, (t - t0) / 2200);
+        pos(x < .65 ? 100 - 88 * (1 - Math.pow(1 - x / .65, 3)) : 12 + 38 * (1 - Math.pow(1 - (x - .65) / .35, 3)));
+        if (x < 1) anim = requestAnimationFrame(passo);
+      });
+    }
+    function trocar(b) {
+      var k = b.getAttribute('data-ex');
+      abas.forEach(function (a) { var on = a === b; a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1; });
+      area.setAttribute('aria-labelledby', b.id);
+      var a = el('ia-antes'), d = el('ia-depois'); mexeu = true;
+      a.src = 'fotos/ia-' + k + '-antes.jpg'; d.src = 'fotos/ia-' + k + '-depois.jpg'; a.alt = EX[k][0]; d.alt = EX[k][1];
+      (d.decode ? Promise.all([a.decode(), d.decode()]) : Promise.resolve()).catch(function () {}).then(function () { if (d.src.indexOf('ia-' + k + '-') > 0) demonstrar(); });
+    }
+    abas.forEach(function (b, i) {
+      b.addEventListener('click', function () { trocar(b); });
+      b.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9; if (n === -9) return;
+        e.preventDefault(); var alvo = abas[(n + abas.length) % abas.length]; alvo.focus(); trocar(alvo);
+      });
+    });
+    var arrastando = false;
+    function doPonteiro(e) { var r = area.getBoundingClientRect(); pos((e.clientX - r.left) / r.width * 100); }
+    area.addEventListener('pointerdown', function (e) { mexeu = true; arrastando = true; try { area.setPointerCapture(e.pointerId); } catch (x) {} doPonteiro(e); });
+    area.addEventListener('pointermove', function (e) { if (arrastando) doPonteiro(e); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { area.addEventListener(t, function () { arrastando = false; }); });
+    range.addEventListener('input', function () { mexeu = true; pos(+range.value); });
+    pos(50);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); if (!mexeu) demonstrar(); } }, { threshold: .6 });
+      io.observe(area);
+    }
+
+    // escolhas do cliente: vão junto no pedido e na mensagem do WhatsApp
+    var esc = lerEdicaoIA(), lista = el('ia-opcoes'), obs = el('ia-obs');
+    obs.value = esc.obs;
+    Object.keys(EDICAO_IA.opcoes).forEach(function (k) {
+      var l = document.createElement('label'), c = document.createElement('input'), s = document.createElement('span');
+      l.className = 'ia-chip'; c.type = 'checkbox'; c.value = k; c.checked = esc.ids.indexOf(k) >= 0; s.textContent = EDICAO_IA.opcoes[k];
+      l.appendChild(c); l.appendChild(s); lista.appendChild(l);
+      c.addEventListener('change', function () { var aba = el('ia-aba-' + k); if (c.checked && aba) trocar(aba); atualizar(); });
+    });
+    function atualizar() {
+      esc = { ids: Array.prototype.map.call(lista.querySelectorAll('input:checked'), function (c) { return c.value; }), obs: obs.value.trim() };
+      guardarEdicaoIA(esc);
+      var tem = esc.ids.length || esc.obs, st = el('ia-status');
+      if (tem) st.innerHTML = '<b>Anotado!</b> Sua edição grátis vai junto quando você escolher o kit.';
+      else st.textContent = 'Marque uma ou mais opções, ou escreva a sua ideia.';
+      el('ia-wa').href = linkWhatsApp('Olá! Vi no site que a edição de foto com IA é grátis na compra dos ímãs.' + (tem ? ' Quero: ' + textoEdicaoIA(esc) + '.' : ' Como funciona?'));
+    }
+    obs.addEventListener('input', atualizar);
+    atualizar();
+  })();
+
   // Faixa de promoção com contagem regressiva (some sozinha depois do prazo)
   (function () {
-    if (typeof PROMO === 'undefined' || !PROMO.ativa) return;
-    var fim = new Date(PROMO.ate).getTime();
+    // o reajuste tem prioridade; sem ele, vale a PROMO do config.js
+    var rj = typeof reajusteAtivo === 'function' && reajusteAtivo();
+    if (!rj && (typeof PROMO === 'undefined' || !PROMO.ativa)) return;
+    var aviso = rj ? { texto: 'Reajuste de preços em ' + reajusteDatas().dia + ': garanta o valor de hoje', ate: REAJUSTE.data, link: '#reajuste' } : PROMO;
+    var fim = new Date(aviso.ate).getTime();
     if (!(fim > Date.now())) return;
     var promo = document.getElementById('announce-promo'), normal = document.getElementById('announce-normal');
     var cd = document.getElementById('countdown');
-    document.getElementById('promo-txt').textContent = PROMO.texto;
-    if (PROMO.link) promo.setAttribute('href', PROMO.link);
+    document.getElementById('promo-txt').textContent = aviso.texto;
+    if (rj) promo.setAttribute('data-tipo', 'reajuste');
+    if (aviso.link) promo.setAttribute('href', aviso.link);
     promo.hidden = false; normal.hidden = true;
     function caixa(n, rotulo) { return '<b>' + String(n).padStart(2, '0') + '<small>' + rotulo + '</small></b>'; }
     function tic() {

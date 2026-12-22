@@ -45,7 +45,53 @@ function brindeAtivo() {
   return !!(BRINDE && BRINDE.ativo && new Date(BRINDE.ate).getTime() > Date.now());
 }
 
+/* Reajuste de preços: aviso com contagem regressiva no topo, nos pacotes e no pedido.
+   "data" = primeiro dia com o preço NOVO. Quando ela chega, os avisos somem sozinhos,
+   mas os preços NÃO mudam sozinhos: atualize KITS (no fim deste arquivo) e os valores do index.html.
+   Para desligar: ativo: false. */
+var REAJUSTE = {
+  ativo: true,
+  data: "2027-01-05T00:00:00-03:00"
+};
+function reajusteAtivo() {
+  return !!(REAJUSTE && REAJUSTE.ativo && new Date(REAJUSTE.data).getTime() > Date.now());
+}
+/* Datas do aviso, sem depender do fuso do aparelho: { dia: "05/01", dataCompleta: "05/01/2027", ultimo: "04/01", ultimoCompleto: "04/01/2027" } */
+function reajusteDatas() {
+  var p = REAJUSTE.data.slice(0, 10).split("-"), u = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] - 1));
+  function dois(n) { return String(n).padStart(2, "0"); }
+  var ult = dois(u.getUTCDate()) + "/" + dois(u.getUTCMonth() + 1);
+  return { dia: p[2] + "/" + p[1], dataCompleta: p[2] + "/" + p[1] + "/" + p[0], ultimo: ult, ultimoCompleto: ult + "/" + u.getUTCFullYear() };
+}
+
+/* Edição de fotos com IA, grátis para quem compra os ímãs.
+   "opcoes" = o que o cliente pode marcar no site; some ou acrescente linhas à vontade.
+   Para desligar: ativa: false. */
+var EDICAO_IA = {
+  ativa: true,
+  opcoes: {
+    restaurar: "Restaurar foto antiga",
+    fundo: "Trocar o fundo",
+    desenho: "Virar desenho",
+    qualidade: "Melhorar luz e nitidez",
+    remover: "Tirar algo ou alguém do fundo",
+    juntar: "Juntar pessoas de fotos diferentes",
+    texto: "Colocar nome, data ou frase"
+  }
+};
+/* Escolhas do cliente passam da página inicial para o pedido (só neste aparelho, até fechar a aba) */
+function lerEdicaoIA() {
+  try { var e = JSON.parse(sessionStorage.getItem("edicaoIA")); if (e && Array.isArray(e.ids)) return { ids: e.ids.filter(function (i) { return EDICAO_IA.opcoes[i]; }), obs: String(e.obs || "") }; } catch (x) {}
+  return { ids: [], obs: "" };
+}
+function guardarEdicaoIA(e) { try { sessionStorage.setItem("edicaoIA", JSON.stringify(e)); } catch (x) {} }
+function textoEdicaoIA(e) {
+  var n = e.ids.map(function (i) { return EDICAO_IA.opcoes[i].toLowerCase(); });
+  return n.join(", ") + (e.obs ? (n.length ? ". " : "") + "Minha ideia: " + e.obs : "");
+}
+
 /* Promoção / aviso com contagem regressiva (faixa no topo do site).
+   O aviso de reajuste (acima) tem prioridade na faixa enquanto estiver valendo.
    Para desligar: ativa: false. Depois do "ate", a faixa some sozinha. */
 var PROMO = {
   ativa: true,
